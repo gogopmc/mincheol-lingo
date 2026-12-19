@@ -101,6 +101,8 @@
      - API 키: AIzaSyBRtZT_GIaFAG6XWZmYAbZKL352OmlA8UU
      - 주소: https://firestore.googleapis.com/v1/projects/trinity-osusume/databases/(default)/documents/osusume
    - 신청 문서는 `ml-req-<시각>-<이름키>`입니다. name, lang, title, text, memo, at 필드가 있습니다.
+   - share 필드(2026-12-19 추가): false(기본)는 "나만 보기"라서 단원에 owner를 넣습니다. true는 "다른 사람과 공유"라서 owner 없이 `by:"신청자 이름"`을 넣습니다. share가 없는 옛 신청은 나만 보기로 봅니다.
+   - by가 있는 공유 대본은 신청자 본인에게는 늘 보이고, 다른 사람에게는 기본으로 꺼져 있습니다. 대본 탭 아래 "다른 사람이 공유한 대본"에서 켜고 끕니다(기기별 저장 `mlingo-on-<이름>`, 바꾸면 페이지를 다시 불러옴). owner도 by도 없는 단원(j1, e1, z1, f1 같은 기본 대본)은 모두에게 늘 보입니다.
    - 목록 문서는 `ml-reqs`입니다(items 맵).
    - 읽기도 처음에 자동 승인 검사에 막혔고, 사용자가 허락한 뒤 됐습니다.
    - Firestore 쓰기는 평소에 하지 않습니다. "완료" 표시는 앱이 대본의 req 값으로 알아서 판단합니다. 사용자가 신청 삭제를 직접 요청했을 때만 REST로 지웠습니다(목록은 PATCH updateMask로 그 키만 빼고, 문서는 DELETE).
