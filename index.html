@@ -7,7 +7,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" href="icon-192.png">
-<meta name="apple-mobile-web-app-title" content="오스스메">
+<meta name="apple-mobile-web-app-title" content="민철링고">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="theme-color" content="#D97300">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -263,9 +263,10 @@ nav.tabs button[aria-selected="true"]{color:var(--amber)}
 @media (prefers-reduced-motion: reduce){.chick,.chick .blink,.chick .wing{animation:none}}
 [hidden]{display:none!important}
 .reqf{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:60;display:flex;align-items:flex-end;justify-content:center}
-.reqf .box{background:var(--card,#fff);width:100%;max-width:520px;border-radius:20px 20px 0 0;padding:18px 16px 22px;max-height:92vh;overflow:auto}
+.reqf .box{background:var(--surface);color:var(--ink);width:100%;max-width:520px;border-radius:20px 20px 0 0;padding:18px 16px 22px;max-height:92vh;overflow:auto}
 .reqf h3{margin:0 0 6px}.reqf label{display:block;font-size:13px;font-weight:700;margin:12px 0 4px}
-.reqf select,.reqf input,.reqf textarea{width:100%;box-sizing:border-box;font:inherit;padding:10px;border:1px solid #ddd;border-radius:10px;background:#fff}
+.reqf select,.reqf input,.reqf textarea{width:100%;box-sizing:border-box;font:inherit;font-size:16px;padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+.reqf ::placeholder{color:var(--muted);opacity:1}
 .reqf textarea{min-height:160px}.reqf .warn{font-size:12px;color:var(--muted);margin:6px 0 0;line-height:1.5}
 .reqlist{display:flex;flex-direction:column;gap:6px;margin:8px 0 14px}.reqlist div{display:flex;justify-content:space-between;gap:8px;font-size:13px;padding:8px 10px;border-radius:10px;background:rgba(0,0,0,.04)}
 .adm{display:flex;gap:6px;align-items:center;justify-content:space-between;padding:6px 0}.adm button{padding:6px 12px;border-radius:8px;border:0;font-weight:700}
