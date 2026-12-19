@@ -342,7 +342,7 @@ nav.tabs button[aria-selected="true"]{color:var(--amber)}
   </div>
   <div class="who" id="pinBox" hidden><h3 id="pinLabel">비밀번호 4자리</h3><input id="pin" class="pinin" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="4" placeholder="••••" aria-label="비밀번호 4자리"><label class="autochk"><input type="checkbox" id="autoChk"> 자동 로그인 <small>다음부터 비밀번호 없이 바로 시작해요</small></label></div>
   <div class="who newwho" id="newWho"><h3>처음이세요? 가입 신청하기</h3>
-    <ol class="steps"><li>아이디(이름)를 넣고 추가를 눌러요</li><li>비밀번호 숫자 4자리를 정하고 시작하기를 눌러요</li><li>앱 마스터가 승인하면 들어올 수 있어요</li></ol>
+    <ol class="steps"><li>아이디(이름)를 넣고 추가를 눌러요</li><li>비밀번호 숫자 4자리를 정하고 시작하기를 눌러요</li><li id="stepOk">앱 마스터가 승인하면 들어올 수 있어요</li></ol>
     <div class="addrow"><input id="newName" placeholder="아이디(이름)" maxlength="12" aria-label="새 사용자 이름"><button id="addBtn">추가</button></div>
   </div>
   <button class="go" id="goBtn" disabled>시작하기</button>
@@ -357,7 +357,7 @@ nav.tabs button[aria-selected="true"]{color:var(--amber)}
     </ul>
     <button class="btn ghost" id="addScBtn">대본 신청하러 가기</button>
   </div>
-  <p class="staffonly">승인된 사용자만 이용할 수 있어요. 승인이 필요하면 앱 마스터에게 요청해 주세요.</p>
+  <p class="staffonly" id="staffNote">승인된 사용자만 이용할 수 있어요. 승인이 필요하면 앱 마스터에게 요청해 주세요.</p>
 </section>
 
 <div class="app" id="mainView" hidden>
@@ -810,6 +810,8 @@ function renderProfiles(){const su=signedUser();$("#signedBox").hidden=!su;$("#w
   $("#newWho").hidden=!!solo;const lst=solo?[last]:profiles;
   lst.forEach(n=>{const b=el("button","pbtn",n);b.setAttribute("aria-pressed",n===picked);b.onclick=()=>{picked=n;$("#pin").value="";renderProfiles();};pl.append(b);});if(solo){const c=el("button","chg","사용자 변경");c.onclick=()=>{showAll=true;picked=null;$("#pin").value="";renderProfiles();};pl.append(c);}needPin();$("#goBtn").disabled=!picked;if(solo)setTimeout(()=>{try{$("#pin").focus();}catch(e){}},50);}
 const PINKEY="mlingo-pins";let pins=lsGet(PINKEY,{});
+/* 기간 한정 자동 승인(첫 화면 문구는 아래 IIFE에서 바꾼다): 이 시각 전까지 가입 신청은 바로 승인한다(거절된 사람은 제외) */
+const AUTO_OK_UNTIL=Date.parse("2026-12-20T23:59:59+09:00");const autoOK=()=>Date.now()<AUTO_OK_UNTIL;
 const ADMIN="민철";let okm=lsGet("mlingo-ok",{});const isOK=n=>n===ADMIN||okm[n]===true;
 function needPin(){const has=picked&&pins[picked];$("#pinBox").hidden=!picked;$("#pinLabel").textContent=has?picked+"님 비밀번호 4자리":"새 비밀번호 4자리 정하기 (숫자)";}
 function addProfile(){const n=$("#newName").value.trim();if(!n)return;if(!profiles.includes(n)){profiles.push(n);lsSet(PKEY,profiles);if(window.__pd)window.__pd.set({list:profiles,pins},{merge:true}).catch(()=>{});}picked=n;$("#newName").value="";renderProfiles();}
@@ -1102,7 +1104,7 @@ function showSummary(){logEv("QUIT",{today:S.todayN,wrong:S.todayWrong});flushLo
 }
 
 /* ---------- 관리 (앱 마스터만) ---------- */
-function renderAdmin(){const v=$("#admin");v.innerHTML="";if(me!==ADMIN)return;
+function renderAdmin(){const v=$("#admin");v.innerHTML="";if(me!==ADMIN)return;if(autoOK())v.append(el("p","note","12월 20일 밤 11시 59분까지 가입 신청은 자동으로 승인돼요."));
   const ap=el("div","panel");ap.append(el("h3",null,"가입 신청"));ap.append(el("div","sub","승인하면 바로 들어올 수 있어요."));const wait=profiles.filter(n=>n!==ADMIN&&okm[n]===undefined);
     if(!wait.length)ap.append(el("div","sub","기다리는 신청이 없어요."));
     wait.forEach(n=>{const r=el("div","adm");r.append(el("span",null,n));const bx=el("span");const y=el("button","btn ok","승인"),no=el("button","btn ghost","거절");
@@ -1213,6 +1215,7 @@ $("#goBtn").onclick=async()=>{if(!picked)return;const pv=$("#pin").value.trim();
   if(!/^\d{4}$/.test(pv)){toast("비밀번호 숫자 4자리를 입력해 주세요");return;}
   if(pins[picked]&&pins[picked]!==pv){toast("비밀번호가 맞지 않아요");$("#pin").value="";return;}
   if(!pins[picked]){pins[picked]=pv;lsSet(PINKEY,pins);if(window.__pd)window.__pd.set({list:profiles,pins},{merge:true}).catch(()=>{});toast("비밀번호를 정했어요. 다음부터 이 번호로 들어와요");}
+  if(!isOK(picked)&&autoOK()&&okm[picked]!==false){okm[picked]=true;lsSet("mlingo-ok",okm);try{await Promise.race([fbP,new Promise(r=>setTimeout(r,5000))]);if(window.__pd)await window.__pd.set({list:profiles,pins,ok:{[picked]:true}},{merge:true});}catch(e){}toast("가입됐어요. 환영해요!");}
   if(!isOK(picked)){try{await Promise.race([fbP,new Promise(r=>setTimeout(r,5000))]);if(window.__pd){const sn=await Promise.race([window.__pd.get(),new Promise(r=>setTimeout(()=>r(null),5000))]);if(sn&&sn.exists){Object.assign(okm,sn.data().ok||{});lsSet("mlingo-ok",okm);}}}catch(e){}
     if(!isOK(picked)){$("#pin").value="";toast(okm[picked]===false?"가입이 승인되지 않았어요. 앱 마스터에게 문의해 주세요":"가입 신청이 접수됐어요. 앱 마스터가 승인하면 들어올 수 있어요. 필요하면 앱 마스터에게 요청해 주세요",5200);return;}}
   lsSet("mlingo-last",picked);const ac=$("#autoChk").checked;lsSet("mlingo-autopref",ac);lsSet("mlingo-auto",ac?picked:"");
@@ -1242,6 +1245,7 @@ let hiddenAt=0;document.addEventListener("visibilitychange",()=>{logEv(document.
 renderProfiles();
 /* 자동 로그인: 이 기기에서 마지막으로 들어온 사람으로 바로 시작. '사용자 바꾸기'를 누르면 꺼진다 */
 /* 자동 로그인을 켠 사람은 비밀번호 없이 바로 시작. 언어를 고르러 첫 화면에 왔을 때(mlingo-stay)는 첫 화면에 머문다. 로그아웃하면 꺼진다 */
+if(autoOK()){$("#stepOk").textContent="지금은 신청하면 바로 승인돼요 (12월 20일 밤까지)";$("#staffNote").textContent="12월 20일 밤까지는 가입 신청하면 바로 이용할 수 있어요. 이후에는 앱 마스터가 승인해야 이용할 수 있어요.";}
 $("#logoutBtn").onclick=()=>{lsSet("mlingo-auto","");picked=null;$("#pin").value="";renderProfiles();};
 $("#addScBtn").onclick=()=>{if(!picked||!/^\d{4}$/.test($("#pin").value.trim())){toast("먼저 아이디를 고르고 비밀번호 4자리를 넣어 주세요");try{$("#pin").focus();}catch(e){}return;}try{sessionStorage.setItem("mlingo-after","req");}catch(e){}$("#goBtn").click();};
 (()=>{try{let once="",stay="";try{once=sessionStorage.getItem("mlingo-once")||"";stay=sessionStorage.getItem("mlingo-stay")||"";sessionStorage.removeItem("mlingo-once");sessionStorage.removeItem("mlingo-stay");}catch(e){}
