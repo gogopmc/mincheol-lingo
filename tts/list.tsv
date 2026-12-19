@@ -119,3 +119,73 @@ bfb3a517a059	fr	Oui, c'est tout. Je peux payer par carte ?	0%	fr-FR-DeniseNeural
 caa04ce9c2be	ko	물론이죠.	+12%	ko-KR-SunHiNeural	
 4a1608d88134	fr	Merci, bonne journée !	0%	fr-FR-DeniseNeural	
 9d04fd975910	ko	감사합니다, 좋은 하루 보내세요!	+12%	ko-KR-SunHiNeural	
+54eaef74a702	ja	ご飯	0%	ja-JP-MayuNeural	
+e953fd4f8be9	ko	밥	+12%	ko-KR-SunHiNeural	
+583c2dd67ad4	ja	ホカホカ	0%	ja-JP-MayuNeural	
+0e12e1b07fa2	ko	따끈따끈	+12%	ko-KR-SunHiNeural	
+ab1ac4dada32	ja	食べたい	0%	ja-JP-MayuNeural	
+228780618743	ko	먹고 싶다	+12%	ko-KR-SunHiNeural	
+4ff4e20bf376	ja	ないと	0%	ja-JP-MayuNeural	
+babcb91414c6	ko	없으면~	+12%	ko-KR-SunHiNeural	
+301c18dcc6b7	ja	困る	0%	ja-JP-MayuNeural	
+0976ef40002d	ko	곤란하다	+12%	ko-KR-SunHiNeural	
+977023bbb0c1	ja	炭水化物	0%	ja-JP-MayuNeural	
+33c6118813e3	ko	탄수화물	+12%	ko-KR-SunHiNeural	
+2cbede1eb151	ja	二つ	0%	ja-JP-MayuNeural	
+d5423fa24543	ko	두 개	+12%	ko-KR-SunHiNeural	
+a8cf911c319b	ja	関西人	0%	ja-JP-MayuNeural	
+92cce1110c88	ko	간사이 사람	+12%	ko-KR-SunHiNeural	
+9a9dce3d70c4	ja	みんな	0%	ja-JP-MayuNeural	
+3a4e5f22ca51	ko	모두	+12%	ko-KR-SunHiNeural	
+b747b9ff1de7	ja	そうなの	0%	ja-JP-MayuNeural	
+988f882fe813	ko	그래?	+12%	ko-KR-SunHiNeural	
+3051575ff755	ja	おかず	0%	ja-JP-MayuNeural	
+f4985b4c50cf	ko	반찬	+12%	ko-KR-SunHiNeural	
+1519474d2a6d	ja	むしろ	0%	ja-JP-MayuNeural	
+706452017271	ko	오히려	+12%	ko-KR-SunHiNeural	
+e3386260f94a	ja	生卵	0%	ja-JP-MayuNeural	
+4aad2cdc69e5	ko	날달걀	+12%	ko-KR-SunHiNeural	
+c62450c0e508	ja	合う	0%	ja-JP-MayuNeural	
+72c262f1ccd1	ko	어울린다	+12%	ko-KR-SunHiNeural	
+5e005864b040	ja	と思う	0%	ja-JP-MayuNeural	
+cb7f9a019ca1	ko	라고 생각해	+12%	ko-KR-SunHiNeural	
+13d4f641bc48	ja	納豆	0%	ja-JP-MayuNeural	
+601e1b178d01	ko	낫토	+12%	ko-KR-SunHiNeural	
+320d16e2a3c3	ja	どないやねん	0%	ja-JP-MayuNeural	
+7b43db988478	ko	뭐야 그게	+12%	ko-KR-SunHiNeural	
+409e05d75d23	ja	ホカホカのご飯	0%	ja-JP-MayuNeural	
+e458feb1b82e	ko	따끈따끈한 밥	+12%	ko-KR-SunHiNeural	
+2f2f7ce246a7	ja	ご飯がないと困る。	0%	ja-JP-MayuNeural	
+4253b7078ed8	ko	밥이 없으면 곤란해.	+12%	ko-KR-SunHiNeural	
+4301a2245f96	ja	おかずがないと困る。	0%	ja-JP-MayuNeural	
+17912e8d5d52	ko	반찬이 없으면 곤란해.	+12%	ko-KR-SunHiNeural	
+16bd50b7ca65	ja	ご飯に合う。	0%	ja-JP-MayuNeural	
+6dc7b9889ac3	ko	밥에 어울려.	+12%	ko-KR-SunHiNeural	
+72238e313a76	ja	むしろ生卵のほうが	0%	ja-JP-MayuNeural	
+d073d375ac18	ko	오히려 날달걀 쪽이~	+12%	ko-KR-SunHiNeural	
+b54f8e90e014	ja	納豆もご飯に合う。	0%	ja-JP-MayuNeural	
+4301abfe4c4a	ko	낫토도 밥에 어울려.	+12%	ko-KR-SunHiNeural	
+b57d0256c95a	ja	今日の晩ご飯、何にする？	0%	ja-JP-MayuNeural	
+27c45ba24859	ko	오늘 저녁밥 뭐로 할래?	+12%	ko-KR-SunHiNeural	
+98a8b828fd76	ja	ホカホカのご飯が食べたい。	0%	ja-JP-MayuNeural	
+02e83572623b	ko	따끈따끈한 밥이 먹고 싶어.	+12%	ko-KR-SunHiNeural	
+6fd1382a301c	ja	また？本当にご飯が好きだね。	0%	ja-JP-MayuNeural	
+30e64f48aff0	ko	또? 정말 밥을 좋아하네.	+12%	ko-KR-SunHiNeural	
+1b79f528f1f5	ja	うん、ご飯がないと困るんだ。	0%	ja-JP-MayuNeural	
+ede9f7cc1e0d	ko	응, 밥이 없으면 곤란하거든~	+12%	ko-KR-SunHiNeural	
+6ff9651e83e6	ja	じゃあ、お好み焼きとご飯はどう？	0%	ja-JP-MayuNeural	
+03fe7812572e	ko	그럼 오코노미야키랑 밥은 어때?	+12%	ko-KR-SunHiNeural	
+e2c9e1819b36	ja	それ、炭水化物が二つだよ。	0%	ja-JP-MayuNeural	
+b277721db209	ko	그거 탄수화물이 두 개야.	+12%	ko-KR-SunHiNeural	
+5135d401c086	ja	関西ならふつうだよ。お好み焼きはおかずだから。	0%	ja-JP-MayuNeural	
+e11b3ecaf350	ko	간사이라면 보통이야. 오코노미야키는 반찬이니까~	+12%	ko-KR-SunHiNeural	
+aff336af2063	ja	関西人はみんなそうなの？	0%	ja-JP-MayuNeural	
+0f4d756951c8	ko	간사이 사람은 다 그래?	+12%	ko-KR-SunHiNeural	
+8708780d977f	ja	うちはそうだよ。納豆ご飯も好き？	0%	ja-JP-MayuNeural	
+4e37407cdfbb	ko	우리 집은 그래. 낫토밥도 좋아해?	+12%	ko-KR-SunHiNeural	
+68251537f922	ja	むしろ生卵のほうがご飯に合うと思う。	0%	ja-JP-MayuNeural	
+be940986608e	ko	오히려 날달걀 쪽이 밥에 어울린다고 생각해.	+12%	ko-KR-SunHiNeural	
+b7860e89bd79	ja	じゃあ、たこ焼きも作ろうか。	0%	ja-JP-MayuNeural	
+b3a714c1fb7e	ko	그럼 타코야키도 만들까?	+12%	ko-KR-SunHiNeural	
+ecda9dec80cd	ja	どないやねん！それも炭水化物だよ。	0%	ja-JP-MayuNeural	
+6d8388c7f0bf	ko	뭐야 그게! 그것도 탄수화물이야.	+12%	ko-KR-SunHiNeural	
