@@ -121,6 +121,8 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--amber);outline-
 .rk{display:flex;justify-content:space-between;align-items:center;padding:10px 12px;border-radius:12px;background:var(--bg);font-weight:600}
 .rk.me{background:var(--amber-soft);color:var(--amber)}
 .rk .no{font-weight:700;width:46px}
+.subrow{margin-top:8px}.actbar .btn.sub{min-height:46px;margin-top:0;padding:4px 10px;text-decoration:none;align-self:stretch;font-size:15px}.btn.sub{min-height:46px;font-size:15px;border:1px solid var(--line);background:var(--surface);color:var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;padding:4px 10px}.btn.sub small{font-size:11.5px;font-weight:500;color:var(--muted)}.btn.sub.none2{color:var(--no)}.btn.sub.known{color:var(--ok)}
+.lsel .btn{display:flex;flex-direction:column;align-items:center;gap:2px}.lsel .btn small{font-size:12px;font-weight:500;opacity:.8}
 .choice{min-height:54px;border-radius:14px;border:1px solid var(--line);background:var(--surface);font-size:16px;font-weight:600;text-align:left;padding:10px 14px}
 .choice.right{background:var(--ok-soft);border-color:var(--ok);color:var(--ok)}
 .choice.wrongc{background:var(--no-soft);border-color:var(--no);color:var(--no)}
@@ -501,7 +503,7 @@ function docFor(n){return docBase?docBase.doc("ml-p-"+Array.from(n).map(c=>c.cod
 /* ---------- 숨김 학습 로그 (화면에 안 보임, 오류 점검용) ----------
    기기: localStorage "mlingo-log-이름" 최근 5000건 / 계정 DB: "ml-log-사용자키-날짜" 하루치 문서
    한 줄 = [시각, 문제번호(step), 세션ID, 종류, ...내용] */
-const APP_VER="m1";let LOGDAY=[],logT=null,logDayKey="";
+const APP_VER="m2";let LOGDAY=[],logT=null,logDayKey="";
 function ukey(n){return Array.from(n).map(c=>c.codePointAt(0).toString(36)).join("");}
 function logEv(type,...a){if(!me)return;try{const e=[Date.now(),S.step,SESS,type,...a];
   const k="mlingo-log-"+me;const all=lsGet(k,[]);all.push(e);if(all.length>5000)all.splice(0,all.length-5000);lsSet(k,all);
@@ -746,6 +748,12 @@ function pickWords(it,ws){const bar=$("#actin");bar.innerHTML="";const sel=new S
   const g=el("div","actions two");const skip=el("button","btn ghost","단어는 다 알아요");skip.onclick=()=>grade(it.id,"no");
   const okb=el("button","btn no","선택 완료");okb.onclick=()=>{logEv("WORDPICK",it.id,[...sel]);sel.forEach(wrongWord);if(sel.size)toast(sel.size+"개 단어를 더 연습할게요");grade(it.id,"no");};
   g.append(skip,okb);bar.append(g);}
+/* 전혀 몰라요: 아래 단계를 모두 틀린 것으로 돌리고(단어 먼저, 문장은 그 뒤) 이 항목은 그다음에 다시 낸다. 단어 하나면 처음 배울 때처럼 짧은 간격부터 다시 */
+function forgetAll(it){const ds=(DESC[it.id]||[]).filter(id=>S.st[id]);const lv=id=>(BY[id]&&BY[id].dn&&BY[id].dn.length)?1:0;
+  ds.sort((a,b)=>lv(a)-lv(b)).forEach((id,i)=>{const st=S.st[id];delete st.kn;delete st.eo;wrongWord(id);const at=S.step+2+i;retryQ=retryQ.filter(x=>x.id!==id);retryQ.push({id,at,pk:true});st.dueStep=at;st.dueAt=null;});
+  const st=S.st[it.id];if(st){delete st.eo;st.lad=0;}logEv("NONE",it.id,ds.length);grade(it.id,"no");
+  const s2=S.st[it.id];if(s2&&ds.length&&s2.dueStep!=null){const at=S.step+3+ds.length;retryQ=retryQ.filter(x=>x.id!==it.id);retryQ.push({id:it.id,at});s2.dueStep=at;}
+  toast("처음부터 다시 배워요");}
 function ladWrong(cid){if(!S.st[cid])return;wrongWord(cid);const at=S.step+3+Math.floor(Math.random()*3);retryQ=retryQ.filter(x=>x.id!==cid);retryQ.push({id:cid,at,pk:true});S.st[cid].dueStep=at;}
 function pickParts(it){const bar=$("#actin");bar.innerHTML="";const sel=new Set();
   bar.append(el("div","selfnote","어느 부분이 어려웠어요? 고른 부분을 몇 문제 뒤에 짧게 연습해요."));
@@ -796,7 +804,7 @@ function show(c,resume){try{const it0=BY[c.id];const ts=[];const addI=x=>{if(!x)
     const others=ITEMS.filter(x=>x.t==="l"&&x.id!==it.id).map(x=>x.m);const opts=[it.m,...others.sort(()=>Math.random()-.5).slice(0,2)].sort(()=>Math.random()-.5);
     const ac=el("div","actions");opts.forEach(o=>{const b=el("button","choice",o);b.onclick=()=>{
       const right=o===it.m;[...ac.children].forEach(x=>{x.disabled=true;if(x.textContent===it.m)x.classList.add("right");});if(!right)b.classList.add("wrongc");
-      task.remove();card.append(answer(it,true));setTimeout(()=>grade(it.id,right?"ok":"no"),right?900:1800);};ac.append(b);});
+      task.remove();card.append(answer(it,true));if(!right){setTimeout(()=>grade(it.id,"no"),1800);return;}setTimeout(()=>{if(window.__curId!==it.id)return;bar.innerHTML="";const g=el("div","actions two lsel");const fq=el("button","btn ghost","자주 듣기");fq.append(el("small",null,"계속 연습해요"));fq.onclick=()=>grade(it.id,"ok");const ls=el("button","btn ok known2","덜 듣기");ls.append(el("small",null,"가끔만 나와요"));ls.onclick=()=>grade(it.id,"known");g.append(fq,ls);bar.append(g);hush();say(it.ja);},500);};ac.append(b);});
     bar.append(ac);(async()=>{const t=++tok;await wait(200);if(t!==tok)return;await say(it.ja,0.9);})();return;}
   const task=el("div","task");const mic=el("div","mic");mic.innerHTML=MIC;task.append(mic);task.append(el("div","ko",it.m));
   task.append(el("div","hint",it.t==="d"?"상대에게 이어서 "+LN+"로 말해 보세요":LN+"로 소리 내어 말해 보세요"));card.append(task);
@@ -805,7 +813,8 @@ function show(c,resume){try{const it0=BY[c.id];const ts=[];const addI=x=>{if(!x)
     bar.innerHTML="";bar.append(el("div","selfnote","인식 오류를 막기 위해 이 앱은 음성 인식을 쓰지 않아요. 직접 채점해 주세요."));
     const g=el("div","actions two");const no=el("button","btn no","틀렸어요");no.onclick=()=>{if(it.dn&&it.dn.length){if(it.dn.length===1){ladWrong(it.dn[0]);return grade(it.id,"no");}return pickParts(it);}const ws=(it.t==="s"||it.t==="d")?wordsOf(it).filter(w=>S.st[w]):[];if(!ws.length)return grade(it.id,"no");pickWords(it,ws);};
     const ok=el("button","btn ok","맞았어요");ok.onclick=()=>grade(it.id,"ok");g.append(no,ok);bar.append(g);
-    bar.append(knownBtn(()=>grade(it.id,"known")));hush();say(it.ja);};
+    const g2=el("div","actions two subrow");const nb=el("button","btn sub none2","전혀 몰라요");nb.append(el("small",null,"처음부터 다시 배워요"));nb.onclick=()=>forgetAll(it);
+    const kb=el("button","btn sub known","이미 알아요");kb.append(el("small",null,"거의 안 나와요"));kb.onclick=()=>grade(it.id,"known");g2.append(nb,kb);bar.append(g2);hush();say(it.ja);};
   ac.append(rv);bar.append(ac);
   (async()=>{const t=++tok;if(it.cue){await say(it.cue.ja);if(t!==tok)return;await wait(400);}if(t!==tok)return;await sayKo(it.m);})();
 }
@@ -1051,18 +1060,21 @@ showTip();
 const vis=b=>b&&b.offsetParent!==null&&!b.disabled;
 function visBtns(){const cvOn=!$("#conv").hidden;const scope=[...document.querySelectorAll(cvOn?".rpsheet button,#conv #cvBar button":".offer:not([hidden]) button,.rpsheet button,#actin button,#card button")];return scope.filter(vis);}
 function findBtn(re){return visBtns().find(b=>re.test(b.textContent));}
-function keyAct(k){if(!$("#startView").hidden)return false;
-  if(k==="ok"){const b=findBtn(/^맞았어요/);if(b){b.click();return true;}}
-  if(k==="no"){const b=findBtn(/^틀렸어요/);if(b){b.click();return true;}}
-  if(k==="known"){const b=visBtns().find(b=>b.classList.contains("known"));if(b){b.click();return true;}}
+function lvClose(){const o=$("#lvup");if(o&&!o.hidden){o.hidden=true;o.onclick=null;return true;}return false;}
+function keyAct(k){if(lvClose())return true;if(!$("#startView").hidden)return false;
+  if(k==="ok"){const b=findBtn(/^맞았어요/)||findBtn(/^덜 듣기/);if(b){b.click();return true;}}
+  if(k==="no"){const b=findBtn(/^틀렸어요/)||findBtn(/^자주 듣기/);if(b){b.click();return true;}}
+  if(k==="none"){const b=visBtns().find(b=>b.classList.contains("none2"));if(b){b.click();return true;}}
+  if(k==="known"){const b=visBtns().find(b=>b.classList.contains("known")||b.classList.contains("known2"));if(b){b.click();return true;}}
   if(k==="replay"){if(CV){const r=[...document.querySelectorAll("#cvLog .rp")].pop();if(r){r.click();return true;}}
     const r=visBtns().find(b=>b.classList.contains("replay"));if(r){r.click();return true;}
     if(window.__curId&&BY[window.__curId]){hush();say(BY[window.__curId].ja);return true;}}
-  if(k==="primary"){const bs=visBtns().filter(b=>!/^(맞았어요|틀렸어요)/.test(b.textContent)&&!b.classList.contains("known")&&!b.classList.contains("replay")&&!b.classList.contains("rp"));
+  if(k==="primary"){const bs=visBtns().filter(b=>!/^(맞았어요|틀렸어요)/.test(b.textContent)&&!b.classList.contains("known")&&!b.classList.contains("none2")&&!b.classList.contains("replay")&&!b.classList.contains("rp"));
     if(findBtn(/^맞았어요/))return false;const b=bs[bs.length-1];if(b){b.click();return true;}}
   return false;}
 document.addEventListener("keydown",e=>{const t=e.target;if(t&&(t.tagName==="INPUT"||t.tagName==="TEXTAREA"))return;if(e.metaKey||e.ctrlKey||e.altKey)return;
-  const m={ArrowRight:"ok",ArrowLeft:"no",ArrowUp:"replay",ArrowDown:"known"," ":"primary",Enter:"primary"}[e.key];
+  if(lvClose()){e.preventDefault();return;}
+  const m=e.shiftKey&&e.key==="ArrowLeft"?"none":{ArrowRight:"ok",ArrowLeft:"no",ArrowUp:"replay",ArrowDown:"known"," ":"primary",Enter:"primary"}[e.key];
   if(m&&keyAct(m))e.preventDefault();});
 try{if("mediaSession" in navigator){const ms=navigator.mediaSession;ms.metadata=new MediaMetadata({title:"트리니 링고",artist:LN+" 학습"});
   const fwd=()=>keyAct("ok")||keyAct("primary"),back=()=>keyAct("no")||keyAct("replay");
