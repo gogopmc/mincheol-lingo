@@ -39,12 +39,12 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--amber);outline-
 .app{max-width:560px;margin:0 auto;min-height:100vh;display:flex;flex-direction:column;padding:0 16px 96px}
 
 /* start screen */
-.start{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:32px 20px;max-width:440px;margin:0 auto;text-align:center}
+.start{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding:14px 20px 28px;max-width:440px;margin:0 auto;text-align:center}
 .logo{width:116px;height:116px;border-radius:32px;background:var(--amber);display:grid;place-items:center;box-shadow:0 14px 40px -12px rgba(217,115,0,.55)}
 .logo svg{width:70px;height:70px}
-.wordmark{margin-top:20px;font-weight:700;letter-spacing:.18em;font-size:13px;color:var(--muted)}
-.wordmark2{font-family:"Zen Kaku Gothic New",sans-serif;font-weight:900;font-size:44px;line-height:1.1;margin-top:2px}
-.wordmark3{color:var(--muted);font-size:14px;margin-top:6px}
+.wordmark{margin-top:20px;font-weight:700;letter-spacing:.18em;font-size:11px;color:var(--muted)}
+.wordmark2{font-family:"Zen Kaku Gothic New",sans-serif;font-weight:900;font-size:34px;line-height:1.1;margin-top:0}
+.wordmark3{color:var(--muted);font-size:13px;margin-top:2px}
 .who{width:100%;margin-top:32px;text-align:left}
 .who h3{font-size:14px;color:var(--muted);margin:0 0 8px;font-weight:600}
 .plist{display:flex;flex-wrap:wrap;gap:8px}
@@ -53,11 +53,21 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--amber);outline-
 .addrow{display:flex;gap:8px;margin-top:10px}
 .addrow input{flex:1;min-width:0;font:inherit;padding:10px 14px;border-radius:12px;border:1px solid var(--line);background:var(--surface);color:var(--ink)}
 .addrow button{padding:0 14px;border-radius:12px;border:1px solid var(--line);background:var(--surface);font-weight:600}
-.go{width:100%;margin-top:22px;min-height:60px;border-radius:18px;background:var(--amber);color:var(--amber-ink);font-size:19px;font-weight:700}
+.go{width:100%;margin-top:12px;min-height:52px;border-radius:18px;background:var(--amber);color:var(--amber-ink);font-size:19px;font-weight:700}
 .go:disabled{opacity:.4}
+.signed{width:100%;margin-top:10px;padding:8px 12px;border-radius:12px;background:var(--surface);border:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:14px;box-sizing:border-box}
+.signed b{color:var(--amber)}.signed .chg{margin:0;font-size:12.5px;white-space:nowrap}
+.autochk{display:flex;align-items:center;gap:8px;margin-top:10px;font-size:14px;font-weight:600}.autochk input{width:20px;height:20px;accent-color:var(--amber)}.autochk small{font-weight:400;color:var(--muted);font-size:12px}
+.addsc{width:100%;margin-top:12px;padding:14px 16px 14px;border-radius:18px;background:var(--surface);border:1px solid var(--line);border-left:5px solid var(--amber);text-align:left;box-sizing:border-box}
+.addsc h3{margin:0 0 6px;font-size:16px}.addsc p{margin:0 0 8px;font-size:14px;line-height:1.55}
+.addsc ul{margin:0 0 12px;padding-left:18px;color:var(--muted);font-size:13px;line-height:1.6}.addsc .btn{width:100%}
+.newwho{margin-top:14px;padding:12px 14px;border:1px dashed var(--line);border-radius:14px;font-size:13px}
+.newwho h3{font-size:13px;margin:0 0 6px}
+.steps{margin:0 0 10px;padding-left:20px;color:var(--muted);font-size:12.5px;line-height:1.6}
+.guide{margin:0;padding-left:20px;font-size:13.5px;line-height:1.7}.guide li{margin-bottom:4px}
 .staffonly{margin:14px 0 0;font-size:11.5px;color:var(--muted);text-align:center;word-break:keep-all}
-.langseg{display:flex;gap:0;margin:16px auto 0;border:1px solid var(--line);border-radius:14px;overflow:hidden;width:100%;max-width:320px;background:var(--surface)}.langseg button{flex:1;font:inherit;font-size:15px;font-weight:700;padding:11px 0;border:0;background:none;color:var(--muted);cursor:pointer}.langseg button.on{background:var(--amber);color:#fff}
-.tipline{margin:16px 0 4px;padding:10px 14px;border-radius:14px;background:var(--amber-soft);color:var(--ink);font-size:14px;line-height:1.5;text-align:center;width:100%;box-sizing:border-box;word-break:keep-all}
+.langseg{display:flex;gap:0;margin:10px auto 0;border:1px solid var(--line);border-radius:14px;overflow:hidden;width:100%;max-width:320px;background:var(--surface)}.langseg button{flex:1;font:inherit;font-size:15px;font-weight:700;padding:11px 0;border:0;background:none;color:var(--muted);cursor:pointer}.langseg button.on{background:var(--amber);color:#fff}
+.tipline{margin:10px 0 0;padding:7px 12px;border-radius:14px;background:var(--amber-soft);color:var(--ink);font-size:13px;line-height:1.45;text-align:center;width:100%;box-sizing:border-box;word-break:keep-all}
 .cardwrap{position:relative}.flag{position:absolute;bottom:8px;right:8px;border:0;background:none;font-size:15px;opacity:.45;padding:6px;cursor:pointer;z-index:2}.flag:hover{opacity:1}
 .rpsheet{position:fixed;inset:0;z-index:80;background:rgba(0,0,0,.45);display:flex;align-items:flex-end;justify-content:center}
 .rpsheet .box{background:var(--surface);color:var(--ink);width:100%;max-width:560px;border-radius:20px 20px 0 0;padding:18px 16px calc(18px + env(safe-area-inset-bottom))}
@@ -252,7 +262,7 @@ nav.tabs button[aria-selected="true"]{color:var(--amber)}
 @keyframes bounce{0%{transform:scale(.3);opacity:0}100%{transform:scale(1);opacity:1}}
 @keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
 @media (prefers-reduced-motion: reduce){.lvburst,.lvbox,.cf{animation:none}}
-.mascot{width:190px;height:190px}
+.mascot{width:124px;height:124px}
 .chick{width:100%;height:100%;animation:bob 2.4s ease-in-out infinite;transform-origin:50% 90%;overflow:visible}
 .chick .blink{animation:blink 4s infinite;transform-origin:center;transform-box:fill-box}
 .chick .wing{animation:wave 1.2s ease-in-out infinite;transform-origin:150px 116px;transform-box:view-box}
@@ -316,21 +326,34 @@ nav.tabs button[aria-selected="true"]{color:var(--amber)}
           <path d="M90 99q6 3 12 0" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
           <g fill="#D97300"><circle cx="30" cy="58" r="5"/><path d="M34 58V38l10-3v6l-7 2v15" stroke="#D97300" stroke-width="2.5" fill="none" stroke-linejoin="round"/><circle cx="22" cy="92" r="3.6"/><path d="M25.5 92V78" stroke="#D97300" stroke-width="2.2"/></g>
         </svg></div>
-  <div class="wordmark" style="margin-top:6px">MINCHEOL</div>
+  <div class="wordmark" style="margin-top:0">MINCHEOL</div>
   <div class="wordmark2" id="wm2">민철링고</div>
   <div class="wordmark3">대본으로 배우는 회화</div>
   <div class="langseg" id="langSeg"><button data-l="ja">일본어</button><button data-l="en">영어</button><button data-l="zh">중국어</button><button data-l="fr">프랑스어</button></div>
   <p class="tipline" id="tipline"></p>
-  <div class="who">
+  <div class="signed" id="signedBox" hidden><span><b id="signedName"></b>님으로 로그인되어 있어요</span><button class="chg" id="logoutBtn">로그아웃</button></div>
+  <div class="who" id="whoBox">
     <h3>누가 공부하나요?</h3>
     <div class="plist" id="plist"></div>
   </div>
-  <div class="who" id="pinBox" hidden><h3 id="pinLabel">비밀번호 4자리</h3><input id="pin" class="pinin" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="4" placeholder="••••" aria-label="비밀번호 4자리"></div>
-  <div class="who" id="newWho" style="margin-top:14px;font-size:12px;opacity:.75"><h3 style="font-size:12px;margin:0 0 4px">처음이세요? 이름을 넣고 비밀번호를 정하면 가입 신청이 돼요</h3>
+  <div class="who" id="pinBox" hidden><h3 id="pinLabel">비밀번호 4자리</h3><input id="pin" class="pinin" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="4" placeholder="••••" aria-label="비밀번호 4자리"><label class="autochk"><input type="checkbox" id="autoChk"> 자동 로그인 <small>다음부터 비밀번호 없이 바로 시작해요</small></label></div>
+  <div class="who newwho" id="newWho"><h3>처음이세요? 가입 신청하기</h3>
+    <ol class="steps"><li>아이디(이름)를 넣고 추가를 눌러요</li><li>비밀번호 숫자 4자리를 정하고 시작하기를 눌러요</li><li>앱 마스터가 승인하면 들어올 수 있어요</li></ol>
     <div class="addrow"><input id="newName" placeholder="아이디(이름)" maxlength="12" aria-label="새 사용자 이름"><button id="addBtn">추가</button></div>
   </div>
   <button class="go" id="goBtn" disabled>시작하기</button>
-  <p class="staffonly">가입 신청 후 승인된 사용자만 이용할 수 있어요.</p>
+  <div class="addsc" id="addSc">
+    <h3>공부할 대본 추가하기</h3>
+    <p>배우고 싶은 장면이나 대화를 보내 주세요. 앱 마스터가 나만의 대본으로 만들어 앱에 넣어 드려요.</p>
+    <ul>
+      <li>대화 원문을 붙여 넣어도, 한국어로만 써도, 장면 설명만 적어도 돼요.</li>
+      <li>단어부터 문장, 대화까지 차근차근 익히는 대본으로 만들어져요.</li>
+      <li>완성되면 대본 탭에 추가되고, 나에게만 보여요.</li>
+      <li>반영이 늦거나 급하면 앱 마스터에게 요청해 주세요.</li>
+    </ul>
+    <button class="btn ghost" id="addScBtn">대본 신청하러 가기</button>
+  </div>
+  <p class="staffonly">승인된 사용자만 이용할 수 있어요. 승인이 필요하면 앱 마스터에게 요청해 주세요.</p>
 </section>
 
 <div class="app" id="mainView" hidden>
@@ -353,6 +376,8 @@ nav.tabs button[aria-selected="true"]{color:var(--amber)}
 
   <section id="summary" hidden></section>
   <section id="status" hidden></section>
+  <section id="req" hidden></section>
+  <section id="admin" hidden></section>
   <section id="script" hidden>
     <div id="uchips"></div>
     <div id="scDetail" hidden>
@@ -368,8 +393,10 @@ nav.tabs button[aria-selected="true"]{color:var(--amber)}
 <div class="actbar" id="actbar" hidden><div class="in" id="actin"></div></div>
 <nav class="tabs" id="tabs" hidden><div class="in" role="tablist">
   <button role="tab" aria-selected="true" data-tab="study">연습</button>
-  <button role="tab" aria-selected="false" data-tab="status">내 현황</button>
   <button role="tab" aria-selected="false" data-tab="script">대본</button>
+  <button role="tab" aria-selected="false" data-tab="req">신청·안내</button>
+  <button role="tab" aria-selected="false" data-tab="status">내 현황</button>
+  <button role="tab" aria-selected="false" data-tab="admin" id="tabAdmin" hidden>관리</button>
 </div></nav>
 <div class="lvup" id="lvup" hidden><div class="lvburst"></div><div class="lvbox"><div class="lvchick"><svg viewBox="0 0 200 200" class="chick small" aria-label="민철링고 캐릭터">
           <ellipse cx="96" cy="190" rx="56" ry="6" fill="#000" opacity=".1"/>
@@ -496,7 +523,11 @@ let remoteReady=false;
 async function fetchRemote(){const d=docFor(me);if(!d)return null;try{const sn=await d.get();if(!sn.exists)return null;const raw=sn.data();if(raw.json){try{return JSON.parse(raw.json);}catch(e){return null;}}return raw;}catch(e){logEv("ERR","fetch "+String(e.message).slice(0,120));return "ERR";}}
 async function pullRemote(){const d=docFor(me);if(!d)return;try{const sn=await d.get();if(sn.exists){const raw=sn.data();let r=raw;try{if(raw.json)r=JSON.parse(raw.json);}catch(e){}if(r&&r.v===1&&(r.updated||0)>(S.updated||0)){S=Object.assign(fresh(),r);lsSet(SKEY(me),S);hud();if(!cur||cur.type==="done")next();}}else if(S.updated)save();}catch(e){}}
 let showAll=false;
-function renderProfiles(){const pl=$("#plist");pl.innerHTML="";const last=lsGet("mlingo-last","");
+const signedUser=()=>{const a=lsGet("mlingo-auto","");return a&&pins[a]&&profiles.includes(a)?a:"";};
+function renderProfiles(){const su=signedUser();$("#signedBox").hidden=!su;$("#whoBox").hidden=!!su;
+  if(su){picked=su;$("#signedName").textContent=su;$("#pin").value=pins[su];$("#pinBox").hidden=true;$("#newWho").hidden=true;$("#goBtn").disabled=false;$("#goBtn").textContent=su+"님, 시작하기";$("#autoChk").checked=true;return;}
+  $("#goBtn").textContent="시작하기";$("#autoChk").checked=lsGet("mlingo-autopref",true)!==false;
+  const pl=$("#plist");pl.innerHTML="";const last=lsGet("mlingo-last","");
   const solo=!showAll&&last&&profiles.includes(last);if(solo&&!picked)picked=last;
   $("#newWho").hidden=!!solo;const lst=solo?[last]:profiles;
   lst.forEach(n=>{const b=el("button","pbtn",n);b.setAttribute("aria-pressed",n===picked);b.onclick=()=>{picked=n;$("#pin").value="";renderProfiles();};pl.append(b);});if(solo){const c=el("button","chg","사용자 변경");c.onclick=()=>{showAll=true;picked=null;$("#pin").value="";renderProfiles();};pl.append(c);}needPin();$("#goBtn").disabled=!picked;if(solo)setTimeout(()=>{try{$("#pin").focus();}catch(e){}},50);}
@@ -786,25 +817,28 @@ function showSummary(){logEv("QUIT",{today:S.todayN,wrong:S.todayWrong});flushLo
   if(!w.length)p2.append(el("div","empty","오늘 틀린 표현이 없어요. 완벽해요!"));else{const l=el("div","wl");w.forEach(([id,c])=>BY[id]&&l.append(wrongItem(BY[id],c)));p2.append(l);}
   v.append(p2);
   const b1=el("button","btn primary","조금 더 할래요");b1.style.width="100%";b1.onclick=()=>tab("study");
-  const b2=el("button","btn ghost","사용자/언어 바꾸기");b2.style.cssText="width:100%;margin-top:10px";b2.onclick=toStart;
-  v.append(b1,b2);
-  ["study","status","script"].forEach(x=>$("#"+x).hidden=true);v.hidden=false;
+  const b2=el("button","btn ghost","언어 바꾸기");b2.style.cssText="width:100%;margin-top:10px";b2.onclick=()=>toStart(true);const b3=el("button","btn ghost","로그아웃");b3.style.cssText="width:100%;margin-top:10px";b3.onclick=()=>toStart(false);
+  v.append(b1,b2,b3);
+  ["study","status","script","req","admin"].forEach(x=>$("#"+x).hidden=true);v.hidden=false;
   document.querySelectorAll("nav.tabs button").forEach(x=>x.setAttribute("aria-selected","false"));
 }
 
-/* ---------- 내 현황 ---------- */
-function renderStatus(){
-  const v=$("#status");v.innerHTML="";
-  if(me===ADMIN){const ap=el("div","panel");ap.append(el("h3",null,"가입 신청"));const wait=profiles.filter(n=>n!==ADMIN&&okm[n]===undefined);
+/* ---------- 관리 (앱 마스터만) ---------- */
+function renderAdmin(){const v=$("#admin");v.innerHTML="";if(me!==ADMIN)return;
+  const ap=el("div","panel");ap.append(el("h3",null,"가입 신청"));ap.append(el("div","sub","승인하면 바로 들어올 수 있어요."));const wait=profiles.filter(n=>n!==ADMIN&&okm[n]===undefined);
     if(!wait.length)ap.append(el("div","sub","기다리는 신청이 없어요."));
     wait.forEach(n=>{const r=el("div","adm");r.append(el("span",null,n));const bx=el("span");const y=el("button","btn ok","승인"),no=el("button","btn ghost","거절");
-      const setOk=val=>{okm[n]=val;lsSet("mlingo-ok",okm);if(window.__pd)window.__pd.set({ok:{[n]:val}},{merge:true}).catch(()=>toast("저장 실패, 다시 눌러 주세요"));toast(n+(val?"님 승인":"님 거절"));renderStatus();};
+      const setOk=val=>{okm[n]=val;lsSet("mlingo-ok",okm);if(window.__pd)window.__pd.set({ok:{[n]:val}},{merge:true}).catch(()=>toast("저장 실패, 다시 눌러 주세요"));toast(n+(val?"님 승인":"님 거절"));renderAdmin();};
       y.onclick=()=>setOk(true);no.onclick=()=>setOk(false);bx.append(y,no);r.append(bx);ap.append(r);});
-    const rq=el("div","panel");rq.append(el("h3",null,"대본 신청 목록"));const lst=el("div","reqlist");rq.append(lst);
+    const rq=el("div","panel");rq.append(el("h3",null,"대본 신청 목록"));rq.append(el("div","sub","대본을 만들어 올리면 신청자 화면에 완료로 표시돼요."));const lst=el("div","reqlist");rq.append(lst);
     if(docBase)docBase.doc("ml-reqs").get().then(sn=>{const it=sn.exists?(sn.data().items||{}):{};const a=Object.entries(it).sort((x,y)=>y[1].at-x[1].at);
       if(!a.length)lst.append(el("div","sub","아직 신청이 없어요."));
       a.forEach(([id,r])=>{const d=el("div");d.append(el("span",null,r.name+" · "+r.lang+" · "+r.title));d.append(el("span",null,reqDone(id)?"완료":new Date(r.at).toLocaleDateString()));lst.append(d);});}).catch(()=>{});
     v.append(ap,rq);}
+
+/* ---------- 내 현황 ---------- */
+function renderStatus(){
+  const v=$("#status");v.innerHTML="";
   const mk=monthKey();window.__rk=window.__rk||{};const rows=profiles.filter(isOK).map(n=>{const s=n===me?S:(window.__rk[n]||lsGet(SKEY(n),{}));return{n,x:((s.mxp||{})[mk])||0};}).sort((a,b)=>b.x-a.x);
   if(docBase&&(!window.__rkT||Date.now()-window.__rkT>60000)){window.__rkT=Date.now();Promise.all(profiles.filter(n=>n!==me&&isOK(n)).map(n=>docFor(n).get().then(sn=>{if(sn.exists)window.__rk[n]={mxp:sn.data().mxp||{}};}).catch(()=>{}))).then(()=>{if(!$("#status").hidden)renderStatus();});}
   const pr=el("div","panel");pr.append(el("h3",null,(new Date().getMonth()+1)+"월 순위"));pr.append(el("div","sub","이번 달에 얻은 경험치 기준이에요. 매달 1일에 새로 시작해요."));
@@ -837,7 +871,7 @@ const unitOpen=u=>learnPct(UI_(u))>=100;
 const convOpen=u=>unitOpen(u)&&progress(UI_(u))>=50;
 const reqDone=id=>Object.values(window.__ML||{}).some(us=>us.some(U=>U.req===id));
 function reqForm(){const o=el("div","reqf");const b=el("div","box");o.append(b);
-  b.append(el("h3",null,"대본 신청하기"));b.append(el("div","sub","배우고 싶은 대화를 보내 주세요. 준비되면 대본 탭에 내 대본으로 추가돼요."));
+  b.append(el("h3",null,"대본 신청하기"));b.append(el("div","sub","배우고 싶은 대화를 보내 주세요. 앱 마스터가 대본을 만들어 반영하면 대본 탭에 내 대본으로 추가돼요."));
   const lab=t=>el("label",null,t);
   const lang=document.createElement("select");[["일본어","ja"],["영어","en"],["중국어","zh"],["프랑스어","fr"],["기타 (직접 입력)","etc"]].forEach(([t,v])=>{const op=document.createElement("option");op.textContent=t;op.value=v;if(v===LANG)op.selected=true;lang.append(op);});
   const other=document.createElement("input");other.placeholder="배우고 싶은 언어";other.hidden=true;lang.onchange=()=>{other.hidden=lang.value!=="etc";};
@@ -851,19 +885,28 @@ function reqForm(){const o=el("div","reqf");const b=el("div","box");o.append(b);
     if(!ti.value.trim()||!tx.value.trim()){toast("제목과 대본(또는 장면 설명)을 넣어 주세요");return;}
     const id="ml-req-"+Date.now()+"-"+ukey(me);const rec={name:me,lang:L,title:ti.value.trim(),text:tx.value.trim(),memo:mm.value.trim(),at:Date.now(),ver:APP_VER};
     sb.disabled=true;try{if(!docBase)throw 0;await docBase.doc(id).set(rec);await docBase.doc("ml-reqs").set({items:{[id]:{name:me,lang:L,title:rec.title,at:rec.at}}},{merge:true});
-      S.reqs=S.reqs||[];S.reqs.push({id,title:rec.title,lang:L,at:rec.at});save();o.remove();toast("신청했어요. 준비되면 대본 탭에 추가돼요");renderScript();}
+      S.reqs=S.reqs||[];S.reqs.push({id,title:rec.title,lang:L,at:rec.at});save();o.remove();toast("신청했어요. 앱 마스터가 반영하면 대본 탭에 추가돼요",4200);if(!$("#req").hidden)renderReq();}
     catch(e){sb.disabled=false;toast("전송하지 못했어요. 인터넷 연결을 확인해 주세요");}};
   g.append(c,sb);b.append(g);document.body.append(o);}
+function renderReq(){const v=$("#req");v.innerHTML="";const LNM={ja:"일본어",en:"영어",zh:"중국어",fr:"프랑스어"};
+  const p1=el("div","panel");p1.append(el("h3",null,"대본 신청하기"));p1.append(el("div","sub","배우고 싶은 장면을 내 대본으로 만들어 드려요."));
+  const ol=el("ol","guide");["대화 원문을 붙여 넣거나, 한국어로 쓰거나, 장면 설명만 적어 신청해요.","앱 마스터가 대본을 만들어 앱에 반영해요.","반영되면 대본 탭에 내 대본으로 추가되고, 나에게만 보여요.","반영이 늦거나 급하면 앱 마스터에게 요청해 주세요."].forEach(x=>ol.append(el("li",null,x)));p1.append(ol);
+  p1.append(el("p","note","노래 가사나 영화·드라마 대사처럼 저작권이 있는 글은 대본으로 만들 수 없어요. 대신 비슷한 장면의 대본을 새로 만들어 드려요."));
+  const rb=el("button","btn ok","대본 신청하기");rb.style.width="100%";rb.onclick=reqForm;p1.append(rb);v.append(p1);
+  const p2=el("div","panel");p2.append(el("h3",null,"내 신청"));
+  if((S.reqs||[]).length){const rl=el("div","reqlist");S.reqs.slice().reverse().forEach(r=>{const d=el("div");d.append(el("span",null,r.title+" · "+(LNM[r.lang]||r.lang)));d.append(el("span",null,reqDone(r.id)?"완료":"준비 중"));rl.append(d);});p2.append(rl);}
+  else p2.append(el("div","sub","아직 신청한 대본이 없어요."));v.append(p2);
+  const p3=el("div","panel");p3.append(el("h3",null,"이용 안내"));const g=el("ol","guide");
+  ["단어부터 문장, 대화 순서로 쌓아 올리며 배워요. 아래 단계를 맞혀야 위 단계가 열려요.","맞히면 복습 간격이 늘어나고, 틀리면 금방 다시 나와요. 어려웠던 부분만 골라 다시 연습해요.","대본 탭에서 익힘 100%가 된 대본은 대화문을 볼 수 있고, 더 익히면 실전 연습이 열려요.","발음이나 뜻이 이상하면 문제 화면의 깃발을 눌러 알려 주세요.","가입은 앱 마스터가 승인해야 이용할 수 있어요. 함께 쓸 사람이 있으면 가입 신청 후 앱 마스터에게 승인을 요청해 주세요."].forEach(x=>g.append(el("li",null,x)));
+  p3.append(g);v.append(p3);}
 function renderScript(){const gal=$("#uchips");const det=$("#scDetail");
   if(scU==null||!unitOpen(scU)){scU=null;det.hidden=true;gal.hidden=false;gal.innerHTML="";
-    const rb=el("button","btn ok","대본 신청하기");rb.style.cssText="width:100%;margin-bottom:8px";rb.onclick=reqForm;gal.append(rb);
-    if((S.reqs||[]).length){const rl=el("div","reqlist");S.reqs.slice().reverse().forEach(r=>{const d=el("div");d.append(el("span",null,r.title+" ("+({ja:"일본어",en:"영어",zh:"중국어",fr:"프랑스어"}[r.lang]||r.lang)+")"));d.append(el("span",null,reqDone(r.id)?"완료":"준비 중"));rl.append(d);});gal.append(el("div","sub","내 신청"));gal.append(rl);}
     gal.append(el("p","note","대본을 골라 들어가요. 100% 익히면 실전 연습이 열려요."));
     const g=el("div","cgrid");UNITS.forEach((U,u)=>{const st=unitStarted(u),op=unitOpen(u);const c=el("button","ccard"+(op?"":" lk"));
       if(st){const w=el("div","cimg");const im=el("img");im.src=custImg(u);im.alt="";w.append(im);if(!op)w.append(el("span","lock","🔒"));c.append(w);}else{const w=el("div","cimg");const im=el("img");im.src=custImg(u);im.alt="";im.className="blur";w.append(im,el("span","qmk","?"));c.append(w);}
       c.append(el("div","ct",st?U.title:"???"));c.append(el("div","cs",!st?"아직 시작 안 한 대본":op?(convOpen(u)?"🎬 실전 연습 가능":"대화문 열람 가능"):"익힘 "+learnPct(UI_(u))+"%"));
       c.onclick=()=>{if(!st){toast("이 대본을 시작하면 열려요");return;}if(!op){toast("익힘 100%가 되면 대화문이 열려요 (지금 "+learnPct(UI_(u))+"%)");return;}scU=u;renderScript();};g.append(c);});
-    gal.append(g);return;}
+    gal.append(g);const hb=el("button","btn ghost","원하는 대본이 없나요? 대본 신청하기");hb.style.cssText="width:100%;margin-top:14px";hb.onclick=()=>tab("req");gal.append(hb);return;}
   gal.hidden=true;det.hidden=false;$("#scTitle").textContent=(scU+1)+". "+UNITS[scU].title;$("#scImg").src=custImg(scU);
   const cb=$("#convBtn");const co=convOpen(scU);cb.disabled=!co;cb.textContent=co?"실전 연습 (내 역할)":"🔒 실전 연습 (오래 기억 "+progress(UI_(scU))+"/50%)";
   const dl=$("#dl");dl.innerHTML="";UNITS[scU].D.forEach(d=>{const b=el("button","ln "+d.r);b.append(el("span","role",d.r==="c"?"상대":"나"));
@@ -873,21 +916,21 @@ function renderScript(){const gal=$("#uchips");const det=$("#scDetail");
 $("#playAll").onclick=async()=>{hush();const t=++tok;for(const d of UNITS[scU].D){if(t!==tok)return;await say(d.ja);await wait(600);}};
 
 /* ---------- navigation ---------- */
-function tab(name){hush();$("#actbar").hidden=name!=="study";$("#mainView").classList.toggle("withbar",name==="study");["study","status","script","summary"].forEach(x=>$("#"+x).hidden=x!==name);
+function tab(name){hush();$("#actbar").hidden=name!=="study";$("#mainView").classList.toggle("withbar",name==="study");["study","status","script","req","admin","summary"].forEach(x=>$("#"+x).hidden=x!==name);
   document.querySelectorAll("nav.tabs button").forEach(x=>x.setAttribute("aria-selected",x.dataset.tab===name));
-  if(name==="status")renderStatus();if(name==="script")renderScript();if(name==="study"){if(!cur||cur.type==="done")next();else show(cur,true);}hud();}
+  if(name==="status")renderStatus();if(name==="script")renderScript();if(name==="req")renderReq();if(name==="admin")renderAdmin();if(name==="study"){if(!cur||cur.type==="done")next();else show(cur,true);}hud();}
 document.querySelectorAll("nav.tabs button").forEach(b=>b.onclick=()=>tab(b.dataset.tab));
 $("#quitBtn").onclick=showSummary;
-function toStart(){lsSet("mlingo-auto","");remoteReady=false;hush();$("#actbar").hidden=true;$("#mainView").hidden=true;$("#tabs").hidden=true;$("#startView").hidden=false;showAll=false;picked=null;renderProfiles();try{showTip()}catch(e){}}
+function toStart(keep){if(keep!==true)lsSet("mlingo-auto","");remoteReady=false;hush();$("#actbar").hidden=true;$("#mainView").hidden=true;$("#tabs").hidden=true;$("#startView").hidden=false;showAll=false;picked=null;renderProfiles();try{showTip()}catch(e){}}
 $("#addBtn").onclick=addProfile;$("#pin").addEventListener("keydown",e=>{if(e.key==="Enter")$("#goBtn").click();});$("#newName").addEventListener("keydown",e=>{if(e.key==="Enter")addProfile();});
 $("#goBtn").onclick=async()=>{if(!picked)return;const pv=$("#pin").value.trim();
   if(!/^\d{4}$/.test(pv)){toast("비밀번호 숫자 4자리를 입력해 주세요");return;}
   if(pins[picked]&&pins[picked]!==pv){toast("비밀번호가 맞지 않아요");$("#pin").value="";return;}
   if(!pins[picked]){pins[picked]=pv;lsSet(PINKEY,pins);if(window.__pd)window.__pd.set({list:profiles,pins},{merge:true}).catch(()=>{});toast("비밀번호를 정했어요. 다음부터 이 번호로 들어와요");}
   if(!isOK(picked)){try{await Promise.race([fbP,new Promise(r=>setTimeout(r,5000))]);if(window.__pd){const sn=await Promise.race([window.__pd.get(),new Promise(r=>setTimeout(()=>r(null),5000))]);if(sn&&sn.exists){Object.assign(okm,sn.data().ok||{});lsSet("mlingo-ok",okm);}}}catch(e){}
-    if(!isOK(picked)){$("#pin").value="";toast(okm[picked]===false?"가입이 승인되지 않았어요":"가입 신청이 접수됐어요. 승인되면 들어올 수 있어요");return;}}
-  lsSet("mlingo-last",picked);lsSet("mlingo-auto",picked);
-  if(picked!==OWNER){location.reload();return;} // 사람마다 보이는 대본이 달라서 다시 불러온다
+    if(!isOK(picked)){$("#pin").value="";toast(okm[picked]===false?"가입이 승인되지 않았어요. 앱 마스터에게 문의해 주세요":"가입 신청이 접수됐어요. 앱 마스터가 승인하면 들어올 수 있어요. 필요하면 앱 마스터에게 요청해 주세요",5200);return;}}
+  lsSet("mlingo-last",picked);const ac=$("#autoChk").checked;lsSet("mlingo-autopref",ac);lsSet("mlingo-auto",ac?picked:"");
+  if(picked!==OWNER){try{sessionStorage.setItem("mlingo-once",picked);}catch(e){}location.reload();return;} // 사람마다 보이는 대본이 달라서 다시 불러온다
   $("#pin").value="";me=picked;S=Object.assign(fresh(),lsGet(SKEY(me),{}));if(S.v!==1)S=fresh();
   // 이 기기에 진도가 있으면 바로 시작하고 서버 기록은 뒤에서 맞춘다. 맞추기 전엔 서버에 저장하지 않는다(0으로 덮어쓰기 방지)
   remoteReady=false;const who=me;const hasLocal=Object.keys(S.st||{}).length>0;
@@ -901,18 +944,23 @@ $("#goBtn").onclick=async()=>{if(!picked)return;const pv=$("#pin").value.trim();
     const r=await Promise.race([fetchRemote(),new Promise(res=>setTimeout(()=>res(undefined),7000))]);gb.disabled=false;gb.textContent=oldTxt;
     if(r!==undefined&&r!=="ERR")merge(r);else{toast("기록 서버 연결이 느려요. 연결되면 자동으로 맞출게요");sync(20);}}
   else if(docBase){sync(20);}else fbP.then(()=>{if(docBase)sync(20);else remoteReady=true;});
-  $("#startView").hidden=true;$("#mainView").hidden=false;$("#tabs").hidden=false;startSession();cur=null;tab("study");};
+  $("#startView").hidden=true;$("#mainView").hidden=false;$("#tabs").hidden=false;$("#tabAdmin").hidden=me!==ADMIN;startSession();cur=null;tab("study");let af="";try{af=sessionStorage.getItem("mlingo-after")||"";sessionStorage.removeItem("mlingo-after");}catch(e){}if(af==="req"){tab("req");setTimeout(reqForm,150);}};
 function levelUp(n){const o=$("#lvup");$("#lvN").textContent=n;
   $("#lvMsg").textContent=["","","입이 트이기 시작했어요","인사가 자연스러워져요","대화 흐름이 잡혀요","말이 술술 나와요","회화 에이스!"][Math.min(6,n)]||"계속 성장 중이에요!";
   const cf=$("#confetti");cf.innerHTML="";const cols=["#F2992E","#FFD08A","#5DBB8E","#fff","#E07A64"];
   for(let i=0;i<46;i++){const p=el("i","cf");p.style.left=Math.random()*100+"vw";p.style.background=cols[i%cols.length];p.style.animationDuration=(1.6+Math.random()*1.6)+"s";p.style.animationDelay=(Math.random()*.4)+"s";cf.append(p);}
   o.hidden=false;try{sfx.src=src("__lv");sfx.play().catch(()=>{});}catch(e){}
   const close=()=>{o.hidden=true;o.onclick=null;};o.onclick=close;setTimeout(close,2600);}
-let toastT;function toast(m){const t=$("#toast");t.textContent=m;t.classList.add("show");clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove("show"),2600);}
+let toastT;function toast(m,ms){const t=$("#toast");t.textContent=m;t.classList.add("show");clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove("show"),ms||2600);}
 let hiddenAt=0;document.addEventListener("visibilitychange",()=>{logEv(document.hidden?"HIDE":"BACK");if(document.hidden){hiddenAt=Date.now();flushLog();hush();}else if(me&&hiddenAt&&Date.now()-hiddenAt>30*MIN){startSession();hud();tab("study");}});
 renderProfiles();
 /* 자동 로그인: 이 기기에서 마지막으로 들어온 사람으로 바로 시작. '사용자 바꾸기'를 누르면 꺼진다 */
-(()=>{try{const a=lsGet("mlingo-auto","");if(a&&pins[a]&&profiles.includes(a)){picked=a;$("#pin").value=pins[a];setTimeout(()=>$("#goBtn").click(),0);}}catch(e){}})();
+/* 자동 로그인을 켠 사람은 비밀번호 없이 바로 시작. 언어를 고르러 첫 화면에 왔을 때(mlingo-stay)는 첫 화면에 머문다. 로그아웃하면 꺼진다 */
+$("#logoutBtn").onclick=()=>{lsSet("mlingo-auto","");picked=null;$("#pin").value="";renderProfiles();};
+$("#addScBtn").onclick=()=>{if(!picked||!/^\d{4}$/.test($("#pin").value.trim())){toast("먼저 아이디를 고르고 비밀번호 4자리를 넣어 주세요");try{$("#pin").focus();}catch(e){}return;}try{sessionStorage.setItem("mlingo-after","req");}catch(e){}$("#goBtn").click();};
+(()=>{try{let once="",stay="";try{once=sessionStorage.getItem("mlingo-once")||"";stay=sessionStorage.getItem("mlingo-stay")||"";sessionStorage.removeItem("mlingo-once");sessionStorage.removeItem("mlingo-stay");}catch(e){}
+  if(once&&pins[once]&&profiles.includes(once)){picked=once;$("#pin").value=pins[once];setTimeout(()=>$("#goBtn").click(),0);return;}
+  const a=signedUser();if(a&&!stay){picked=a;$("#pin").value=pins[a];setTimeout(()=>$("#goBtn").click(),0);}}catch(e){}})();
 
 // ===== 대화 연습 =====
 const CUST=[];
@@ -974,7 +1022,7 @@ const TIPS=["하루 10분도 충분해요. 매일 조금씩이 몰아서 하는 
 "눈으로만 보지 말고 꼭 소리 내서 말해 보세요.",
 "키보드가 있다면 → 맞았어요, ← 틀렸어요, ↑ 다시 듣기, ↓ 이미 알아요",
 "이어폰의 다음곡 버튼은 맞았어요, 이전곡 버튼은 틀렸어요예요.",
-"배우고 싶은 장면이 있으면 대본 탭에서 신청해 보세요.",
+"배우고 싶은 장면이 있으면 신청·안내 탭에서 대본을 신청해 보세요.",
 "이미 아는 말은 '이미 알아요'를 누르면 덜 나와요.",
 "발음이나 뜻이 이상하면 깃발을 눌러 알려 주세요."];
 function showTip(){try{let i=Math.floor(Math.random()*TIPS.length);const last=+lsGet("mlingo-tip",-1);if(i===last)i=(i+1)%TIPS.length;lsSet("mlingo-tip",i);$("#tipline").textContent=TIPS[i];}catch(e){}}
@@ -1016,7 +1064,7 @@ $("#flagBtn").onclick=openReport;
 
 // ===== 언어 선택 =====
 (function(){const seg=$("#langSeg");if(!seg)return;[...seg.children].forEach(b=>{b.classList.toggle("on",b.dataset.l===LANG);
-  b.onclick=()=>{if(b.dataset.l===LANG)return;lsSet("mlingo-lang",b.dataset.l);location.reload();};});
+  b.onclick=()=>{if(b.dataset.l===LANG)return;lsSet("mlingo-lang",b.dataset.l);try{sessionStorage.setItem("mlingo-stay","1");}catch(e){}location.reload();};});
   if(LANG==="en"){document.querySelectorAll("svg text").forEach(t=>{if(t.textContent==="おすすめ!")t.textContent="For you!";});}
   if(LANG==="zh"){document.querySelectorAll("svg text").forEach(t=>{if(t.textContent==="おすすめ!")t.textContent="推荐!";});}})();
 </script>
