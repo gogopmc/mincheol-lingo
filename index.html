@@ -39,12 +39,12 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--amber);outline-
 .app{max-width:560px;margin:0 auto;min-height:100vh;display:flex;flex-direction:column;padding:0 16px 96px}
 
 /* start screen */
-.start{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:32px 20px;max-width:440px;margin:0 auto;text-align:center}
+.start{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding:14px 20px 28px;max-width:440px;margin:0 auto;text-align:center}
 .logo{width:116px;height:116px;border-radius:32px;background:var(--amber);display:grid;place-items:center;box-shadow:0 14px 40px -12px rgba(217,115,0,.55)}
 .logo svg{width:70px;height:70px}
-.wordmark{margin-top:20px;font-weight:700;letter-spacing:.18em;font-size:13px;color:var(--muted)}
-.wordmark2{font-family:"Zen Kaku Gothic New",sans-serif;font-weight:900;font-size:44px;line-height:1.1;margin-top:2px}
-.wordmark3{color:var(--muted);font-size:14px;margin-top:6px}
+.wordmark{margin-top:20px;font-weight:700;letter-spacing:.18em;font-size:11px;color:var(--muted)}
+.wordmark2{font-family:"Zen Kaku Gothic New",sans-serif;font-weight:900;font-size:34px;line-height:1.1;margin-top:0}
+.wordmark3{color:var(--muted);font-size:13px;margin-top:2px}
 .who{width:100%;margin-top:32px;text-align:left}
 .who h3{font-size:14px;color:var(--muted);margin:0 0 8px;font-weight:600}
 .plist{display:flex;flex-wrap:wrap;gap:8px}
@@ -53,11 +53,21 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--amber);outline-
 .addrow{display:flex;gap:8px;margin-top:10px}
 .addrow input{flex:1;min-width:0;font:inherit;padding:10px 14px;border-radius:12px;border:1px solid var(--line);background:var(--surface);color:var(--ink)}
 .addrow button{padding:0 14px;border-radius:12px;border:1px solid var(--line);background:var(--surface);font-weight:600}
-.go{width:100%;margin-top:22px;min-height:60px;border-radius:18px;background:var(--amber);color:var(--amber-ink);font-size:19px;font-weight:700}
+.go{width:100%;margin-top:12px;min-height:52px;border-radius:18px;background:var(--amber);color:var(--amber-ink);font-size:19px;font-weight:700}
 .go:disabled{opacity:.4}
+.signed{width:100%;margin-top:10px;padding:8px 12px;border-radius:12px;background:var(--surface);border:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:14px;box-sizing:border-box}
+.signed b{color:var(--amber)}.signed .chg{margin:0;font-size:12.5px;white-space:nowrap}
+.autochk{display:flex;align-items:center;gap:8px;margin-top:10px;font-size:14px;font-weight:600}.autochk input{width:20px;height:20px;accent-color:var(--amber)}.autochk small{font-weight:400;color:var(--muted);font-size:12px}
+.addsc{width:100%;margin-top:12px;padding:14px 16px 14px;border-radius:18px;background:var(--surface);border:1px solid var(--line);border-left:5px solid var(--amber);text-align:left;box-sizing:border-box}
+.addsc h3{margin:0 0 6px;font-size:16px}.addsc p{margin:0 0 8px;font-size:14px;line-height:1.55}
+.addsc ul{margin:0 0 12px;padding-left:18px;color:var(--muted);font-size:13px;line-height:1.6}.addsc .btn{width:100%}
+.newwho{margin-top:14px;padding:12px 14px;border:1px dashed var(--line);border-radius:14px;font-size:13px}
+.newwho h3{font-size:13px;margin:0 0 6px}
+.steps{margin:0 0 10px;padding-left:20px;color:var(--muted);font-size:12.5px;line-height:1.6}
+.guide{margin:0;padding-left:20px;font-size:13.5px;line-height:1.7}.guide li{margin-bottom:4px}
 .staffonly{margin:14px 0 0;font-size:11.5px;color:var(--muted);text-align:center;word-break:keep-all}
-.langseg{display:flex;gap:0;margin:16px auto 0;border:1px solid var(--line);border-radius:14px;overflow:hidden;width:100%;max-width:320px;background:var(--surface)}.langseg button{flex:1;font:inherit;font-size:15px;font-weight:700;padding:11px 0;border:0;background:none;color:var(--muted);cursor:pointer}.langseg button.on{background:var(--amber);color:#fff}
-.tipline{margin:16px 0 4px;padding:10px 14px;border-radius:14px;background:var(--amber-soft);color:var(--ink);font-size:14px;line-height:1.5;text-align:center;width:100%;box-sizing:border-box;word-break:keep-all}
+.langseg{display:flex;gap:0;margin:10px auto 0;border:1px solid var(--line);border-radius:14px;overflow:hidden;width:100%;max-width:320px;background:var(--surface)}.langseg button{flex:1;font:inherit;font-size:15px;font-weight:700;padding:11px 0;border:0;background:none;color:var(--muted);cursor:pointer}.langseg button.on{background:var(--amber);color:#fff}
+.tipline{margin:10px 0 0;padding:7px 12px;border-radius:14px;background:var(--amber-soft);color:var(--ink);font-size:13px;line-height:1.45;text-align:center;width:100%;box-sizing:border-box;word-break:keep-all}
 .cardwrap{position:relative}.flag{position:absolute;bottom:8px;right:8px;border:0;background:none;font-size:15px;opacity:.45;padding:6px;cursor:pointer;z-index:2}.flag:hover{opacity:1}
 .rpsheet{position:fixed;inset:0;z-index:80;background:rgba(0,0,0,.45);display:flex;align-items:flex-end;justify-content:center}
 .rpsheet .box{background:var(--surface);color:var(--ink);width:100%;max-width:560px;border-radius:20px 20px 0 0;padding:18px 16px calc(18px + env(safe-area-inset-bottom))}
@@ -252,7 +262,7 @@ nav.tabs button[aria-selected="true"]{color:var(--amber)}
 @keyframes bounce{0%{transform:scale(.3);opacity:0}100%{transform:scale(1);opacity:1}}
 @keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
 @media (prefers-reduced-motion: reduce){.lvburst,.lvbox,.cf{animation:none}}
-.mascot{width:190px;height:190px}
+.mascot{width:124px;height:124px}
 .chick{width:100%;height:100%;animation:bob 2.4s ease-in-out infinite;transform-origin:50% 90%;overflow:visible}
 .chick .blink{animation:blink 4s infinite;transform-origin:center;transform-box:fill-box}
 .chick .wing{animation:wave 1.2s ease-in-out infinite;transform-origin:150px 116px;transform-box:view-box}
@@ -316,21 +326,34 @@ nav.tabs button[aria-selected="true"]{color:var(--amber)}
           <path d="M90 99q6 3 12 0" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
           <g fill="#D97300"><circle cx="30" cy="58" r="5"/><path d="M34 58V38l10-3v6l-7 2v15" stroke="#D97300" stroke-width="2.5" fill="none" stroke-linejoin="round"/><circle cx="22" cy="92" r="3.6"/><path d="M25.5 92V78" stroke="#D97300" stroke-width="2.2"/></g>
         </svg></div>
-  <div class="wordmark" style="margin-top:6px">MINCHEOL</div>
+  <div class="wordmark" style="margin-top:0">MINCHEOL</div>
   <div class="wordmark2" id="wm2">민철링고</div>
   <div class="wordmark3">대본으로 배우는 회화</div>
   <div class="langseg" id="langSeg"><button data-l="ja">일본어</button><button data-l="en">영어</button><button data-l="zh">중국어</button><button data-l="fr">프랑스어</button></div>
   <p class="tipline" id="tipline"></p>
-  <div class="who">
+  <div class="signed" id="signedBox" hidden><span><b id="signedName"></b>님으로 로그인되어 있어요</span><button class="chg" id="logoutBtn">로그아웃</button></div>
+  <div class="who" id="whoBox">
     <h3>누가 공부하나요?</h3>
     <div class="plist" id="plist"></div>
   </div>
-  <div class="who" id="pinBox" hidden><h3 id="pinLabel">비밀번호 4자리</h3><input id="pin" class="pinin" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="4" placeholder="••••" aria-label="비밀번호 4자리"></div>
-  <div class="who" id="newWho" style="margin-top:14px;font-size:12px;opacity:.75"><h3 style="font-size:12px;margin:0 0 4px">처음이세요? 이름을 넣고 비밀번호를 정하면 가입 신청이 돼요</h3>
+  <div class="who" id="pinBox" hidden><h3 id="pinLabel">비밀번호 4자리</h3><input id="pin" class="pinin" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="4" placeholder="••••" aria-label="비밀번호 4자리"><label class="autochk"><input type="checkbox" id="autoChk"> 자동 로그인 <small>다음부터 비밀번호 없이 바로 시작해요</small></label></div>
+  <div class="who newwho" id="newWho"><h3>처음이세요? 가입 신청하기</h3>
+    <ol class="steps"><li>아이디(이름)를 넣고 추가를 눌러요</li><li>비밀번호 숫자 4자리를 정하고 시작하기를 눌러요</li><li>앱 마스터가 승인하면 들어올 수 있어요</li></ol>
     <div class="addrow"><input id="newName" placeholder="아이디(이름)" maxlength="12" aria-label="새 사용자 이름"><button id="addBtn">추가</button></div>
   </div>
   <button class="go" id="goBtn" disabled>시작하기</button>
-  <p class="staffonly">가입 신청 후 승인된 사용자만 이용할 수 있어요.</p>
+  <div class="addsc" id="addSc">
+    <h3>공부할 대본 추가하기</h3>
+    <p>배우고 싶은 장면이나 대화를 보내 주세요. 앱 마스터가 나만의 대본으로 만들어 앱에 넣어 드려요.</p>
+    <ul>
+      <li>대화 원문을 붙여 넣어도, 한국어로만 써도, 장면 설명만 적어도 돼요.</li>
+      <li>단어부터 문장, 대화까지 차근차근 익히는 대본으로 만들어져요.</li>
+      <li>완성되면 대본 탭에 추가되고, 나에게만 보여요.</li>
+      <li>반영이 늦거나 급하면 앱 마스터에게 요청해 주세요.</li>
+    </ul>
+    <button class="btn ghost" id="addScBtn">대본 신청하러 가기</button>
+  </div>
+  <p class="staffonly">승인된 사용자만 이용할 수 있어요. 승인이 필요하면 앱 마스터에게 요청해 주세요.</p>
 </section>
 
 <div class="app" id="mainView" hidden>
@@ -353,6 +376,8 @@ nav.tabs button[aria-selected="true"]{color:var(--amber)}
 
   <section id="summary" hidden></section>
   <section id="status" hidden></section>
+  <section id="req" hidden></section>
+  <section id="admin" hidden></section>
   <section id="script" hidden>
     <div id="uchips"></div>
     <div id="scDetail" hidden>
@@ -368,8 +393,10 @@ nav.tabs button[aria-selected="true"]{color:var(--amber)}
 <div class="actbar" id="actbar" hidden><div class="in" id="actin"></div></div>
 <nav class="tabs" id="tabs" hidden><div class="in" role="tablist">
   <button role="tab" aria-selected="true" data-tab="study">연습</button>
-  <button role="tab" aria-selected="false" data-tab="status">내 현황</button>
   <button role="tab" aria-selected="false" data-tab="script">대본</button>
+  <button role="tab" aria-selected="false" data-tab="req">신청·안내</button>
+  <button role="tab" aria-selected="false" data-tab="status">내 현황</button>
+  <button role="tab" aria-selected="false" data-tab="admin" id="tabAdmin" hidden>관리</button>
 </div></nav>
 <div class="lvup" id="lvup" hidden><div class="lvburst"></div><div class="lvbox"><div class="lvchick"><svg viewBox="0 0 200 200" class="chick small" aria-label="민철링고 캐릭터">
           <ellipse cx="96" cy="190" rx="56" ry="6" fill="#000" opacity=".1"/>
@@ -423,21 +450,27 @@ ja:[
 {id:"j1",title:"카페에서 처음 만난 사람",
  W:[
  {id:"k1",g:1,ja:"どうぞ",rd:"どうぞ",p:"도-조",m:"앉으세요, 여기요"},
+ {id:"k11",g:1,ja:"はい",rd:"はい",p:"하이",m:"네"},
  {id:"k2",g:2,ja:"コーヒー",rd:"こーひー",p:"코-히-",m:"커피"},
  {id:"k3",g:2,ja:"好きなんです",rd:"すきなんです",p:"스키난데스",m:"좋아해요"},
+ {id:"k7",g:2,ja:"ここ",rd:"ここ",p:"코코",m:"여기"},
+ {id:"k8",g:2,ja:"の",rd:"の",p:"노",m:"의"},
+ {id:"k9",g:2,ja:"が",rd:"が",p:"가",m:"이, 가"},
+ {id:"k12",g:2,ja:"ええ",rd:"ええ",p:"에-",m:"네"},
  {id:"k4",g:3,ja:"よかったら",rd:"よかったら",p:"요캇타라",m:"괜찮으면"},
  {id:"k5",g:3,ja:"おすすめ",rd:"おすすめ",p:"오스스메",m:"추천"},
- {id:"k6",g:3,ja:"教えましょうか",rd:"おしえましょうか",p:"오시에마쇼-카",m:"알려 드릴까요?"}
+ {id:"k6",g:3,ja:"教えましょうか",rd:"おしえましょうか",p:"오시에마쇼-카",m:"알려 드릴까요?"},
+ {id:"k10",g:3,ja:"を",rd:"を",p:"오",m:"을, 를"}
  ],
  S:[
- {id:"s1",g:2,ja:"ここのコーヒーが好きなんです。",rd:"ここのこーひーがすきなんです",p:"코코노 코-히-가 스키난데스",m:"여기 커피를 좋아해요.",dn:["k2","k3"]},
- {id:"s2",g:3,ja:"おすすめを教えましょうか。",rd:"おすすめをおしえましょうか",p:"오스스메오 오시에마쇼-카",m:"추천을 알려 드릴까요?",dn:["k5","k6"]}
+ {id:"s1",g:2,ja:"ここのコーヒーが好きなんです。",rd:"ここのこーひーがすきなんです",p:"코코노 코-히-가 스키난데스",m:"여기 커피를 좋아해요.",dn:["k7","k8","k2","k9","k3"]},
+ {id:"s2",g:3,ja:"おすすめを教えましょうか。",rd:"おすすめをおしえましょうか",p:"오스스메오 오시에마쇼-카",m:"추천을 알려 드릴까요?",dn:["k5","k10","k6"]}
  ],
  D:[
  {r:"c",ja:"すみません、この席、空いてますか。",rd:"すみません、このせき、あいてますか",p:"스미마셍, 코노 세키, 아이테마스카",m:"실례합니다, 이 자리 비어 있어요?"},
- {r:"s",id:"d1",ja:"はい、どうぞ。",rd:"はい、どうぞ",p:"하이, 도-조",m:"네, 앉으세요.",dn:["k1"],tip:"どうぞ 하나로 '앉으세요, 드세요, 먼저 하세요'를 다 말할 수 있어요."},
+ {r:"s",id:"d1",ja:"はい、どうぞ。",rd:"はい、どうぞ",p:"하이, 도-조",m:"네, 앉으세요.",dn:["k11","k1"],tip:"どうぞ 하나로 '앉으세요, 드세요, 먼저 하세요'를 다 말할 수 있어요."},
  {r:"c",ja:"ありがとうございます。よくここに来るんですか。",rd:"ありがとうございます。よくここにくるんですか",p:"아리가토-고자이마스. 요쿠 코코니 쿠룬데스카",m:"고마워요. 여기 자주 오세요?"},
- {r:"s",id:"d3",ja:"ええ、ここのコーヒーが好きなんです。",rd:"ええ、ここのこーひーがすきなんです",p:"에-, 코코노 코-히-가 스키난데스",m:"네, 여기 커피를 좋아해요.",dn:["s1"],tip:"なんです를 붙이면 이유를 부드럽게 설명하는 말투가 돼요."},
+ {r:"s",id:"d3",ja:"ええ、ここのコーヒーが好きなんです。",rd:"ええ、ここのこーひーがすきなんです",p:"에-, 코코노 코-히-가 스키난데스",m:"네, 여기 커피를 좋아해요.",dn:["k12","s1"],tip:"なんです를 붙이면 이유를 부드럽게 설명하는 말투가 돼요."},
  {r:"c",ja:"私もです。初めて来たんですけど、いい店ですね。",rd:"わたしもです。はじめてきたんですけど、いいみせですね",p:"와타시모데스. 하지메테 키탄데스케도, 이- 미세데스네",m:"저도요. 처음 왔는데 좋은 가게네요."},
  {r:"s",id:"d5",ja:"よかったら、おすすめを教えましょうか。",rd:"よかったら、おすすめをおしえましょうか",p:"요캇타라, 오스스메오 오시에마쇼-카",m:"괜찮으면 추천을 알려 드릴까요?",dn:["k4","s2"],tip:"よかったら를 앞에 두면 부담 없는 제안이 돼요."}
  ]},
@@ -446,87 +479,115 @@ ja:[
  {id:"k1",g:1,ja:"ご飯",rd:"ごはん",p:"고항",m:"밥"},
  {id:"k2",g:1,ja:"ホカホカ",rd:"ほかほか",p:"호카호카",m:"따끈따끈"},
  {id:"k3",g:1,ja:"食べたい",rd:"たべたい",p:"타베타이",m:"먹고 싶다"},
+ {id:"k18",g:1,ja:"の",rd:"の",p:"노",m:"의"},
  {id:"k4",g:2,ja:"ないと",rd:"ないと",p:"나이토",m:"없으면~"},
  {id:"k5",g:2,ja:"困る",rd:"こまる",p:"코마루",m:"곤란하다"},
+ {id:"k19",g:2,ja:"が",rd:"が",p:"가",m:"이, 가"},
+ {id:"k23",g:2,ja:"うん",rd:"うん",p:"웅",m:"응"},
+ {id:"k24",g:2,ja:"んだ",rd:"んだ",p:"은다",m:"거든"},
  {id:"k6",g:3,ja:"炭水化物",rd:"たんすいかぶつ",p:"탄스이카부츠",m:"탄수화물"},
  {id:"k7",g:3,ja:"二つ",rd:"ふたつ",p:"후타츠",m:"두 개"},
+ {id:"k25",g:3,ja:"それ",rd:"それ",p:"소레",m:"그거"},
+ {id:"k26",g:3,ja:"だよ",rd:"だよ",p:"다요",m:"야"},
  {id:"k8",g:4,ja:"関西人",rd:"かんさいじん",p:"칸사이진",m:"간사이 사람"},
  {id:"k9",g:4,ja:"みんな",rd:"みんな",p:"민나",m:"모두"},
  {id:"k10",g:4,ja:"そうなの",rd:"そうなの",p:"소-나노",m:"그래?"},
  {id:"k17",g:4,ja:"おかず",rd:"おかず",p:"오카즈",m:"반찬"},
+ {id:"k27",g:4,ja:"は",rd:"は",p:"와",m:"은, 는"},
  {id:"k11",g:5,ja:"むしろ",rd:"むしろ",p:"무시로",m:"오히려"},
  {id:"k12",g:5,ja:"生卵",rd:"なまたまご",p:"나마타마고",m:"날달걀"},
  {id:"k13",g:5,ja:"合う",rd:"あう",p:"아우",m:"어울린다"},
  {id:"k14",g:5,ja:"と思う",rd:"とおもう",p:"토 오모우",m:"라고 생각해"},
  {id:"k15",g:5,ja:"納豆",rd:"なっとう",p:"낫토-",m:"낫토"},
+ {id:"k20",g:5,ja:"に",rd:"に",p:"니",m:"에"},
+ {id:"k21",g:5,ja:"のほうが",rd:"のほうが",p:"노 호-가",m:"쪽이"},
+ {id:"k22",g:5,ja:"も",rd:"も",p:"모",m:"도"},
  {id:"k16",g:6,ja:"どないやねん",rd:"どないやねん",p:"도나이야넹",m:"뭐야 그게"}
  ],
  S:[
- {id:"s1",g:1,ja:"ホカホカのご飯",rd:"ほかほかのごはん",p:"호카호카노 고항",m:"따끈따끈한 밥",dn:["k2","k1"]},
- {id:"s2",g:2,ja:"ご飯がないと困る。",rd:"ごはんがないとこまる",p:"고항가 나이토 코마루",m:"밥이 없으면 곤란해.",dn:["k1","k4","k5"],f:1,gn:"명사 + がないと困る 는 그게 없으면 곤란하다는 말이에요. 앞의 명사만 바꿔 끼우면 돼요."},
+ {id:"s1",g:1,ja:"ホカホカのご飯",rd:"ほかほかのごはん",p:"호카호카노 고항",m:"따끈따끈한 밥",dn:["k2","k18","k1"]},
+ {id:"s2",g:2,ja:"ご飯がないと困る。",rd:"ごはんがないとこまる",p:"고항가 나이토 코마루",m:"밥이 없으면 곤란해.",dn:["k1","k19","k4","k5"],f:1,gn:"명사 + がないと困る 는 그게 없으면 곤란하다는 말이에요. 앞의 명사만 바꿔 끼우면 돼요."},
  {id:"s3",g:4,ja:"おかずがないと困る。",rd:"おかずがないとこまる",p:"오카즈가 나이토 코마루",m:"반찬이 없으면 곤란해.",dn:["k17","s2"]},
- {id:"s6",g:5,ja:"ご飯に合う。",rd:"ごはんにあう",p:"고한니 아우",m:"밥에 어울려.",dn:["k1","k13"],f:1,gn:"명사 + に合う 는 거기에 잘 어울린다는 말이에요. 음식 궁합을 말할 때 앞의 명사만 바꿔 끼우면 돼요."},
- {id:"s7",g:5,ja:"むしろ生卵のほうが",rd:"むしろなまたまごのほうが",p:"무시로 나마타마고노 호-가",m:"오히려 날달걀 쪽이~",dn:["k11","k12"]},
- {id:"s8",g:5,ja:"納豆もご飯に合う。",rd:"なっとうもごはんにあう",p:"낫토-모 고한니 아우",m:"낫토도 밥에 어울려.",dn:["k15","s6"]}
+ {id:"s6",g:5,ja:"ご飯に合う。",rd:"ごはんにあう",p:"고한니 아우",m:"밥에 어울려.",dn:["k1","k20","k13"],f:1,gn:"명사 + に合う 는 거기에 잘 어울린다는 말이에요. 음식 궁합을 말할 때 앞의 명사만 바꿔 끼우면 돼요."},
+ {id:"s7",g:5,ja:"むしろ生卵のほうが",rd:"むしろなまたまごのほうが",p:"무시로 나마타마고노 호-가",m:"오히려 날달걀 쪽이~",dn:["k11","k12","k21"]},
+ {id:"s8",g:5,ja:"納豆もご飯に合う。",rd:"なっとうもごはんにあう",p:"낫토-모 고한니 아우",m:"낫토도 밥에 어울려.",dn:["k15","k22","s6"]}
  ],
  D:[
  {r:"c",ja:"今日の晩ご飯、何にする？",rd:"きょうのばんごはん、なににする",p:"쿄-노 방고항, 나니니 스루?",m:"오늘 저녁밥 뭐로 할래?"},
- {r:"s",id:"d1",ja:"ホカホカのご飯が食べたい。",rd:"ほかほかのごはんがたべたい",p:"호카호카노 고항가 타베타이",m:"따끈따끈한 밥이 먹고 싶어.",dn:["s1","k3"],tip:"ホカホカ는 갓 지은 밥처럼 김이 나는 따뜻함을 말하는 소리 말이에요."},
+ {r:"s",id:"d1",ja:"ホカホカのご飯が食べたい。",rd:"ほかほかのごはんがたべたい",p:"호카호카노 고항가 타베타이",m:"따끈따끈한 밥이 먹고 싶어.",dn:["s1","k19","k3"],tip:"ホカホカ는 갓 지은 밥처럼 김이 나는 따뜻함을 말하는 소리 말이에요."},
  {r:"c",ja:"また？本当にご飯が好きだね。",rd:"また。ほんとうにごはんがすきだね",p:"마타? 혼토-니 고항가 스키다네",m:"또? 정말 밥을 좋아하네."},
- {r:"s",id:"d3",ja:"うん、ご飯がないと困るんだ。",rd:"うん、ごはんがないとこまるんだ",p:"웅, 고항가 나이토 코마룬다",m:"응, 밥이 없으면 곤란하거든~",dn:["s2"],tip:"끝에 んだ를 붙이면 이유를 설명하는 말투가 돼요."},
+ {r:"s",id:"d3",ja:"うん、ご飯がないと困るんだ。",rd:"うん、ごはんがないとこまるんだ",p:"웅, 고항가 나이토 코마룬다",m:"응, 밥이 없으면 곤란하거든~",dn:["k23","s2","k24"],tip:"끝에 んだ를 붙이면 이유를 설명하는 말투가 돼요."},
  {r:"c",ja:"じゃあ、お好み焼きとご飯はどう？",rd:"じゃあ、おこのみやきとごはんはどう",p:"쟈-, 오코노미야키토 고항와 도-?",m:"그럼 오코노미야키랑 밥은 어때?"},
- {r:"s",id:"d5",ja:"それ、炭水化物が二つだよ。",rd:"それ、たんすいかぶつがふたつだよ",p:"소레, 탄스이카부츠가 후타츠다요",m:"그거 탄수화물이 두 개야.",dn:["k6","k7"],tip:"炭水化物는 한자를 한국어로 읽으면 탄수화물이라 외우기 쉬워요."},
+ {r:"s",id:"d5",ja:"それ、炭水化物が二つだよ。",rd:"それ、たんすいかぶつがふたつだよ",p:"소레, 탄스이카부츠가 후타츠다요",m:"그거 탄수화물이 두 개야.",dn:["k25","k6","k19","k7","k26"],tip:"炭水化物는 한자를 한국어로 읽으면 탄수화물이라 외우기 쉬워요."},
  {r:"c",ja:"関西ならふつうだよ。お好み焼きはおかずだから。",rd:"かんさいならふつうだよ。おこのみやきはおかずだから",p:"칸사이나라 후츠-다요. 오코노미야키와 오카즈다카라",m:"간사이라면 보통이야. 오코노미야키는 반찬이니까~"},
- {r:"s",id:"d7",ja:"関西人はみんなそうなの？",rd:"かんさいじんはみんなそうなの",p:"칸사이진와 민나 소-나노?",m:"간사이 사람은 다 그래?",dn:["k8","k9","k10"],tip:"関西人처럼 지역 이름 뒤에 人을 붙이면 그 지역 사람이에요."},
+ {r:"s",id:"d7",ja:"関西人はみんなそうなの？",rd:"かんさいじんはみんなそうなの",p:"칸사이진와 민나 소-나노?",m:"간사이 사람은 다 그래?",dn:["k8","k27","k9","k10"],tip:"関西人처럼 지역 이름 뒤에 人을 붙이면 그 지역 사람이에요."},
  {r:"c",ja:"うちはそうだよ。納豆ご飯も好き？",rd:"うちはそうだよ。なっとうごはんもすき",p:"우치와 소-다요. 낫토-고항모 스키?",m:"우리 집은 그래. 낫토밥도 좋아해?"},
  {r:"s",id:"d9",ja:"むしろ生卵のほうがご飯に合うと思う。",rd:"むしろなまたまごのほうがごはんにあうとおもう",p:"무시로 나마타마고노 호-가 고한니 아우토 오모우",m:"오히려 날달걀 쪽이 밥에 어울린다고 생각해.",dn:["s7","s6","k14"],tip:"むしろ는 상대 말보다 다른 쪽이 낫다고 할 때 앞에 둬요."},
  {r:"c",ja:"じゃあ、たこ焼きも作ろうか。",rd:"じゃあ、たこやきもつくろうか",p:"쟈-, 타코야키모 츠쿠로-카",m:"그럼 타코야키도 만들까?"},
- {r:"s",id:"d11",ja:"どないやねん！それも炭水化物だよ。",rd:"どないやねん。それもたんすいかぶつだよ",p:"도나이야넹! 소레모 탄스이카부츠다요",m:"뭐야 그게! 그것도 탄수화물이야.",dn:["k16","k6"],tip:"どないやねん은 간사이 사투리로 받아치는 말이에요. 친한 사이에서만 써요."}
+ {r:"s",id:"d11",ja:"どないやねん！それも炭水化物だよ。",rd:"どないやねん。それもたんすいかぶつだよ",p:"도나이야넹! 소레모 탄스이카부츠다요",m:"뭐야 그게! 그것도 탄수화물이야.",dn:["k16","k25","k22","k6","k26"],tip:"どないやねん은 간사이 사투리로 받아치는 말이에요. 친한 사이에서만 써요."}
  ]},
 {id:"j3",title:"기념일 풀코스 저녁에 연인과 나눈 대화",owner:"민철",req:"ml-req-1797667017689-114s14f4",
  W:[
  {id:"k1",g:1,ja:"ずっと",rd:"ずっと",p:"즛토",m:"계속"},
  {id:"k2",g:1,ja:"会いたかった",rd:"あいたかった",p:"아이타캇타",m:"보고 싶었다"},
+ {id:"k19",g:1,ja:"うれしい",rd:"うれしい",p:"우레시-",m:"기뻐"},
+ {id:"k20",g:1,ja:"んだ",rd:"んだ",p:"은다",m:"거든"},
  {id:"k3",g:2,ja:"何を",rd:"なにを",p:"나니오",m:"무엇을"},
  {id:"k4",g:2,ja:"食べても",rd:"たべても",p:"타베테모",m:"먹어도~"},
  {id:"k14",g:2,ja:"飲んでも",rd:"のんでも",p:"논데모",m:"마셔도~"},
  {id:"k5",g:2,ja:"味気ない",rd:"あじけない",p:"아지케나이",m:"밋밋하다"},
+ {id:"k21",g:2,ja:"うん",rd:"うん",p:"웅",m:"응"},
+ {id:"k22",g:2,ja:"一人だと",rd:"ひとりだと",p:"히토리다토",m:"혼자면"},
+ {id:"k23",g:2,ja:"よ",rd:"よ",p:"요",m:"야"},
  {id:"k6",g:3,ja:"もう",rd:"もう",p:"모-",m:"이제"},
  {id:"k7",g:3,ja:"泣かさないで",rd:"なかさないで",p:"나카사나이데",m:"울리지 마"},
+ {id:"k24",g:3,ja:"ね",rd:"ね",p:"네",m:"지, 해"},
  {id:"k8",g:4,ja:"曖昧",rd:"あいまい",p:"아이마이",m:"애매"},
  {id:"k9",g:4,ja:"答え",rd:"こたえ",p:"코타에",m:"대답"},
  {id:"k10",g:4,ja:"ちゃんと",rd:"ちゃんと",p:"챤토",m:"제대로"},
  {id:"k11",g:4,ja:"言ってくれない",rd:"いってくれない",p:"잇테쿠레나이",m:"말해 줄래?"},
  {id:"k15",g:4,ja:"ちょっと",rd:"ちょっと",p:"춋토",m:"잠깐"},
  {id:"k16",g:4,ja:"待って",rd:"まって",p:"맛테",m:"기다려~"},
+ {id:"k17",g:4,ja:"な",rd:"な",p:"나",m:"한"},
+ {id:"k18",g:4,ja:"くれない",rd:"くれない",p:"쿠레나이",m:"해 줄래?"},
+ {id:"k25",g:4,ja:"じゃなくて",rd:"じゃなくて",p:"쟈 나쿠테",m:"가 아니라"},
  {id:"k12",g:5,ja:"何十回",rd:"なんじゅっかい",p:"난쥿카이",m:"몇십 번"},
- {id:"k13",g:5,ja:"来ようね",rd:"こようね",p:"코요-네",m:"오자"}
+ {id:"k13",g:5,ja:"来ようね",rd:"こようね",p:"코요-네",m:"오자"},
+ {id:"k26",g:5,ja:"じゃあ",rd:"じゃあ",p:"쟈-",m:"그럼"},
+ {id:"k27",g:5,ja:"でも",rd:"でも",p:"데모",m:"라도"},
+ {id:"k28",g:5,ja:"この",rd:"この",p:"코노",m:"이"},
+ {id:"k29",g:5,ja:"店",rd:"みせ",p:"미세",m:"가게"},
+ {id:"k30",g:5,ja:"に",rd:"に",p:"니",m:"에"}
  ],
  S:[
  {id:"s1",g:1,ja:"ずっと会いたかった。",rd:"ずっとあいたかった",p:"즛토 아이타캇타",m:"계속 보고 싶었어.",dn:["k1","k2"]},
  {id:"s2",g:2,ja:"何を食べても",rd:"なにをたべても",p:"나니오 타베테모",m:"뭘 먹어도~",dn:["k3","k4"],f:1,gn:"何を + 동사 て형 + も 는 무엇을 해도 라는 말이에요. 食べても 자리에 飲んでも, 見ても를 바꿔 끼우면 돼요."},
  {id:"s3",g:2,ja:"何を飲んでも味気ない。",rd:"なにをのんでもあじけない",p:"나니오 논데모 아지케나이",m:"뭘 마셔도 밋밋해.",dn:["k3","k14","k5"]},
- {id:"s4",g:4,ja:"曖昧な答え",rd:"あいまいなこたえ",p:"아이마이나 코타에",m:"애매한 대답",dn:["k8","k9"]},
+ {id:"s4",g:4,ja:"曖昧な答え",rd:"あいまいなこたえ",p:"아이마이나 코타에",m:"애매한 대답",dn:["k8","k17","k9"]},
  {id:"s5",g:4,ja:"ちゃんと言ってくれない？",rd:"ちゃんといってくれない",p:"챤토 잇테쿠레나이?",m:"제대로 말해 줄래?",dn:["k10","k11"],f:1,gn:"동사 て형 + くれない？ 는 해 줄래? 라고 부탁하는 말이에요. 言って 자리에 待って처럼 다른 동사를 바꿔 끼우면 돼요."},
- {id:"s6",g:4,ja:"ちょっと待ってくれない？",rd:"ちょっとまってくれない",p:"춋토 맛테쿠레나이?",m:"잠깐 기다려 줄래?",dn:["k15","k16"]}
+ {id:"s6",g:4,ja:"ちょっと待ってくれない？",rd:"ちょっとまってくれない",p:"춋토 맛테쿠레나이?",m:"잠깐 기다려 줄래?",dn:["k15","k16","k18"]}
  ],
  D:[
  {r:"c",ja:"今日はフルコースを予約したよ。",rd:"きょうはふるこーすをよやくしたよ",p:"쿄-와 후루코-스오 요야쿠시타요",m:"오늘은 풀코스를 예약했어."},
- {r:"s",id:"d1",ja:"うれしい。ずっと会いたかったんだ。",rd:"うれしい。ずっとあいたかったんだ",p:"우레시-. 즛토 아이타캇탄다",m:"기뻐. 계속 보고 싶었거든~",dn:["s1"],tip:"끝에 んだ를 붙이면 마음을 털어놓는 말투가 돼요."},
+ {r:"s",id:"d1",ja:"うれしい。ずっと会いたかったんだ。",rd:"うれしい。ずっとあいたかったんだ",p:"우레시-. 즛토 아이타캇탄다",m:"기뻐. 계속 보고 싶었거든~",dn:["k19","s1","k20"],tip:"끝에 んだ를 붙이면 마음을 털어놓는 말투가 돼요."},
  {r:"c",ja:"最近忙しくて、ごめんね。一人の夕食は味気なかったでしょう。",rd:"さいきんいそがしくて、ごめんね。ひとりのゆうしょくはあじけなかったでしょう",p:"사이킹 이소가시쿠테, 고멘네. 히토리노 유-쇼쿠와 아지케나캇타데쇼-",m:"요즘 바빠서 미안해. 혼자 먹는 저녁은 밋밋했지?"},
- {r:"s",id:"d3",ja:"うん、一人だと何を食べても味気ないよ。",rd:"うん、ひとりだとなにをたべてもあじけないよ",p:"웅, 히토리다토 나니오 타베테모 아지케나이요",m:"응, 혼자면 뭘 먹어도 밋밋해.",dn:["s2","k5"],tip:"味気ない는 맛뿐 아니라 하루나 생활이 재미없고 밋밋할 때도 써요."},
+ {r:"s",id:"d3",ja:"うん、一人だと何を食べても味気ないよ。",rd:"うん、ひとりだとなにをたべてもあじけないよ",p:"웅, 히토리다토 나니오 타베테모 아지케나이요",m:"응, 혼자면 뭘 먹어도 밋밋해.",dn:["k21","k22","s2","k5","k23"],tip:"味気ない는 맛뿐 아니라 하루나 생활이 재미없고 밋밋할 때도 써요."},
  {r:"c",ja:"前は勝手なことを言って、よく君を泣かしたね。",rd:"まえはかってなことをいって、よくきみをなかしたね",p:"마에와 캇테나 코토오 잇테, 요쿠 키미오 나카시타네",m:"전에는 제멋대로 말해서 자주 너를 울렸지."},
- {r:"s",id:"d5",ja:"もう泣かさないでね。",rd:"もうなかさないでね",p:"모- 나카사나이데네",m:"이제 울리지 마.",dn:["k6","k7"],tip:"泣く는 울다, 泣かす는 울리다예요. 남을 울게 만들 때 泣かす를 써요."},
+ {r:"s",id:"d5",ja:"もう泣かさないでね。",rd:"もうなかさないでね",p:"모- 나카사나이데네",m:"이제 울리지 마.",dn:["k6","k7","k24"],tip:"泣く는 울다, 泣かす는 울리다예요. 남을 울게 만들 때 泣かす를 써요."},
  {r:"c",ja:"約束する。でも、ちょっと自信がないな。",rd:"やくそくする。でも、ちょっとじしんがないな",p:"야쿠소쿠스루. 데모, 춋토 지싱가 나이나",m:"약속할게. 그런데 좀 자신이 없네."},
- {r:"s",id:"d7",ja:"曖昧な答えじゃなくて、ちゃんと言ってくれない？",rd:"あいまいなこたえじゃなくて、ちゃんといってくれない",p:"아이마이나 코타에쟈 나쿠테, 챤토 잇테쿠레나이?",m:"애매한 대답 말고 제대로 말해 줄래?",dn:["s4","s5"],tip:"じゃなくて는 그게 아니라 라는 뜻으로, 바라는 것을 뒤에 이어 말할 때 써요."},
+ {r:"s",id:"d7",ja:"曖昧な答えじゃなくて、ちゃんと言ってくれない？",rd:"あいまいなこたえじゃなくて、ちゃんといってくれない",p:"아이마이나 코타에쟈 나쿠테, 챤토 잇테쿠레나이?",m:"애매한 대답 말고 제대로 말해 줄래?",dn:["s4","k25","s5"],tip:"じゃなくて는 그게 아니라 라는 뜻으로, 바라는 것을 뒤에 이어 말할 때 써요."},
  {r:"c",ja:"わかった。ずっと君の傍に居るよ。",rd:"わかった。ずっときみのそばにいるよ",p:"와캇타. 즛토 키미노 소바니 이루요",m:"알았어. 계속 네 곁에 있을게."},
- {r:"s",id:"d9",ja:"じゃあ、何十回でもこの店に来ようね。",rd:"じゃあ、なんじゅっかいでもこのみせにこようね",p:"쟈-, 난쥿카이데모 코노 미세니 코요-네",m:"그럼 몇십 번이라도 이 가게에 오자.",dn:["k12","k13"],tip:"何十回 뒤에 でも를 붙이면 몇십 번이라도 라는 뜻이 돼요."}
+ {r:"s",id:"d9",ja:"じゃあ、何十回でもこの店に来ようね。",rd:"じゃあ、なんじゅっかいでもこのみせにこようね",p:"쟈-, 난쥿카이데모 코노 미세니 코요-네",m:"그럼 몇십 번이라도 이 가게에 오자.",dn:["k26","k12","k27","k28","k29","k30","k13"],tip:"何十回 뒤에 でも를 붙이면 몇십 번이라도 라는 뜻이 돼요."}
  ]},
 {id:"j4",title:"해 질 녘 퇴근길에 아내와 통화하기",owner:"민철",req:"ml-req-1797667051366-114s14f4",
  W:[
  {id:"k1",g:1,ja:"駅",rd:"えき",p:"에키",m:"역"},
  {id:"k2",g:1,ja:"日",rd:"ひ",p:"히",m:"해"},
  {id:"k3",g:1,ja:"暮れた",rd:"くれた",p:"쿠레타",m:"저물었다"},
+ {id:"k16",g:1,ja:"が",rd:"が",p:"가",m:"이, 가"},
+ {id:"k17",g:1,ja:"だよ",rd:"だよ",p:"다요",m:"야"},
+ {id:"k18",g:1,ja:"もう",rd:"もう",p:"모-",m:"벌써"},
+ {id:"k19",g:1,ja:"ね",rd:"ね",p:"네",m:"네"},
  {id:"k4",g:2,ja:"お腹がすいた",rd:"おなかがすいた",p:"오나카가 스이타",m:"배고프다"},
  {id:"k5",g:2,ja:"すぐ",rd:"すぐ",p:"스구",m:"바로"},
  {id:"k6",g:2,ja:"帰るね",rd:"かえるね",p:"카에루네",m:"돌아갈게"},
@@ -534,14 +595,20 @@ ja:[
  {id:"k8",g:3,ja:"初めて",rd:"はじめて",p:"하지메테",m:"처음"},
  {id:"k9",g:3,ja:"会った",rd:"あった",p:"앗타",m:"만났다"},
  {id:"k10",g:3,ja:"思い出す",rd:"おもいだす",p:"오모이다스",m:"생각나다"},
+ {id:"k20",g:3,ja:"を",rd:"を",p:"오",m:"을, 를"},
+ {id:"k21",g:3,ja:"よ",rd:"よ",p:"요",m:"야"},
  {id:"k11",g:4,ja:"話しかける",rd:"はなしかける",p:"하나시카케루",m:"말을 걸다"},
  {id:"k12",g:4,ja:"ずにいられない",rd:"ずにいられない",p:"즈니 이라레나이",m:"하지 않고는 못 배긴다"},
+ {id:"k22",g:4,ja:"いられなかった",rd:"いられなかった",p:"이라레나캇타",m:"못 배겼다"},
+ {id:"k23",g:4,ja:"んだ",rd:"んだ",p:"은다",m:"거든"},
  {id:"k13",g:5,ja:"これからも",rd:"これからも",p:"코레카라모",m:"앞으로도"},
  {id:"k14",g:5,ja:"ずっと",rd:"ずっと",p:"즛토",m:"계속"},
- {id:"k15",g:5,ja:"一緒にいよう",rd:"いっしょにいよう",p:"잇쇼니 이요-",m:"함께 있자"}
+ {id:"k15",g:5,ja:"一緒にいよう",rd:"いっしょにいよう",p:"잇쇼니 이요-",m:"함께 있자"},
+ {id:"k24",g:5,ja:"僕",rd:"ぼく",p:"보쿠",m:"나"},
+ {id:"k25",g:5,ja:"も",rd:"も",p:"모",m:"도"}
  ],
  S:[
- {id:"s1",g:1,ja:"日が暮れた。",rd:"ひがくれた",p:"히가 쿠레타",m:"해가 저물었어.",dn:["k2","k3"]},
+ {id:"s1",g:1,ja:"日が暮れた。",rd:"ひがくれた",p:"히가 쿠레타",m:"해가 저물었어.",dn:["k2","k16","k3"]},
  {id:"s2",g:3,ja:"初めて会った日",rd:"はじめてあったひ",p:"하지메테 앗타 히",m:"처음 만난 날",dn:["k8","k9","k2"]},
  {id:"s3",g:4,ja:"話しかけずにいられない。",rd:"はなしかけずにいられない",p:"하나시카케즈니 이라레나이",m:"말을 걸지 않고는 못 배겨.",dn:["k11","k12"],f:1,gn:"동사 ない형 + ずにいられない 는 하지 않고는 못 배긴다는 말이에요. 話しかけない 에서 ない를 빼고 ずに를 붙여요. する는 せずに가 돼요."},
  {id:"s4",g:4,ja:"思い出さずにいられない。",rd:"おもいださずにいられない",p:"오모이다사즈니 이라레나이",m:"생각하지 않고는 못 배겨.",dn:["k10","k12"]},
@@ -549,15 +616,15 @@ ja:[
  ],
  D:[
  {r:"c",ja:"もしもし、今どこ？",rd:"もしもし、いまどこ",p:"모시모시, 이마 도코?",m:"여보세요, 지금 어디야?"},
- {r:"s",id:"d1",ja:"駅だよ。もう日が暮れたね。",rd:"えきだよ。もうひがくれたね",p:"에키다요. 모- 히가 쿠레타네",m:"역이야. 벌써 해가 저물었네.",dn:["k1","s1"],tip:"暮れる는 해가 지고 어두워지는 것을 말해요. 年が暮れる는 한 해가 저문다는 뜻이에요."},
+ {r:"s",id:"d1",ja:"駅だよ。もう日が暮れたね。",rd:"えきだよ。もうひがくれたね",p:"에키다요. 모- 히가 쿠레타네",m:"역이야. 벌써 해가 저물었네.",dn:["k1","k17","k18","s1","k19"],tip:"暮れる는 해가 지고 어두워지는 것을 말해요. 年が暮れる는 한 해가 저문다는 뜻이에요."},
  {r:"c",ja:"晩ご飯、作って待ってるよ。",rd:"ばんごはん、つくってまってるよ",p:"방고항, 츠쿳테 맛테루요",m:"저녁밥 만들어 놓고 기다리고 있어."},
  {r:"s",id:"d3",ja:"お腹がすいた。すぐ帰るね。",rd:"おなかがすいた。すぐかえるね",p:"오나카가 스이타. 스구 카에루네",m:"배고파. 바로 돌아갈게.",dn:["k4","k5","k6"],tip:"집에 갈 때는 行く가 아니라 帰る를 써요."},
  {r:"c",ja:"今日は何の日か、覚えてる？",rd:"きょうはなんのひか、おぼえてる",p:"쿄-와 난노 히카, 오보에테루?",m:"오늘 무슨 날인지 기억해?"},
- {r:"s",id:"d5",ja:"もちろん。初めて会った日を思い出すよ。",rd:"もちろん。はじめてあったひをおもいだすよ",p:"모치롱. 하지메테 앗타 히오 오모이다스요",m:"물론이지. 처음 만난 날이 생각나.",dn:["k7","s2","k10"],tip:"思い出す는 잊었던 것이 떠오를 때 써요. 한국어로는 생각나다가 자연스러워요."},
+ {r:"s",id:"d5",ja:"もちろん。初めて会った日を思い出すよ。",rd:"もちろん。はじめてあったひをおもいだすよ",p:"모치롱. 하지메테 앗타 히오 오모이다스요",m:"물론이지. 처음 만난 날이 생각나.",dn:["k7","s2","k20","k10","k21"],tip:"思い出す는 잊었던 것이 떠오를 때 써요. 한국어로는 생각나다가 자연스러워요."},
  {r:"c",ja:"あの時、どうして声をかけたの？",rd:"あのとき、どうしてこえをかけたの",p:"아노 토키, 도-시테 코에오 카케타노?",m:"그때 왜 말을 걸었어?"},
- {r:"s",id:"d7",ja:"話しかけずにいられなかったんだ。",rd:"はなしかけずにいられなかったんだ",p:"하나시카케즈니 이라레나캇탄다",m:"말을 걸지 않고는 못 배기겠더라고~",dn:["s3"],tip:"いられない를 いられなかった로 바꾸면 과거의 일이 돼요."},
+ {r:"s",id:"d7",ja:"話しかけずにいられなかったんだ。",rd:"はなしかけずにいられなかったんだ",p:"하나시카케즈니 이라레나캇탄다",m:"말을 걸지 않고는 못 배기겠더라고~",dn:["s3","k22","k23"],tip:"いられない를 いられなかった로 바꾸면 과거의 일이 돼요."},
  {r:"c",ja:"今でも、側にいるのが当たり前じゃないって思うよ。",rd:"いまでも、そばにいるのがあたりまえじゃないっておもうよ",p:"이마데모, 소바니 이루노가 아타리마에쟈 나잇테 오모우요",m:"지금도 곁에 있는 게 당연한 게 아니라고 생각해."},
- {r:"s",id:"d9",ja:"僕もだよ。これからもずっと一緒にいよう。",rd:"ぼくもだよ。これからもずっといっしょにいよう",p:"보쿠모다요. 코레카라모 즛토 잇쇼니 이요-",m:"나도야. 앞으로도 계속 함께 있자.",dn:["k13","s5"],tip:"いよう는 いる의 권유형으로, 함께 있자고 할 때 써요."}
+ {r:"s",id:"d9",ja:"僕もだよ。これからもずっと一緒にいよう。",rd:"ぼくもだよ。これからもずっといっしょにいよう",p:"보쿠모다요. 코레카라모 즛토 잇쇼니 이요-",m:"나도야. 앞으로도 계속 함께 있자.",dn:["k24","k25","k17","k13","s5"],tip:"いよう는 いる의 권유형으로, 함께 있자고 할 때 써요."}
  ]}
 ],
 en:[
@@ -565,23 +632,29 @@ en:[
  W:[
  {id:"k1",g:1,ja:"suitcase",m:"캐리어"},
  {id:"k2",g:1,ja:"didn't come out",m:"안 나왔어요"},
+ {id:"k10",g:1,ja:"yes",m:"네"},
+ {id:"k7",g:1,ja:"my",m:"내"},
  {id:"k3",g:2,ja:"large black",m:"큰 검은색"},
  {id:"k4",g:2,ja:"with a red tag",m:"빨간 태그가 달린"},
+ {id:"k8",g:2,ja:"it's a",m:"그건 하나의~"},
  {id:"k5",g:3,ja:"how long",m:"얼마나 오래"},
- {id:"k6",g:3,ja:"find it",m:"그걸 찾다"}
+ {id:"k6",g:3,ja:"find it",m:"그걸 찾다"},
+ {id:"k9",g:3,ja:"will it take",m:"걸릴까요"},
+ {id:"k11",g:3,ja:"sure",m:"그럼요"},
+ {id:"k12",g:3,ja:"to",m:"하는 데"}
  ],
  S:[
- {id:"s1",g:1,ja:"My suitcase didn't come out.",m:"제 캐리어가 안 나왔어요.",dn:["k1","k2"]},
- {id:"s2",g:2,ja:"It's a large black suitcase.",m:"큰 검은색 캐리어예요.",dn:["k3"]},
- {id:"s3",g:3,ja:"How long will it take?",m:"얼마나 걸릴까요?",dn:["k5"]}
+ {id:"s1",g:1,ja:"My suitcase didn't come out.",m:"제 캐리어가 안 나왔어요.",dn:["k7","k1","k2"]},
+ {id:"s2",g:2,ja:"It's a large black suitcase.",m:"큰 검은색 캐리어예요.",dn:["k8","k3","k1"]},
+ {id:"s3",g:3,ja:"How long will it take?",m:"얼마나 걸릴까요?",dn:["k5","k9"]}
  ],
  D:[
  {r:"c",ja:"Can I help you?",m:"도와드릴까요?"},
- {r:"s",id:"d1",ja:"Yes, my suitcase didn't come out.",m:"네, 제 캐리어가 안 나왔어요.",dn:["s1"],tip:"come out은 짐이 벨트로 '나오다'라는 뜻으로 공항에서 자주 써요."},
+ {r:"s",id:"d1",ja:"Yes, my suitcase didn't come out.",m:"네, 제 캐리어가 안 나왔어요.",dn:["k10","s1"],tip:"come out은 짐이 벨트로 '나오다'라는 뜻으로 공항에서 자주 써요."},
  {r:"c",ja:"I'm sorry to hear that. What does it look like?",m:"저런, 어떻게 생겼어요?"},
  {r:"s",id:"d3",ja:"It's a large black suitcase with a red tag.",m:"빨간 태그가 달린 큰 검은색 캐리어예요.",dn:["s2","k4"],tip:"크기, 색, 특징 순서로 말하면 알아듣기 쉬워요."},
  {r:"c",ja:"Could you fill out this form, please?",m:"이 서류를 작성해 주시겠어요?"},
- {r:"s",id:"d5",ja:"Sure. How long will it take to find it?",m:"네. 찾는 데 얼마나 걸릴까요?",dn:["s3","k6"]}
+ {r:"s",id:"d5",ja:"Sure. How long will it take to find it?",m:"네. 찾는 데 얼마나 걸릴까요?",dn:["k11","s3","k12","k6"]}
  ]}
 ],
 zh:[
@@ -593,12 +666,14 @@ zh:[
  {id:"k4",g:2,ja:"可以",rd:"kěyǐ",p:"커이",m:"돼요"},
  {id:"k5",g:2,ja:"大概",rd:"dàgài",p:"따까이",m:"대략"},
  {id:"k6",g:2,ja:"多长时间",rd:"duō cháng shíjiān",p:"뚜어 창 스지엔",m:"얼마나 오래"},
+ {id:"k9",g:2,ja:"要",rd:"yào",p:"야오",m:"걸리다"},
  {id:"k7",g:3,ja:"到了",rd:"dào le",p:"따오 러",m:"도착했어요"},
- {id:"k8",g:3,ja:"请告诉我",rd:"qǐng gàosu wǒ",p:"칭 까오쑤 워",m:"알려 주세요"}
+ {id:"k8",g:3,ja:"请告诉我",rd:"qǐng gàosu wǒ",p:"칭 까오쑤 워",m:"알려 주세요"},
+ {id:"k10",g:3,ja:"好的",rd:"hǎo de",p:"하오 더",m:"좋아요"}
  ],
  S:[
  {id:"s1",g:1,ja:"去明洞。",rd:"qù Míngdòng",p:"취 밍똥",m:"명동 가요.",dn:["k1","k2"]},
- {id:"s2",g:2,ja:"大概要多长时间？",rd:"dàgài yào duō cháng shíjiān?",p:"따까이 야오 뚜어 창 스지엔?",m:"대략 얼마나 걸려요?",dn:["k5","k6"]},
+ {id:"s2",g:2,ja:"大概要多长时间？",rd:"dàgài yào duō cháng shíjiān?",p:"따까이 야오 뚜어 창 스지엔?",m:"대략 얼마나 걸려요?",dn:["k5","k9","k6"]},
  {id:"s3",g:3,ja:"到了请告诉我。",rd:"dào le qǐng gàosu wǒ",p:"따오 러 칭 까오쑤 워",m:"도착하면 알려 주세요.",dn:["k7","k8"]}
  ],
  D:[
@@ -607,7 +682,7 @@ zh:[
  {r:"c",ja:"好的。走高速可以吗？",rd:"hǎo de. zǒu gāosù kěyǐ ma?",p:"하오 더. 쩌우 까오쑤 커이 마?",m:"네. 고속도로로 가도 될까요?"},
  {r:"s",id:"d3",ja:"可以，大概要多长时间？",rd:"kěyǐ, dàgài yào duō cháng shíjiān?",p:"커이, 따까이 야오 뚜어 창 스지엔?",m:"돼요, 대략 얼마나 걸려요?",dn:["k4","s2"]},
  {r:"c",ja:"二十分钟左右。",rd:"èrshí fēnzhōng zuǒyòu",p:"얼스 펀중 쭈어여우",m:"20분 정도요."},
- {r:"s",id:"d5",ja:"好的，到了请告诉我。",rd:"hǎo de, dào le qǐng gàosu wǒ",p:"하오 더, 따오 러 칭 까오쑤 워",m:"네, 도착하면 알려 주세요.",dn:["s3"]}
+ {r:"s",id:"d5",ja:"好的，到了请告诉我。",rd:"hǎo de, dào le qǐng gàosu wǒ",p:"하오 더, 따오 러 칭 까오쑤 워",m:"네, 도착하면 알려 주세요.",dn:["k10","s3"]}
  ]}
 ],
 fr:[
@@ -616,22 +691,26 @@ fr:[
  {id:"k1",g:1,ja:"un croissant",p:"앙 크루아상",m:"크루아상 하나"},
  {id:"k2",g:1,ja:"une baguette",p:"윈 바게트",m:"바게트 하나"},
  {id:"k3",g:1,ja:"s'il vous plaît",p:"실 부 플레",m:"주세요"},
+ {id:"k9",g:1,ja:"bonjour",p:"봉주르",m:"안녕하세요"},
+ {id:"k8",g:1,ja:"et",p:"에",m:"그리고"},
  {id:"k4",g:2,ja:"c'est tout",p:"쎄 뚜",m:"그게 다예요"},
  {id:"k5",g:2,ja:"je peux",p:"주 뾔",m:"~해도 돼요?"},
  {id:"k6",g:2,ja:"payer par carte",p:"뻬이예 빠르 까르뜨",m:"카드로 계산하다"},
- {id:"k7",g:3,ja:"bonne journée",p:"본 주르네",m:"좋은 하루"}
+ {id:"k10",g:2,ja:"oui",p:"위",m:"네"},
+ {id:"k7",g:3,ja:"bonne journée",p:"본 주르네",m:"좋은 하루"},
+ {id:"k11",g:3,ja:"merci",p:"메르시",m:"고마워요"}
  ],
  S:[
- {id:"s1",g:1,ja:"Un croissant et une baguette, s'il vous plaît.",p:"앙 크루아상 에 윈 바게트, 실 부 플레",m:"크루아상 하나랑 바게트 하나 주세요.",dn:["k1","k2","k3"]},
+ {id:"s1",g:1,ja:"Un croissant et une baguette, s'il vous plaît.",p:"앙 크루아상 에 윈 바게트, 실 부 플레",m:"크루아상 하나랑 바게트 하나 주세요.",dn:["k1","k8","k2","k3"]},
  {id:"s2",g:2,ja:"Je peux payer par carte ?",p:"주 뾔 뻬이예 빠르 까르뜨?",m:"카드로 계산해도 돼요?",dn:["k5","k6"]}
  ],
  D:[
  {r:"c",ja:"Bonjour ! Qu'est-ce que vous désirez ?",p:"봉주르! 께스끄 부 데지레?",m:"안녕하세요! 뭘 드릴까요?"},
- {r:"s",id:"d1",ja:"Bonjour. Un croissant et une baguette, s'il vous plaît.",p:"봉주르. 앙 크루아상 에 윈 바게트, 실 부 플레",m:"안녕하세요. 크루아상 하나랑 바게트 하나 주세요.",dn:["s1"],tip:"프랑스 가게에서는 들어가면서 Bonjour부터 말하는 게 예의예요."},
+ {r:"s",id:"d1",ja:"Bonjour. Un croissant et une baguette, s'il vous plaît.",p:"봉주르. 앙 크루아상 에 윈 바게트, 실 부 플레",m:"안녕하세요. 크루아상 하나랑 바게트 하나 주세요.",dn:["k9","s1"],tip:"프랑스 가게에서는 들어가면서 Bonjour부터 말하는 게 예의예요."},
  {r:"c",ja:"Ce sera tout ?",p:"쓰 스라 뚜?",m:"그게 다예요?"},
- {r:"s",id:"d3",ja:"Oui, c'est tout. Je peux payer par carte ?",p:"위, 쎄 뚜. 주 뾔 뻬이예 빠르 까르뜨?",m:"네, 그게 다예요. 카드로 계산해도 돼요?",dn:["k4","s2"]},
+ {r:"s",id:"d3",ja:"Oui, c'est tout. Je peux payer par carte ?",p:"위, 쎄 뚜. 주 뾔 뻬이예 빠르 까르뜨?",m:"네, 그게 다예요. 카드로 계산해도 돼요?",dn:["k10","k4","s2"]},
  {r:"c",ja:"Bien sûr.",p:"비앙 쒸르",m:"물론이죠."},
- {r:"s",id:"d5",ja:"Merci, bonne journée !",p:"메르시, 본 주르네!",m:"감사합니다, 좋은 하루 보내세요!",dn:["k7"]}
+ {r:"s",id:"d5",ja:"Merci, bonne journée !",p:"메르시, 본 주르네!",m:"감사합니다, 좋은 하루 보내세요!",dn:["k11","k7"]}
  ]}
 ]
 };
@@ -715,7 +794,11 @@ let remoteReady=false;
 async function fetchRemote(){const d=docFor(me);if(!d)return null;try{const sn=await d.get();if(!sn.exists)return null;const raw=sn.data();if(raw.json){try{return JSON.parse(raw.json);}catch(e){return null;}}return raw;}catch(e){logEv("ERR","fetch "+String(e.message).slice(0,120));return "ERR";}}
 async function pullRemote(){const d=docFor(me);if(!d)return;try{const sn=await d.get();if(sn.exists){const raw=sn.data();let r=raw;try{if(raw.json)r=JSON.parse(raw.json);}catch(e){}if(r&&r.v===1&&(r.updated||0)>(S.updated||0)){S=Object.assign(fresh(),r);lsSet(SKEY(me),S);hud();if(!cur||cur.type==="done")next();}}else if(S.updated)save();}catch(e){}}
 let showAll=false;
-function renderProfiles(){const pl=$("#plist");pl.innerHTML="";const last=lsGet("mlingo-last","");
+const signedUser=()=>{const a=lsGet("mlingo-auto","");return a&&pins[a]&&profiles.includes(a)?a:"";};
+function renderProfiles(){const su=signedUser();$("#signedBox").hidden=!su;$("#whoBox").hidden=!!su;
+  if(su){picked=su;$("#signedName").textContent=su;$("#pin").value=pins[su];$("#pinBox").hidden=true;$("#newWho").hidden=true;$("#goBtn").disabled=false;$("#goBtn").textContent=su+"님, 시작하기";$("#autoChk").checked=true;return;}
+  $("#goBtn").textContent="시작하기";$("#autoChk").checked=lsGet("mlingo-autopref",true)!==false;
+  const pl=$("#plist");pl.innerHTML="";const last=lsGet("mlingo-last","");
   const solo=!showAll&&last&&profiles.includes(last);if(solo&&!picked)picked=last;
   $("#newWho").hidden=!!solo;const lst=solo?[last]:profiles;
   lst.forEach(n=>{const b=el("button","pbtn",n);b.setAttribute("aria-pressed",n===picked);b.onclick=()=>{picked=n;$("#pin").value="";renderProfiles();};pl.append(b);});if(solo){const c=el("button","chg","사용자 변경");c.onclick=()=>{showAll=true;picked=null;$("#pin").value="";renderProfiles();};pl.append(c);}needPin();$("#goBtn").disabled=!picked;if(solo)setTimeout(()=>{try{$("#pin").focus();}catch(e){}},50);}
@@ -726,7 +809,7 @@ function addProfile(){const n=$("#newName").value.trim();if(!n)return;if(!profil
 
 /* ---------- audio ---------- */
 const player=new Audio(),sfx=new Audio();player.preload=sfx.preload="auto";
-const AUD={"ja": {"どうぞ": "599c5aea9dfc", "コーヒー": "6e577b99cedf", "好きなんです": "f5c6b5f929b4", "よかったら": "639b00761a2f", "おすすめ": "3ba8bab74ac0", "教えましょうか": "5f5c1d4df5ed", "ここのコーヒーが好きなんです。": "4b5b600e4cdc", "おすすめを教えましょうか。": "a248d243ea24", "すみません、この席、空いてますか。": "9095cd10deea", "はい、どうぞ。": "d70e7661f755", "ありがとうございます。よくここに来るんですか。": "481fa3e7505c", "ええ、ここのコーヒーが好きなんです。": "95414570a39b", "私もです。初めて来たんですけど、いい店ですね。": "f9c5569ab8d0", "よかったら、おすすめを教えましょうか。": "d0bfcd19c7c3", "ご飯": "54eaef74a702", "ホカホカ": "583c2dd67ad4", "食べたい": "ab1ac4dada32", "ないと": "4ff4e20bf376", "困る": "301c18dcc6b7", "炭水化物": "977023bbb0c1", "二つ": "2cbede1eb151", "関西人": "a8cf911c319b", "みんな": "9a9dce3d70c4", "そうなの": "b747b9ff1de7", "おかず": "3051575ff755", "むしろ": "1519474d2a6d", "生卵": "e3386260f94a", "合う": "c62450c0e508", "と思う": "5e005864b040", "納豆": "13d4f641bc48", "どないやねん": "320d16e2a3c3", "ホカホカのご飯": "409e05d75d23", "ご飯がないと困る。": "2f2f7ce246a7", "おかずがないと困る。": "4301a2245f96", "ご飯に合う。": "16bd50b7ca65", "むしろ生卵のほうが": "72238e313a76", "納豆もご飯に合う。": "b54f8e90e014", "今日の晩ご飯、何にする？": "b57d0256c95a", "ホカホカのご飯が食べたい。": "98a8b828fd76", "また？本当にご飯が好きだね。": "6fd1382a301c", "うん、ご飯がないと困るんだ。": "1b79f528f1f5", "じゃあ、お好み焼きとご飯はどう？": "6ff9651e83e6", "それ、炭水化物が二つだよ。": "e2c9e1819b36", "関西ならふつうだよ。お好み焼きはおかずだから。": "5135d401c086", "関西人はみんなそうなの？": "aff336af2063", "うちはそうだよ。納豆ご飯も好き？": "8708780d977f", "むしろ生卵のほうがご飯に合うと思う。": "68251537f922", "じゃあ、たこ焼きも作ろうか。": "b7860e89bd79", "どないやねん！それも炭水化物だよ。": "ecda9dec80cd", "ずっと": "1623dd860e82", "会いたかった": "ddcb9125a932", "何を": "22e5759991b3", "食べても": "802c02a435a7", "飲んでも": "38f05e112704", "味気ない": "ad5ed1e19e3e", "もう": "fc1f80e1d164", "泣かさないで": "7aad6d6fe4b7", "曖昧": "c2460a8e4f5c", "答え": "f984bcc9593b", "ちゃんと": "41630b3d860f", "言ってくれない": "828163520dc8", "ちょっと": "fa46c6d55fae", "待って": "b3f4986037bd", "何十回": "64c9c5468531", "来ようね": "8b4fc420c894", "ずっと会いたかった。": "abb1b7d85e1f", "何を食べても": "eba05d56270f", "何を飲んでも味気ない。": "b82534f3374b", "曖昧な答え": "09402ef367c8", "ちゃんと言ってくれない？": "7d479220dd57", "ちょっと待ってくれない？": "e15f5e36f22a", "今日はフルコースを予約したよ。": "6083eb0a6200", "うれしい。ずっと会いたかったんだ。": "67281a05e994", "最近忙しくて、ごめんね。一人の夕食は味気なかったでしょう。": "c088ddb5307e", "うん、一人だと何を食べても味気ないよ。": "cf418086e3d6", "前は勝手なことを言って、よく君を泣かしたね。": "c8866e4ad3ff", "もう泣かさないでね。": "a6447287807d", "約束する。でも、ちょっと自信がないな。": "89b81a02dc44", "曖昧な答えじゃなくて、ちゃんと言ってくれない？": "22b446ab10f9", "わかった。ずっと君の傍に居るよ。": "fdab81562f6c", "じゃあ、何十回でもこの店に来ようね。": "c9d8025693b6", "駅": "00f370228875", "日": "9b3234fcb64a", "暮れた": "fb1360294b46", "お腹がすいた": "1d9ba711ffd5", "すぐ": "8f20f0cbce0c", "帰るね": "0538b51735d9", "もちろん": "235a2e162594", "初めて": "44b7a112acd7", "会った": "4d113f299706", "思い出す": "3a479da474a1", "話しかける": "40d423869506", "ずにいられない": "ee0e2b24aa3c", "これからも": "8179c721b4dd", "一緒にいよう": "2654b8643c26", "日が暮れた。": "dec4561601d3", "初めて会った日": "c3b684200c1e", "話しかけずにいられない。": "251972d2aae8", "思い出さずにいられない。": "a57f09fd329d", "ずっと一緒にいよう。": "18d35bd8777d", "もしもし、今どこ？": "c93795f634fc", "駅だよ。もう日が暮れたね。": "5ad5739dcec9", "晩ご飯、作って待ってるよ。": "497db1b4c80e", "お腹がすいた。すぐ帰るね。": "d6750f01cb78", "今日は何の日か、覚えてる？": "7d36b7581e96", "もちろん。初めて会った日を思い出すよ。": "58ebddd17907", "あの時、どうして声をかけたの？": "dc316ebc286d", "話しかけずにいられなかったんだ。": "5edbe77f2220", "今でも、側にいるのが当たり前じゃないって思うよ。": "542493a6d08b", "僕もだよ。これからもずっと一緒にいよう。": "7ed15f15d971"}, "en": {"suitcase": "547d105a7b75", "didn't come out": "5928ca3ca1b7", "large black": "8846e126c5af", "with a red tag": "9fece908c401", "how long": "8339932d5126", "find it": "70282d78b8a2", "My suitcase didn't come out.": "0ab356d09cdd", "It's a large black suitcase.": "f2d8aab3bf1d", "How long will it take?": "36756b10032b", "Can I help you?": "40dc855a527b", "Yes, my suitcase didn't come out.": "28166593b7ea", "I'm sorry to hear that. What does it look like?": "6d027f67a7a0", "It's a large black suitcase with a red tag.": "8ce7c556e69a", "Could you fill out this form, please?": "cc93e578680f", "Sure. How long will it take to find it?": "e88aff3f5ee6"}, "zh": {"去": "aa61c4aaefdf", "明洞": "43908caaef76", "谢谢": "81d2c69e6f36", "可以": "308fd2e266e2", "大概": "74e084e35708", "多长时间": "d62af9bf8c84", "到了": "21644f7b807c", "请告诉我": "9fea988db446", "去明洞。": "788a4d57e0cc", "大概要多长时间？": "0aaf7fe1b2a0", "到了请告诉我。": "f7008f8330c6", "您去哪儿？": "63c4d4db9e80", "去明洞，谢谢。": "1c6ef85f2f9c", "好的。走高速可以吗？": "cbb9ae3a503e", "可以，大概要多长时间？": "96717701d065", "二十分钟左右。": "1a7808fbfae8", "好的，到了请告诉我。": "3a3d91e407ec"}, "fr": {"un croissant": "a1f31ad72155", "une baguette": "852f4ca2d507", "s'il vous plaît": "9e6ea51da866", "c'est tout": "9f312719313d", "je peux": "d67c751a8981", "payer par carte": "fc28498d6948", "bonne journée": "2d997c6a8d6a", "Un croissant et une baguette, s'il vous plaît.": "a64d727ef20e", "Je peux payer par carte ?": "87dfad97efaa", "Bonjour ! Qu'est-ce que vous désirez ?": "699d4198baf6", "Bonjour. Un croissant et une baguette, s'il vous plaît.": "00828dc9544b", "Ce sera tout ?": "ab7c8a96ab52", "Oui, c'est tout. Je peux payer par carte ?": "bfb3a517a059", "Bien sûr.": "84d472e1fd93", "Merci, bonne journée !": "4a1608d88134"}, "ko": {"앉으세요, 여기요": "b0fb2ff239cc", "커피": "67018329f6c8", "좋아해요": "e0f38104aa5a", "괜찮으면": "c3d78ca33703", "추천": "b9ba21cdd68c", "알려 드릴까요?": "84f91af25473", "여기 커피를 좋아해요.": "522570f00360", "추천을 알려 드릴까요?": "dfb8b86a8a8d", "실례합니다, 이 자리 비어 있어요?": "687cd7be7350", "네, 앉으세요.": "e1dbf5851241", "고마워요. 여기 자주 오세요?": "0329483206c5", "네, 여기 커피를 좋아해요.": "ae345a1c8dc4", "저도요. 처음 왔는데 좋은 가게네요.": "eee972ff9cbb", "괜찮으면 추천을 알려 드릴까요?": "a008bf6eafb0", "캐리어": "7d96a8cac353", "안 나왔어요": "7db220301736", "큰 검은색": "8efe087ed336", "빨간 태그가 달린": "a4fcfe7fddf9", "얼마나 오래": "9b80d3153cdf", "그걸 찾다": "95fbe9c12861", "제 캐리어가 안 나왔어요.": "580f5fe121b1", "큰 검은색 캐리어예요.": "1220d0291cc5", "얼마나 걸릴까요?": "4e8402c0bbf2", "도와드릴까요?": "ee41a47a4d6d", "네, 제 캐리어가 안 나왔어요.": "9454680ff76f", "저런, 어떻게 생겼어요?": "96f04cb5f3ce", "빨간 태그가 달린 큰 검은색 캐리어예요.": "5823c4aaf222", "이 서류를 작성해 주시겠어요?": "83d57e350253", "네. 찾는 데 얼마나 걸릴까요?": "8749cc5d010e", "가다": "c9bed54b9716", "명동": "a8839953f93f", "감사합니다": "a8ddd50c2b88", "돼요": "6f8a61c1feea", "대략": "715fe19f464a", "도착했어요": "341362543d1c", "알려 주세요": "38bb12adba73", "명동 가요.": "46d1b789d41a", "대략 얼마나 걸려요?": "bd2f1fb694b0", "도착하면 알려 주세요.": "1cc9cc92e2a5", "어디 가세요?": "017c1f14377b", "명동 가요, 감사합니다.": "afd38ca5ca04", "네. 고속도로로 가도 될까요?": "9e047fdd36e0", "돼요, 대략 얼마나 걸려요?": "7bbe9e38dd82", "20분 정도요.": "b6d777f1b9d2", "네, 도착하면 알려 주세요.": "597e6cdca1ef", "크루아상 하나": "f58b21dd3948", "바게트 하나": "3e79eb1c8e31", "주세요": "7d717f3457a0", "그게 다예요": "85f7bf88839b", "~해도 돼요?": "31933c2b0a01", "카드로 계산하다": "6773bea8e24f", "좋은 하루": "903cfdbbd2e2", "크루아상 하나랑 바게트 하나 주세요.": "f0e2f3f27a34", "카드로 계산해도 돼요?": "50fd7b75c065", "안녕하세요! 뭘 드릴까요?": "bf1124643da1", "안녕하세요. 크루아상 하나랑 바게트 하나 주세요.": "961e475ba687", "그게 다예요?": "ed5869c5ce88", "네, 그게 다예요. 카드로 계산해도 돼요?": "479722db7da0", "물론이죠.": "caa04ce9c2be", "감사합니다, 좋은 하루 보내세요!": "9d04fd975910", "밥": "e953fd4f8be9", "따끈따끈": "0e12e1b07fa2", "먹고 싶다": "228780618743", "없으면~": "babcb91414c6", "곤란하다": "0976ef40002d", "탄수화물": "33c6118813e3", "두 개": "d5423fa24543", "간사이 사람": "92cce1110c88", "모두": "3a4e5f22ca51", "그래?": "988f882fe813", "반찬": "f4985b4c50cf", "오히려": "706452017271", "날달걀": "4aad2cdc69e5", "어울린다": "72c262f1ccd1", "라고 생각해": "cb7f9a019ca1", "낫토": "601e1b178d01", "뭐야 그게": "7b43db988478", "따끈따끈한 밥": "e458feb1b82e", "밥이 없으면 곤란해.": "4253b7078ed8", "반찬이 없으면 곤란해.": "17912e8d5d52", "밥에 어울려.": "6dc7b9889ac3", "오히려 날달걀 쪽이~": "d073d375ac18", "낫토도 밥에 어울려.": "4301abfe4c4a", "오늘 저녁밥 뭐로 할래?": "27c45ba24859", "따끈따끈한 밥이 먹고 싶어.": "02e83572623b", "또? 정말 밥을 좋아하네.": "30e64f48aff0", "응, 밥이 없으면 곤란하거든~": "ede9f7cc1e0d", "그럼 오코노미야키랑 밥은 어때?": "03fe7812572e", "그거 탄수화물이 두 개야.": "b277721db209", "간사이라면 보통이야. 오코노미야키는 반찬이니까~": "e11b3ecaf350", "간사이 사람은 다 그래?": "0f4d756951c8", "우리 집은 그래. 낫토밥도 좋아해?": "4e37407cdfbb", "오히려 날달걀 쪽이 밥에 어울린다고 생각해.": "be940986608e", "그럼 타코야키도 만들까?": "b3a714c1fb7e", "뭐야 그게! 그것도 탄수화물이야.": "6d8388c7f0bf", "계속": "fdb5d0d377d6", "보고 싶었다": "3b8f32df5f8b", "무엇을": "bb8b905fee6f", "먹어도~": "882083f8859b", "마셔도~": "0fc7f33a0c4e", "밋밋하다": "16c588eb9f71", "이제": "fa84478fe6fb", "울리지 마": "d2a42a1b4205", "애매": "d6e5ed9f4f8d", "대답": "677b12482e50", "제대로": "29db7c92177f", "말해 줄래?": "52b93bfdbdd0", "잠깐": "76caafee434a", "기다려~": "97a5e919b769", "몇십 번": "7ea7bfc7b0c1", "오자": "bd15d3aa79d7", "계속 보고 싶었어.": "527060d24ea1", "뭘 먹어도~": "ea8555b12127", "뭘 마셔도 밋밋해.": "eb9a5acff9ee", "애매한 대답": "7d93b5c8dab8", "제대로 말해 줄래?": "85578e092954", "잠깐 기다려 줄래?": "db8624dfdeb6", "오늘은 풀코스를 예약했어.": "53f9b018224b", "기뻐. 계속 보고 싶었거든~": "ada320814ddb", "요즘 바빠서 미안해. 혼자 먹는 저녁은 밋밋했지?": "1d7ddb57f14a", "응, 혼자면 뭘 먹어도 밋밋해.": "437dbe144b1e", "전에는 제멋대로 말해서 자주 너를 울렸지.": "5849326fcded", "이제 울리지 마.": "75d1ec5b60bf", "약속할게. 그런데 좀 자신이 없네.": "4f5194d48ec8", "애매한 대답 말고 제대로 말해 줄래?": "aa9afdd05120", "알았어. 계속 네 곁에 있을게.": "12aef3659eac", "그럼 몇십 번이라도 이 가게에 오자.": "604abed05f5d", "역": "4a906970f802", "해": "e0fa1d85ca25", "저물었다": "d86f0a48ea00", "배고프다": "286e3d443475", "바로": "18e05d8fdefd", "돌아갈게": "20fdaefd52b9", "물론": "515a12e07854", "처음": "d928fed1bfe3", "만났다": "f1718ed06761", "생각나다": "550155daa9aa", "말을 걸다": "bed091e13c71", "하지 않고는 못 배긴다": "02c0bcc0f770", "앞으로도": "60a00972c67e", "함께 있자": "5ba2b86b9beb", "해가 저물었어.": "271127b56ef0", "처음 만난 날": "6687e34f054c", "말을 걸지 않고는 못 배겨.": "fc1c85ae2875", "생각하지 않고는 못 배겨.": "f88d4fe4aa3d", "계속 함께 있자.": "1415101fd9af", "여보세요, 지금 어디야?": "94a6a3e9f027", "역이야. 벌써 해가 저물었네.": "44d309d6cdcb", "저녁밥 만들어 놓고 기다리고 있어.": "ac0843b79452", "배고파. 바로 돌아갈게.": "d927ab12b6d1", "오늘 무슨 날인지 기억해?": "1c9e469031e4", "물론이지. 처음 만난 날이 생각나.": "c2630ea5fec1", "그때 왜 말을 걸었어?": "edbe6392b0c7", "말을 걸지 않고는 못 배기겠더라고~": "04e3109a306c", "지금도 곁에 있는 게 당연한 게 아니라고 생각해.": "14910caeedaa", "나도야. 앞으로도 계속 함께 있자.": "2fb3783add8b"}};
+const AUD={"ja": {"どうぞ": "599c5aea9dfc", "コーヒー": "6e577b99cedf", "好きなんです": "f5c6b5f929b4", "よかったら": "639b00761a2f", "おすすめ": "3ba8bab74ac0", "教えましょうか": "5f5c1d4df5ed", "ここのコーヒーが好きなんです。": "4b5b600e4cdc", "おすすめを教えましょうか。": "a248d243ea24", "すみません、この席、空いてますか。": "9095cd10deea", "はい、どうぞ。": "d70e7661f755", "ありがとうございます。よくここに来るんですか。": "481fa3e7505c", "ええ、ここのコーヒーが好きなんです。": "95414570a39b", "私もです。初めて来たんですけど、いい店ですね。": "f9c5569ab8d0", "よかったら、おすすめを教えましょうか。": "d0bfcd19c7c3", "ご飯": "54eaef74a702", "ホカホカ": "583c2dd67ad4", "食べたい": "ab1ac4dada32", "ないと": "4ff4e20bf376", "困る": "301c18dcc6b7", "炭水化物": "977023bbb0c1", "二つ": "2cbede1eb151", "関西人": "a8cf911c319b", "みんな": "9a9dce3d70c4", "そうなの": "b747b9ff1de7", "おかず": "3051575ff755", "むしろ": "1519474d2a6d", "生卵": "e3386260f94a", "合う": "c62450c0e508", "と思う": "5e005864b040", "納豆": "13d4f641bc48", "どないやねん": "320d16e2a3c3", "ホカホカのご飯": "409e05d75d23", "ご飯がないと困る。": "2f2f7ce246a7", "おかずがないと困る。": "4301a2245f96", "ご飯に合う。": "16bd50b7ca65", "むしろ生卵のほうが": "72238e313a76", "納豆もご飯に合う。": "b54f8e90e014", "今日の晩ご飯、何にする？": "b57d0256c95a", "ホカホカのご飯が食べたい。": "98a8b828fd76", "また？本当にご飯が好きだね。": "6fd1382a301c", "うん、ご飯がないと困るんだ。": "1b79f528f1f5", "じゃあ、お好み焼きとご飯はどう？": "6ff9651e83e6", "それ、炭水化物が二つだよ。": "e2c9e1819b36", "関西ならふつうだよ。お好み焼きはおかずだから。": "5135d401c086", "関西人はみんなそうなの？": "aff336af2063", "うちはそうだよ。納豆ご飯も好き？": "8708780d977f", "むしろ生卵のほうがご飯に合うと思う。": "68251537f922", "じゃあ、たこ焼きも作ろうか。": "b7860e89bd79", "どないやねん！それも炭水化物だよ。": "ecda9dec80cd", "ずっと": "1623dd860e82", "会いたかった": "ddcb9125a932", "何を": "22e5759991b3", "食べても": "802c02a435a7", "飲んでも": "38f05e112704", "味気ない": "ad5ed1e19e3e", "もう": "fc1f80e1d164", "泣かさないで": "7aad6d6fe4b7", "曖昧": "c2460a8e4f5c", "答え": "f984bcc9593b", "ちゃんと": "41630b3d860f", "言ってくれない": "828163520dc8", "ちょっと": "fa46c6d55fae", "待って": "b3f4986037bd", "何十回": "64c9c5468531", "来ようね": "8b4fc420c894", "ずっと会いたかった。": "abb1b7d85e1f", "何を食べても": "eba05d56270f", "何を飲んでも味気ない。": "b82534f3374b", "曖昧な答え": "09402ef367c8", "ちゃんと言ってくれない？": "7d479220dd57", "ちょっと待ってくれない？": "e15f5e36f22a", "今日はフルコースを予約したよ。": "6083eb0a6200", "うれしい。ずっと会いたかったんだ。": "67281a05e994", "最近忙しくて、ごめんね。一人の夕食は味気なかったでしょう。": "c088ddb5307e", "うん、一人だと何を食べても味気ないよ。": "cf418086e3d6", "前は勝手なことを言って、よく君を泣かしたね。": "c8866e4ad3ff", "もう泣かさないでね。": "a6447287807d", "約束する。でも、ちょっと自信がないな。": "89b81a02dc44", "曖昧な答えじゃなくて、ちゃんと言ってくれない？": "22b446ab10f9", "わかった。ずっと君の傍に居るよ。": "fdab81562f6c", "じゃあ、何十回でもこの店に来ようね。": "c9d8025693b6", "駅": "00f370228875", "日": "9b3234fcb64a", "暮れた": "fb1360294b46", "お腹がすいた": "1d9ba711ffd5", "すぐ": "8f20f0cbce0c", "帰るね": "0538b51735d9", "もちろん": "235a2e162594", "初めて": "44b7a112acd7", "会った": "4d113f299706", "思い出す": "3a479da474a1", "話しかける": "40d423869506", "ずにいられない": "ee0e2b24aa3c", "これからも": "8179c721b4dd", "一緒にいよう": "2654b8643c26", "日が暮れた。": "dec4561601d3", "初めて会った日": "c3b684200c1e", "話しかけずにいられない。": "251972d2aae8", "思い出さずにいられない。": "a57f09fd329d", "ずっと一緒にいよう。": "18d35bd8777d", "もしもし、今どこ？": "c93795f634fc", "駅だよ。もう日が暮れたね。": "5ad5739dcec9", "晩ご飯、作って待ってるよ。": "497db1b4c80e", "お腹がすいた。すぐ帰るね。": "d6750f01cb78", "今日は何の日か、覚えてる？": "7d36b7581e96", "もちろん。初めて会った日を思い出すよ。": "58ebddd17907", "あの時、どうして声をかけたの？": "dc316ebc286d", "話しかけずにいられなかったんだ。": "5edbe77f2220", "今でも、側にいるのが当たり前じゃないって思うよ。": "542493a6d08b", "僕もだよ。これからもずっと一緒にいよう。": "7ed15f15d971", "はい": "49462df1e3b7", "ここ": "9f01ff5117d7", "の": "5b48ac8e87e8", "が": "df200b95bb5f", "ええ": "6508673339fe", "を": "6489c9e2f49b", "うん": "0744bc2634ec", "んだ": "3ebf9d0b2080", "それ": "361d047d704a", "だよ": "659cbc69f55d", "は": "5eea768c9a4a", "に": "2c307d8229bd", "のほうが": "fc4212dd5deb", "も": "af2016c50be7", "うれしい": "b5fbb191a6b1", "一人だと": "5a6d7234d56f", "よ": "d930a85120e0", "ね": "772b01cba927", "な": "4044214466be", "くれない": "5229f1ea97ba", "じゃなくて": "342192674f80", "じゃあ": "30e4efd4a745", "でも": "7b845ee4d959", "この": "bc1983e296e2", "店": "af6d63b4cda0", "いられなかった": "8b5b0e10bbb0", "僕": "a43034ca6505"}, "en": {"suitcase": "547d105a7b75", "didn't come out": "5928ca3ca1b7", "large black": "8846e126c5af", "with a red tag": "9fece908c401", "how long": "8339932d5126", "find it": "70282d78b8a2", "My suitcase didn't come out.": "0ab356d09cdd", "It's a large black suitcase.": "f2d8aab3bf1d", "How long will it take?": "36756b10032b", "Can I help you?": "40dc855a527b", "Yes, my suitcase didn't come out.": "28166593b7ea", "I'm sorry to hear that. What does it look like?": "6d027f67a7a0", "It's a large black suitcase with a red tag.": "8ce7c556e69a", "Could you fill out this form, please?": "cc93e578680f", "Sure. How long will it take to find it?": "e88aff3f5ee6", "yes": "92539f274d10", "my": "b877cd7b01ce", "it's a": "5477b3da5890", "will it take": "339d4558d612", "sure": "f58e1e7774fb", "to": "7653e2565ecb"}, "zh": {"去": "aa61c4aaefdf", "明洞": "43908caaef76", "谢谢": "81d2c69e6f36", "可以": "308fd2e266e2", "大概": "74e084e35708", "多长时间": "d62af9bf8c84", "到了": "21644f7b807c", "请告诉我": "9fea988db446", "去明洞。": "788a4d57e0cc", "大概要多长时间？": "0aaf7fe1b2a0", "到了请告诉我。": "f7008f8330c6", "您去哪儿？": "63c4d4db9e80", "去明洞，谢谢。": "1c6ef85f2f9c", "好的。走高速可以吗？": "cbb9ae3a503e", "可以，大概要多长时间？": "96717701d065", "二十分钟左右。": "1a7808fbfae8", "好的，到了请告诉我。": "3a3d91e407ec", "要": "2304138b9600", "好的": "cd524c686259"}, "fr": {"un croissant": "a1f31ad72155", "une baguette": "852f4ca2d507", "s'il vous plaît": "9e6ea51da866", "c'est tout": "9f312719313d", "je peux": "d67c751a8981", "payer par carte": "fc28498d6948", "bonne journée": "2d997c6a8d6a", "Un croissant et une baguette, s'il vous plaît.": "a64d727ef20e", "Je peux payer par carte ?": "87dfad97efaa", "Bonjour ! Qu'est-ce que vous désirez ?": "699d4198baf6", "Bonjour. Un croissant et une baguette, s'il vous plaît.": "00828dc9544b", "Ce sera tout ?": "ab7c8a96ab52", "Oui, c'est tout. Je peux payer par carte ?": "bfb3a517a059", "Bien sûr.": "84d472e1fd93", "Merci, bonne journée !": "4a1608d88134", "bonjour": "1629d05c0f65", "et": "ff850aebcfe5", "oui": "ebc46068fdcd", "merci": "ba46a3cbee84"}, "ko": {"앉으세요, 여기요": "b0fb2ff239cc", "커피": "67018329f6c8", "좋아해요": "e0f38104aa5a", "괜찮으면": "c3d78ca33703", "추천": "b9ba21cdd68c", "알려 드릴까요?": "84f91af25473", "여기 커피를 좋아해요.": "522570f00360", "추천을 알려 드릴까요?": "dfb8b86a8a8d", "실례합니다, 이 자리 비어 있어요?": "687cd7be7350", "네, 앉으세요.": "e1dbf5851241", "고마워요. 여기 자주 오세요?": "0329483206c5", "네, 여기 커피를 좋아해요.": "ae345a1c8dc4", "저도요. 처음 왔는데 좋은 가게네요.": "eee972ff9cbb", "괜찮으면 추천을 알려 드릴까요?": "a008bf6eafb0", "캐리어": "7d96a8cac353", "안 나왔어요": "7db220301736", "큰 검은색": "8efe087ed336", "빨간 태그가 달린": "a4fcfe7fddf9", "얼마나 오래": "9b80d3153cdf", "그걸 찾다": "95fbe9c12861", "제 캐리어가 안 나왔어요.": "580f5fe121b1", "큰 검은색 캐리어예요.": "1220d0291cc5", "얼마나 걸릴까요?": "4e8402c0bbf2", "도와드릴까요?": "ee41a47a4d6d", "네, 제 캐리어가 안 나왔어요.": "9454680ff76f", "저런, 어떻게 생겼어요?": "96f04cb5f3ce", "빨간 태그가 달린 큰 검은색 캐리어예요.": "5823c4aaf222", "이 서류를 작성해 주시겠어요?": "83d57e350253", "네. 찾는 데 얼마나 걸릴까요?": "8749cc5d010e", "가다": "c9bed54b9716", "명동": "a8839953f93f", "감사합니다": "a8ddd50c2b88", "돼요": "6f8a61c1feea", "대략": "715fe19f464a", "도착했어요": "341362543d1c", "알려 주세요": "38bb12adba73", "명동 가요.": "46d1b789d41a", "대략 얼마나 걸려요?": "bd2f1fb694b0", "도착하면 알려 주세요.": "1cc9cc92e2a5", "어디 가세요?": "017c1f14377b", "명동 가요, 감사합니다.": "afd38ca5ca04", "네. 고속도로로 가도 될까요?": "9e047fdd36e0", "돼요, 대략 얼마나 걸려요?": "7bbe9e38dd82", "20분 정도요.": "b6d777f1b9d2", "네, 도착하면 알려 주세요.": "597e6cdca1ef", "크루아상 하나": "f58b21dd3948", "바게트 하나": "3e79eb1c8e31", "주세요": "7d717f3457a0", "그게 다예요": "85f7bf88839b", "~해도 돼요?": "31933c2b0a01", "카드로 계산하다": "6773bea8e24f", "좋은 하루": "903cfdbbd2e2", "크루아상 하나랑 바게트 하나 주세요.": "f0e2f3f27a34", "카드로 계산해도 돼요?": "50fd7b75c065", "안녕하세요! 뭘 드릴까요?": "bf1124643da1", "안녕하세요. 크루아상 하나랑 바게트 하나 주세요.": "961e475ba687", "그게 다예요?": "ed5869c5ce88", "네, 그게 다예요. 카드로 계산해도 돼요?": "479722db7da0", "물론이죠.": "caa04ce9c2be", "감사합니다, 좋은 하루 보내세요!": "9d04fd975910", "밥": "e953fd4f8be9", "따끈따끈": "0e12e1b07fa2", "먹고 싶다": "228780618743", "없으면~": "babcb91414c6", "곤란하다": "0976ef40002d", "탄수화물": "33c6118813e3", "두 개": "d5423fa24543", "간사이 사람": "92cce1110c88", "모두": "3a4e5f22ca51", "그래?": "988f882fe813", "반찬": "f4985b4c50cf", "오히려": "706452017271", "날달걀": "4aad2cdc69e5", "어울린다": "72c262f1ccd1", "라고 생각해": "cb7f9a019ca1", "낫토": "601e1b178d01", "뭐야 그게": "7b43db988478", "따끈따끈한 밥": "e458feb1b82e", "밥이 없으면 곤란해.": "4253b7078ed8", "반찬이 없으면 곤란해.": "17912e8d5d52", "밥에 어울려.": "6dc7b9889ac3", "오히려 날달걀 쪽이~": "d073d375ac18", "낫토도 밥에 어울려.": "4301abfe4c4a", "오늘 저녁밥 뭐로 할래?": "27c45ba24859", "따끈따끈한 밥이 먹고 싶어.": "02e83572623b", "또? 정말 밥을 좋아하네.": "30e64f48aff0", "응, 밥이 없으면 곤란하거든~": "ede9f7cc1e0d", "그럼 오코노미야키랑 밥은 어때?": "03fe7812572e", "그거 탄수화물이 두 개야.": "b277721db209", "간사이라면 보통이야. 오코노미야키는 반찬이니까~": "e11b3ecaf350", "간사이 사람은 다 그래?": "0f4d756951c8", "우리 집은 그래. 낫토밥도 좋아해?": "4e37407cdfbb", "오히려 날달걀 쪽이 밥에 어울린다고 생각해.": "be940986608e", "그럼 타코야키도 만들까?": "b3a714c1fb7e", "뭐야 그게! 그것도 탄수화물이야.": "6d8388c7f0bf", "계속": "fdb5d0d377d6", "보고 싶었다": "3b8f32df5f8b", "무엇을": "bb8b905fee6f", "먹어도~": "882083f8859b", "마셔도~": "0fc7f33a0c4e", "밋밋하다": "16c588eb9f71", "이제": "fa84478fe6fb", "울리지 마": "d2a42a1b4205", "애매": "d6e5ed9f4f8d", "대답": "677b12482e50", "제대로": "29db7c92177f", "말해 줄래?": "52b93bfdbdd0", "잠깐": "76caafee434a", "기다려~": "97a5e919b769", "몇십 번": "7ea7bfc7b0c1", "오자": "bd15d3aa79d7", "계속 보고 싶었어.": "527060d24ea1", "뭘 먹어도~": "ea8555b12127", "뭘 마셔도 밋밋해.": "eb9a5acff9ee", "애매한 대답": "7d93b5c8dab8", "제대로 말해 줄래?": "85578e092954", "잠깐 기다려 줄래?": "db8624dfdeb6", "오늘은 풀코스를 예약했어.": "53f9b018224b", "기뻐. 계속 보고 싶었거든~": "ada320814ddb", "요즘 바빠서 미안해. 혼자 먹는 저녁은 밋밋했지?": "1d7ddb57f14a", "응, 혼자면 뭘 먹어도 밋밋해.": "437dbe144b1e", "전에는 제멋대로 말해서 자주 너를 울렸지.": "5849326fcded", "이제 울리지 마.": "75d1ec5b60bf", "약속할게. 그런데 좀 자신이 없네.": "4f5194d48ec8", "애매한 대답 말고 제대로 말해 줄래?": "aa9afdd05120", "알았어. 계속 네 곁에 있을게.": "12aef3659eac", "그럼 몇십 번이라도 이 가게에 오자.": "604abed05f5d", "역": "4a906970f802", "해": "e0fa1d85ca25", "저물었다": "d86f0a48ea00", "배고프다": "286e3d443475", "바로": "18e05d8fdefd", "돌아갈게": "20fdaefd52b9", "물론": "515a12e07854", "처음": "d928fed1bfe3", "만났다": "f1718ed06761", "생각나다": "550155daa9aa", "말을 걸다": "bed091e13c71", "하지 않고는 못 배긴다": "02c0bcc0f770", "앞으로도": "60a00972c67e", "함께 있자": "5ba2b86b9beb", "해가 저물었어.": "271127b56ef0", "처음 만난 날": "6687e34f054c", "말을 걸지 않고는 못 배겨.": "fc1c85ae2875", "생각하지 않고는 못 배겨.": "f88d4fe4aa3d", "계속 함께 있자.": "1415101fd9af", "여보세요, 지금 어디야?": "94a6a3e9f027", "역이야. 벌써 해가 저물었네.": "44d309d6cdcb", "저녁밥 만들어 놓고 기다리고 있어.": "ac0843b79452", "배고파. 바로 돌아갈게.": "d927ab12b6d1", "오늘 무슨 날인지 기억해?": "1c9e469031e4", "물론이지. 처음 만난 날이 생각나.": "c2630ea5fec1", "그때 왜 말을 걸었어?": "edbe6392b0c7", "말을 걸지 않고는 못 배기겠더라고~": "04e3109a306c", "지금도 곁에 있는 게 당연한 게 아니라고 생각해.": "14910caeedaa", "나도야. 앞으로도 계속 함께 있자.": "2fb3783add8b", "네": "b19bc91625b3", "여기": "2e247c77f18a", "의": "a1c48de09705", "이, 가": "c883525c73f0", "을, 를": "987e21397893", "응": "4bbc24429d26", "거든": "7b6fabd3660f", "그거": "92df8ec0a863", "야": "3b762101a32f", "은, 는": "063eecad7419", "에": "d7be2140980d", "쪽이": "bae27bdb026c", "도": "2c07f202bc01", "기뻐": "bd7a6d69fae8", "혼자면": "a67332b09c1d", "지, 해": "cc24d4b54158", "한": "6f2985f877e4", "해 줄래?": "5625b821b544", "가 아니라": "6bfd06595c75", "그럼": "881c9ced35c6", "라도": "99fc06bbdae8", "이": "2f4982298cde", "가게": "95dfc87f308f", "벌써": "c40b162996ae", "못 배겼다": "eb44790d399e", "나": "2236b7f624f3", "내": "1900c5d441ec", "그건 하나의~": "e901df4c5ad9", "걸릴까요": "70286b31f916", "그럼요": "124c95c248b6", "하는 데": "62167555a1ed", "걸리다": "b7491fae38e3", "좋아요": "eb05ade7f432", "안녕하세요": "ede58e6be715", "그리고": "b8462ed11da2", "고마워요": "aa40822a71ef"}};
 const src=t=>{if(t.startsWith("ko:")){const k=AUD.ko[t.slice(3)];return k?"audio/"+k+".mp3":null;}if((AUD[LANG]||{})[t])return "audio/"+AUD[LANG][t]+".mp3";return CLIPS[t]?"data:audio/mpeg;base64,"+CLIPS[t]:null;};
 let unlocked=false;document.addEventListener("pointerdown",()=>{if(unlocked)return;unlocked=true;
   [player,sfx].forEach(a=>{try{a.muted=true;a.src=src("__ok");a.play().then(()=>{a.pause();a.muted=false;}).catch(()=>{a.muted=false;});}catch(e){}});},{capture:true});
@@ -1005,25 +1088,28 @@ function showSummary(){logEv("QUIT",{today:S.todayN,wrong:S.todayWrong});flushLo
   if(!w.length)p2.append(el("div","empty","오늘 틀린 표현이 없어요. 완벽해요!"));else{const l=el("div","wl");w.forEach(([id,c])=>BY[id]&&l.append(wrongItem(BY[id],c)));p2.append(l);}
   v.append(p2);
   const b1=el("button","btn primary","조금 더 할래요");b1.style.width="100%";b1.onclick=()=>tab("study");
-  const b2=el("button","btn ghost","사용자/언어 바꾸기");b2.style.cssText="width:100%;margin-top:10px";b2.onclick=toStart;
-  v.append(b1,b2);
-  ["study","status","script"].forEach(x=>$("#"+x).hidden=true);v.hidden=false;
+  const b2=el("button","btn ghost","언어 바꾸기");b2.style.cssText="width:100%;margin-top:10px";b2.onclick=()=>toStart(true);const b3=el("button","btn ghost","로그아웃");b3.style.cssText="width:100%;margin-top:10px";b3.onclick=()=>toStart(false);
+  v.append(b1,b2,b3);
+  ["study","status","script","req","admin"].forEach(x=>$("#"+x).hidden=true);v.hidden=false;
   document.querySelectorAll("nav.tabs button").forEach(x=>x.setAttribute("aria-selected","false"));
 }
 
-/* ---------- 내 현황 ---------- */
-function renderStatus(){
-  const v=$("#status");v.innerHTML="";
-  if(me===ADMIN){const ap=el("div","panel");ap.append(el("h3",null,"가입 신청"));const wait=profiles.filter(n=>n!==ADMIN&&okm[n]===undefined);
+/* ---------- 관리 (앱 마스터만) ---------- */
+function renderAdmin(){const v=$("#admin");v.innerHTML="";if(me!==ADMIN)return;
+  const ap=el("div","panel");ap.append(el("h3",null,"가입 신청"));ap.append(el("div","sub","승인하면 바로 들어올 수 있어요."));const wait=profiles.filter(n=>n!==ADMIN&&okm[n]===undefined);
     if(!wait.length)ap.append(el("div","sub","기다리는 신청이 없어요."));
     wait.forEach(n=>{const r=el("div","adm");r.append(el("span",null,n));const bx=el("span");const y=el("button","btn ok","승인"),no=el("button","btn ghost","거절");
-      const setOk=val=>{okm[n]=val;lsSet("mlingo-ok",okm);if(window.__pd)window.__pd.set({ok:{[n]:val}},{merge:true}).catch(()=>toast("저장 실패, 다시 눌러 주세요"));toast(n+(val?"님 승인":"님 거절"));renderStatus();};
+      const setOk=val=>{okm[n]=val;lsSet("mlingo-ok",okm);if(window.__pd)window.__pd.set({ok:{[n]:val}},{merge:true}).catch(()=>toast("저장 실패, 다시 눌러 주세요"));toast(n+(val?"님 승인":"님 거절"));renderAdmin();};
       y.onclick=()=>setOk(true);no.onclick=()=>setOk(false);bx.append(y,no);r.append(bx);ap.append(r);});
-    const rq=el("div","panel");rq.append(el("h3",null,"대본 신청 목록"));const lst=el("div","reqlist");rq.append(lst);
+    const rq=el("div","panel");rq.append(el("h3",null,"대본 신청 목록"));rq.append(el("div","sub","대본을 만들어 올리면 신청자 화면에 완료로 표시돼요."));const lst=el("div","reqlist");rq.append(lst);
     if(docBase)docBase.doc("ml-reqs").get().then(sn=>{const it=sn.exists?(sn.data().items||{}):{};const a=Object.entries(it).sort((x,y)=>y[1].at-x[1].at);
       if(!a.length)lst.append(el("div","sub","아직 신청이 없어요."));
       a.forEach(([id,r])=>{const d=el("div");d.append(el("span",null,r.name+" · "+r.lang+" · "+r.title));d.append(el("span",null,reqDone(id)?"완료":new Date(r.at).toLocaleDateString()));lst.append(d);});}).catch(()=>{});
     v.append(ap,rq);}
+
+/* ---------- 내 현황 ---------- */
+function renderStatus(){
+  const v=$("#status");v.innerHTML="";
   const mk=monthKey();window.__rk=window.__rk||{};const rows=profiles.filter(isOK).map(n=>{const s=n===me?S:(window.__rk[n]||lsGet(SKEY(n),{}));return{n,x:((s.mxp||{})[mk])||0};}).sort((a,b)=>b.x-a.x);
   if(docBase&&(!window.__rkT||Date.now()-window.__rkT>60000)){window.__rkT=Date.now();Promise.all(profiles.filter(n=>n!==me&&isOK(n)).map(n=>docFor(n).get().then(sn=>{if(sn.exists)window.__rk[n]={mxp:sn.data().mxp||{}};}).catch(()=>{}))).then(()=>{if(!$("#status").hidden)renderStatus();});}
   const pr=el("div","panel");pr.append(el("h3",null,(new Date().getMonth()+1)+"월 순위"));pr.append(el("div","sub","이번 달에 얻은 경험치 기준이에요. 매달 1일에 새로 시작해요."));
@@ -1056,7 +1142,7 @@ const unitOpen=u=>learnPct(UI_(u))>=100;
 const convOpen=u=>unitOpen(u)&&progress(UI_(u))>=50;
 const reqDone=id=>Object.values(window.__ML||{}).some(us=>us.some(U=>U.req===id));
 function reqForm(){const o=el("div","reqf");const b=el("div","box");o.append(b);
-  b.append(el("h3",null,"대본 신청하기"));b.append(el("div","sub","배우고 싶은 대화를 보내 주세요. 준비되면 대본 탭에 내 대본으로 추가돼요."));
+  b.append(el("h3",null,"대본 신청하기"));b.append(el("div","sub","배우고 싶은 대화를 보내 주세요. 앱 마스터가 대본을 만들어 반영하면 대본 탭에 내 대본으로 추가돼요."));
   const lab=t=>el("label",null,t);
   const lang=document.createElement("select");[["일본어","ja"],["영어","en"],["중국어","zh"],["프랑스어","fr"],["기타 (직접 입력)","etc"]].forEach(([t,v])=>{const op=document.createElement("option");op.textContent=t;op.value=v;if(v===LANG)op.selected=true;lang.append(op);});
   const other=document.createElement("input");other.placeholder="배우고 싶은 언어";other.hidden=true;lang.onchange=()=>{other.hidden=lang.value!=="etc";};
@@ -1070,19 +1156,28 @@ function reqForm(){const o=el("div","reqf");const b=el("div","box");o.append(b);
     if(!ti.value.trim()||!tx.value.trim()){toast("제목과 대본(또는 장면 설명)을 넣어 주세요");return;}
     const id="ml-req-"+Date.now()+"-"+ukey(me);const rec={name:me,lang:L,title:ti.value.trim(),text:tx.value.trim(),memo:mm.value.trim(),at:Date.now(),ver:APP_VER};
     sb.disabled=true;try{if(!docBase)throw 0;await docBase.doc(id).set(rec);await docBase.doc("ml-reqs").set({items:{[id]:{name:me,lang:L,title:rec.title,at:rec.at}}},{merge:true});
-      S.reqs=S.reqs||[];S.reqs.push({id,title:rec.title,lang:L,at:rec.at});save();o.remove();toast("신청했어요. 준비되면 대본 탭에 추가돼요");renderScript();}
+      S.reqs=S.reqs||[];S.reqs.push({id,title:rec.title,lang:L,at:rec.at});save();o.remove();toast("신청했어요. 앱 마스터가 반영하면 대본 탭에 추가돼요",4200);if(!$("#req").hidden)renderReq();}
     catch(e){sb.disabled=false;toast("전송하지 못했어요. 인터넷 연결을 확인해 주세요");}};
   g.append(c,sb);b.append(g);document.body.append(o);}
+function renderReq(){const v=$("#req");v.innerHTML="";const LNM={ja:"일본어",en:"영어",zh:"중국어",fr:"프랑스어"};
+  const p1=el("div","panel");p1.append(el("h3",null,"대본 신청하기"));p1.append(el("div","sub","배우고 싶은 장면을 내 대본으로 만들어 드려요."));
+  const ol=el("ol","guide");["대화 원문을 붙여 넣거나, 한국어로 쓰거나, 장면 설명만 적어 신청해요.","앱 마스터가 대본을 만들어 앱에 반영해요.","반영되면 대본 탭에 내 대본으로 추가되고, 나에게만 보여요.","반영이 늦거나 급하면 앱 마스터에게 요청해 주세요."].forEach(x=>ol.append(el("li",null,x)));p1.append(ol);
+  p1.append(el("p","note","노래 가사나 영화·드라마 대사처럼 저작권이 있는 글은 대본으로 만들 수 없어요. 대신 비슷한 장면의 대본을 새로 만들어 드려요."));
+  const rb=el("button","btn ok","대본 신청하기");rb.style.width="100%";rb.onclick=reqForm;p1.append(rb);v.append(p1);
+  const p2=el("div","panel");p2.append(el("h3",null,"내 신청"));
+  if((S.reqs||[]).length){const rl=el("div","reqlist");S.reqs.slice().reverse().forEach(r=>{const d=el("div");d.append(el("span",null,r.title+" · "+(LNM[r.lang]||r.lang)));d.append(el("span",null,reqDone(r.id)?"완료":"준비 중"));rl.append(d);});p2.append(rl);}
+  else p2.append(el("div","sub","아직 신청한 대본이 없어요."));v.append(p2);
+  const p3=el("div","panel");p3.append(el("h3",null,"이용 안내"));const g=el("ol","guide");
+  ["단어부터 문장, 대화 순서로 쌓아 올리며 배워요. 아래 단계를 맞혀야 위 단계가 열려요.","맞히면 복습 간격이 늘어나고, 틀리면 금방 다시 나와요. 어려웠던 부분만 골라 다시 연습해요.","대본 탭에서 익힘 100%가 된 대본은 대화문을 볼 수 있고, 더 익히면 실전 연습이 열려요.","발음이나 뜻이 이상하면 문제 화면의 깃발을 눌러 알려 주세요.","가입은 앱 마스터가 승인해야 이용할 수 있어요. 함께 쓸 사람이 있으면 가입 신청 후 앱 마스터에게 승인을 요청해 주세요."].forEach(x=>g.append(el("li",null,x)));
+  p3.append(g);v.append(p3);}
 function renderScript(){const gal=$("#uchips");const det=$("#scDetail");
   if(scU==null||!unitOpen(scU)){scU=null;det.hidden=true;gal.hidden=false;gal.innerHTML="";
-    const rb=el("button","btn ok","대본 신청하기");rb.style.cssText="width:100%;margin-bottom:8px";rb.onclick=reqForm;gal.append(rb);
-    if((S.reqs||[]).length){const rl=el("div","reqlist");S.reqs.slice().reverse().forEach(r=>{const d=el("div");d.append(el("span",null,r.title+" ("+({ja:"일본어",en:"영어",zh:"중국어",fr:"프랑스어"}[r.lang]||r.lang)+")"));d.append(el("span",null,reqDone(r.id)?"완료":"준비 중"));rl.append(d);});gal.append(el("div","sub","내 신청"));gal.append(rl);}
     gal.append(el("p","note","대본을 골라 들어가요. 100% 익히면 실전 연습이 열려요."));
     const g=el("div","cgrid");UNITS.forEach((U,u)=>{const st=unitStarted(u),op=unitOpen(u);const c=el("button","ccard"+(op?"":" lk"));
       if(st){const w=el("div","cimg");const im=el("img");im.src=custImg(u);im.alt="";w.append(im);if(!op)w.append(el("span","lock","🔒"));c.append(w);}else{const w=el("div","cimg");const im=el("img");im.src=custImg(u);im.alt="";im.className="blur";w.append(im,el("span","qmk","?"));c.append(w);}
       c.append(el("div","ct",st?U.title:"???"));c.append(el("div","cs",!st?"아직 시작 안 한 대본":op?(convOpen(u)?"🎬 실전 연습 가능":"대화문 열람 가능"):"익힘 "+learnPct(UI_(u))+"%"));
       c.onclick=()=>{if(!st){toast("이 대본을 시작하면 열려요");return;}if(!op){toast("익힘 100%가 되면 대화문이 열려요 (지금 "+learnPct(UI_(u))+"%)");return;}scU=u;renderScript();};g.append(c);});
-    gal.append(g);return;}
+    gal.append(g);const hb=el("button","btn ghost","원하는 대본이 없나요? 대본 신청하기");hb.style.cssText="width:100%;margin-top:14px";hb.onclick=()=>tab("req");gal.append(hb);return;}
   gal.hidden=true;det.hidden=false;$("#scTitle").textContent=(scU+1)+". "+UNITS[scU].title;$("#scImg").src=custImg(scU);
   const cb=$("#convBtn");const co=convOpen(scU);cb.disabled=!co;cb.textContent=co?"실전 연습 (내 역할)":"🔒 실전 연습 (오래 기억 "+progress(UI_(scU))+"/50%)";
   const dl=$("#dl");dl.innerHTML="";UNITS[scU].D.forEach(d=>{const b=el("button","ln "+d.r);b.append(el("span","role",d.r==="c"?"상대":"나"));
@@ -1092,21 +1187,21 @@ function renderScript(){const gal=$("#uchips");const det=$("#scDetail");
 $("#playAll").onclick=async()=>{hush();const t=++tok;for(const d of UNITS[scU].D){if(t!==tok)return;await say(d.ja);await wait(600);}};
 
 /* ---------- navigation ---------- */
-function tab(name){hush();$("#actbar").hidden=name!=="study";$("#mainView").classList.toggle("withbar",name==="study");["study","status","script","summary"].forEach(x=>$("#"+x).hidden=x!==name);
+function tab(name){hush();$("#actbar").hidden=name!=="study";$("#mainView").classList.toggle("withbar",name==="study");["study","status","script","req","admin","summary"].forEach(x=>$("#"+x).hidden=x!==name);
   document.querySelectorAll("nav.tabs button").forEach(x=>x.setAttribute("aria-selected",x.dataset.tab===name));
-  if(name==="status")renderStatus();if(name==="script")renderScript();if(name==="study"){if(!cur||cur.type==="done")next();else show(cur,true);}hud();}
+  if(name==="status")renderStatus();if(name==="script")renderScript();if(name==="req")renderReq();if(name==="admin")renderAdmin();if(name==="study"){if(!cur||cur.type==="done")next();else show(cur,true);}hud();}
 document.querySelectorAll("nav.tabs button").forEach(b=>b.onclick=()=>tab(b.dataset.tab));
 $("#quitBtn").onclick=showSummary;
-function toStart(){lsSet("mlingo-auto","");remoteReady=false;hush();$("#actbar").hidden=true;$("#mainView").hidden=true;$("#tabs").hidden=true;$("#startView").hidden=false;showAll=false;picked=null;renderProfiles();try{showTip()}catch(e){}}
+function toStart(keep){if(keep!==true)lsSet("mlingo-auto","");remoteReady=false;hush();$("#actbar").hidden=true;$("#mainView").hidden=true;$("#tabs").hidden=true;$("#startView").hidden=false;showAll=false;picked=null;renderProfiles();try{showTip()}catch(e){}}
 $("#addBtn").onclick=addProfile;$("#pin").addEventListener("keydown",e=>{if(e.key==="Enter")$("#goBtn").click();});$("#newName").addEventListener("keydown",e=>{if(e.key==="Enter")addProfile();});
 $("#goBtn").onclick=async()=>{if(!picked)return;const pv=$("#pin").value.trim();
   if(!/^\d{4}$/.test(pv)){toast("비밀번호 숫자 4자리를 입력해 주세요");return;}
   if(pins[picked]&&pins[picked]!==pv){toast("비밀번호가 맞지 않아요");$("#pin").value="";return;}
   if(!pins[picked]){pins[picked]=pv;lsSet(PINKEY,pins);if(window.__pd)window.__pd.set({list:profiles,pins},{merge:true}).catch(()=>{});toast("비밀번호를 정했어요. 다음부터 이 번호로 들어와요");}
   if(!isOK(picked)){try{await Promise.race([fbP,new Promise(r=>setTimeout(r,5000))]);if(window.__pd){const sn=await Promise.race([window.__pd.get(),new Promise(r=>setTimeout(()=>r(null),5000))]);if(sn&&sn.exists){Object.assign(okm,sn.data().ok||{});lsSet("mlingo-ok",okm);}}}catch(e){}
-    if(!isOK(picked)){$("#pin").value="";toast(okm[picked]===false?"가입이 승인되지 않았어요":"가입 신청이 접수됐어요. 승인되면 들어올 수 있어요");return;}}
-  lsSet("mlingo-last",picked);lsSet("mlingo-auto",picked);
-  if(picked!==OWNER){location.reload();return;} // 사람마다 보이는 대본이 달라서 다시 불러온다
+    if(!isOK(picked)){$("#pin").value="";toast(okm[picked]===false?"가입이 승인되지 않았어요. 앱 마스터에게 문의해 주세요":"가입 신청이 접수됐어요. 앱 마스터가 승인하면 들어올 수 있어요. 필요하면 앱 마스터에게 요청해 주세요",5200);return;}}
+  lsSet("mlingo-last",picked);const ac=$("#autoChk").checked;lsSet("mlingo-autopref",ac);lsSet("mlingo-auto",ac?picked:"");
+  if(picked!==OWNER){try{sessionStorage.setItem("mlingo-once",picked);}catch(e){}location.reload();return;} // 사람마다 보이는 대본이 달라서 다시 불러온다
   $("#pin").value="";me=picked;S=Object.assign(fresh(),lsGet(SKEY(me),{}));if(S.v!==1)S=fresh();
   // 이 기기에 진도가 있으면 바로 시작하고 서버 기록은 뒤에서 맞춘다. 맞추기 전엔 서버에 저장하지 않는다(0으로 덮어쓰기 방지)
   remoteReady=false;const who=me;const hasLocal=Object.keys(S.st||{}).length>0;
@@ -1120,18 +1215,23 @@ $("#goBtn").onclick=async()=>{if(!picked)return;const pv=$("#pin").value.trim();
     const r=await Promise.race([fetchRemote(),new Promise(res=>setTimeout(()=>res(undefined),7000))]);gb.disabled=false;gb.textContent=oldTxt;
     if(r!==undefined&&r!=="ERR")merge(r);else{toast("기록 서버 연결이 느려요. 연결되면 자동으로 맞출게요");sync(20);}}
   else if(docBase){sync(20);}else fbP.then(()=>{if(docBase)sync(20);else remoteReady=true;});
-  $("#startView").hidden=true;$("#mainView").hidden=false;$("#tabs").hidden=false;startSession();cur=null;tab("study");};
+  $("#startView").hidden=true;$("#mainView").hidden=false;$("#tabs").hidden=false;$("#tabAdmin").hidden=me!==ADMIN;startSession();cur=null;tab("study");let af="";try{af=sessionStorage.getItem("mlingo-after")||"";sessionStorage.removeItem("mlingo-after");}catch(e){}if(af==="req"){tab("req");setTimeout(reqForm,150);}};
 function levelUp(n){const o=$("#lvup");$("#lvN").textContent=n;
   $("#lvMsg").textContent=["","","입이 트이기 시작했어요","인사가 자연스러워져요","대화 흐름이 잡혀요","말이 술술 나와요","회화 에이스!"][Math.min(6,n)]||"계속 성장 중이에요!";
   const cf=$("#confetti");cf.innerHTML="";const cols=["#F2992E","#FFD08A","#5DBB8E","#fff","#E07A64"];
   for(let i=0;i<46;i++){const p=el("i","cf");p.style.left=Math.random()*100+"vw";p.style.background=cols[i%cols.length];p.style.animationDuration=(1.6+Math.random()*1.6)+"s";p.style.animationDelay=(Math.random()*.4)+"s";cf.append(p);}
   o.hidden=false;try{sfx.src=src("__lv");sfx.play().catch(()=>{});}catch(e){}
   const close=()=>{o.hidden=true;o.onclick=null;};o.onclick=close;setTimeout(close,2600);}
-let toastT;function toast(m){const t=$("#toast");t.textContent=m;t.classList.add("show");clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove("show"),2600);}
+let toastT;function toast(m,ms){const t=$("#toast");t.textContent=m;t.classList.add("show");clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove("show"),ms||2600);}
 let hiddenAt=0;document.addEventListener("visibilitychange",()=>{logEv(document.hidden?"HIDE":"BACK");if(document.hidden){hiddenAt=Date.now();flushLog();hush();}else if(me&&hiddenAt&&Date.now()-hiddenAt>30*MIN){startSession();hud();tab("study");}});
 renderProfiles();
 /* 자동 로그인: 이 기기에서 마지막으로 들어온 사람으로 바로 시작. '사용자 바꾸기'를 누르면 꺼진다 */
-(()=>{try{const a=lsGet("mlingo-auto","");if(a&&pins[a]&&profiles.includes(a)){picked=a;$("#pin").value=pins[a];setTimeout(()=>$("#goBtn").click(),0);}}catch(e){}})();
+/* 자동 로그인을 켠 사람은 비밀번호 없이 바로 시작. 언어를 고르러 첫 화면에 왔을 때(mlingo-stay)는 첫 화면에 머문다. 로그아웃하면 꺼진다 */
+$("#logoutBtn").onclick=()=>{lsSet("mlingo-auto","");picked=null;$("#pin").value="";renderProfiles();};
+$("#addScBtn").onclick=()=>{if(!picked||!/^\d{4}$/.test($("#pin").value.trim())){toast("먼저 아이디를 고르고 비밀번호 4자리를 넣어 주세요");try{$("#pin").focus();}catch(e){}return;}try{sessionStorage.setItem("mlingo-after","req");}catch(e){}$("#goBtn").click();};
+(()=>{try{let once="",stay="";try{once=sessionStorage.getItem("mlingo-once")||"";stay=sessionStorage.getItem("mlingo-stay")||"";sessionStorage.removeItem("mlingo-once");sessionStorage.removeItem("mlingo-stay");}catch(e){}
+  if(once&&pins[once]&&profiles.includes(once)){picked=once;$("#pin").value=pins[once];setTimeout(()=>$("#goBtn").click(),0);return;}
+  const a=signedUser();if(a&&!stay){picked=a;$("#pin").value=pins[a];setTimeout(()=>$("#goBtn").click(),0);}}catch(e){}})();
 
 // ===== 대화 연습 =====
 const CUST=[];
@@ -1193,7 +1293,7 @@ const TIPS=["하루 10분도 충분해요. 매일 조금씩이 몰아서 하는 
 "눈으로만 보지 말고 꼭 소리 내서 말해 보세요.",
 "키보드가 있다면 → 맞았어요, ← 틀렸어요, ↑ 다시 듣기, ↓ 이미 알아요",
 "이어폰의 다음곡 버튼은 맞았어요, 이전곡 버튼은 틀렸어요예요.",
-"배우고 싶은 장면이 있으면 대본 탭에서 신청해 보세요.",
+"배우고 싶은 장면이 있으면 신청·안내 탭에서 대본을 신청해 보세요.",
 "이미 아는 말은 '이미 알아요'를 누르면 덜 나와요.",
 "발음이나 뜻이 이상하면 깃발을 눌러 알려 주세요."];
 function showTip(){try{let i=Math.floor(Math.random()*TIPS.length);const last=+lsGet("mlingo-tip",-1);if(i===last)i=(i+1)%TIPS.length;lsSet("mlingo-tip",i);$("#tipline").textContent=TIPS[i];}catch(e){}}
@@ -1235,7 +1335,7 @@ $("#flagBtn").onclick=openReport;
 
 // ===== 언어 선택 =====
 (function(){const seg=$("#langSeg");if(!seg)return;[...seg.children].forEach(b=>{b.classList.toggle("on",b.dataset.l===LANG);
-  b.onclick=()=>{if(b.dataset.l===LANG)return;lsSet("mlingo-lang",b.dataset.l);location.reload();};});
+  b.onclick=()=>{if(b.dataset.l===LANG)return;lsSet("mlingo-lang",b.dataset.l);try{sessionStorage.setItem("mlingo-stay","1");}catch(e){}location.reload();};});
   if(LANG==="en"){document.querySelectorAll("svg text").forEach(t=>{if(t.textContent==="おすすめ!")t.textContent="For you!";});}
   if(LANG==="zh"){document.querySelectorAll("svg text").forEach(t=>{if(t.textContent==="おすすめ!")t.textContent="推荐!";});}})();
 </script>
