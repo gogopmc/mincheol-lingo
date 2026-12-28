@@ -503,7 +503,7 @@ function docFor(n){return docBase?docBase.doc("ml-p-"+Array.from(n).map(c=>c.cod
 /* ---------- 숨김 학습 로그 (화면에 안 보임, 오류 점검용) ----------
    기기: localStorage "mlingo-log-이름" 최근 5000건 / 계정 DB: "ml-log-사용자키-날짜" 하루치 문서
    한 줄 = [시각, 문제번호(step), 세션ID, 종류, ...내용] */
-const APP_VER="m3";let LOGDAY=[],logT=null,logDayKey="";
+const APP_VER="m4";let LOGDAY=[],logT=null,logDayKey="";
 function ukey(n){return Array.from(n).map(c=>c.codePointAt(0).toString(36)).join("");}
 function logEv(type,...a){if(!me)return;try{const e=[Date.now(),S.step,SESS,type,...a];
   const k="mlingo-log-"+me;const all=lsGet(k,[]);all.push(e);if(all.length>5000)all.splice(0,all.length-5000);lsSet(k,all);
@@ -583,6 +583,18 @@ const wait=ms=>new Promise(r=>setTimeout(r,ms));
 
 /* ---------- scheduling ---------- */
 /* 맞혔을 때 다음 간격: 연속으로 맞힐수록 길게. 첫날 확인 뒤엔 다음 날, 3번째 4일, 4번째부터는 한 달 이상(졸업) */
+/*SRS-BEGIN 얼마 만에 맞혔나(12/28): 항목마다 증명된 기억 기간 stb(분)과 마지막 확인 시각 lt를 둔다.
+   하루 첫 시험에서 맞히면 stb = max(stb, min(지난 시간, stb×4) × 3)(듣기 4지선다는 ×2), 다음 복습 = stb(최소 하루, 최대 6개월).
+   같은 날 다시 맞힌 건 연습: stb는 하루까지만 올리고 다음 복습은 내일(이미 더 뒤로 잡혀 있으면 그대로).
+   하루 첫 시험에서 틀리면 stb를 30%만 남긴다(같은 날 또 틀려도 더 깎지 않는다). */
+const SRS={G:3,GL:2,CAP:4,LAPSE:0.3,MINI:1440,MAXI:259200};
+function srsInit(st,now){if(st.stb==null)st.stb=Math.max(FIRST,st.ivl||FIRST);if(st.lt==null)st.lt=st.dueAt?st.dueAt-(st.ivl||FIRST)*MIN:now-(st.ivl||FIRST)*MIN;}
+function srsGrade(st,kind,now,dk,listen){srsInit(st,now);const first=st.lday!==dk;const el=Math.max(0,(now-st.lt)/MIN);let next=null;
+  if(kind==="ok"){if(first){const cr=Math.min(el,st.stb*SRS.CAP);st.stb=Math.min(SRS.MAXI,Math.max(st.stb,cr*(listen?SRS.GL:SRS.G)));next=Math.max(SRS.MINI,st.stb);}
+    else{st.stb=Math.max(st.stb,SRS.MINI);next=SRS.MINI;if(st.dueAt&&st.dueAt-now>SRS.MINI*MIN)next=null;}}
+  else if(kind==="no"){if(first)st.stb=Math.max(FIRST,st.stb*SRS.LAPSE);}
+  st.lt=now;st.lday=dk;return next;}
+/*SRS-END*/
 function nextIvl(st){const k=st.ok||1,v=st.ivl||FIRST;if(k<=1)return v*MULT.ok;if(k===2)return Math.max(v*MULT.ok,1440);if(k===3)return Math.max(v*4,4*1440);return Math.max(v*4,30*1440);}
 /* 익숙한 항목: 남는 시간 채우기용 출제에서는 빼서, 아는 문제가 계속 나오지 않게 한다 */
 const mature=it=>{const st=S.st[it.id];return !!st&&(st.kn||st.eo||(st.ok||0)>=3||(st.ivl||0)>=1440);};
@@ -631,7 +643,7 @@ const RELGAP=4,SESS_MAX=5;
 const LADDER=[2,7];
 /* 이미 알아요: 이번 공부 중엔 다시 안 나오고, 한 달 뒤 한 번 확인 → 맞히면 3개월 뒤, 틀리면 일반 복습 */
 const KNOWN1=30*1440,KNOWN2=90*1440;
-function markKnown(st,id){logEv("KNOWN",id);delete st.lad;st.kn=1;st.ok=(st.ok||0)+3;st.ivl=KNOWN1;st.dueAt=Date.now()+KNOWN1*MIN;st.dueStep=null;
+function markKnown(st,id){logEv("KNOWN",id);st.stb=Math.max(st.stb||0,KNOWN1);st.lt=Date.now();st.lday=dayKey();delete st.lad;st.kn=1;st.ok=(st.ok||0)+3;st.ivl=KNOWN1;st.dueAt=Date.now()+KNOWN1*MIN;st.dueStep=null;
   retryQ=retryQ.filter(x=>x.id!==id);sessN[id]=99;S.knownSess=S.knownSess||{};S.knownSess[id]=SESS;}
 const ready=it=>{const st=S.st[it.id];if(!st)return false;if(S.step-(st.seen==null?-99:st.seen)<COOL)return false;
   if((sessN[it.id]||0)>=SESS_MAX)return false;
@@ -698,15 +710,16 @@ function grade(id,kind){gradeHist.push(kind==="no");if(gradeHist.length>30)grade
   // 맞았어요·이미 알아요를 누르면 다시 낼 목록에서 바로 뺀다
   if(kind!=="no")retryQ=retryQ.filter(x=>x.id!==id);
   if(kind==="ok")st.eo=1;
-  if(kind==="ok"&&st.kn===1){delete st.kn;st.ok=(st.ok||0)+1;schedule(st,KNOWN2);}
+  const _ls=BY[id].t==="l",_ft=st.lday!==k;let srsN=null;if(st.lad==null&&st.kn!==1)srsN=srsGrade(st,kind,Date.now(),k,_ls);else{srsInit(st,Date.now());st.lt=Date.now();st.lday=k;}
+  if(kind==="ok"&&st.kn===1){delete st.kn;st.ok=(st.ok||0)+1;st.stb=Math.max(st.stb||0,KNOWN2);schedule(st,KNOWN2);nextNote(KNOWN2);}
   else if(kind==="ok"&&st.lad!=null){st.ok=(st.ok||0)+1;st.lad++;if(st.lad>=LADDER.length){delete st.lad;schedule(st,60);}else{st.dueStep=S.step+LADDER[st.lad];st.dueAt=null;}}
-  else if(kind==="ok"){st.ok=(st.ok||0)+1;schedule(st,nextIvl(st));const I=BY[id];if(I.t==="s"||I.t==="d")creditWords(I);}
-  else if(kind==="no"){delete st.kn;if(st.lad!=null)st.lad=0;st.wrong=(st.wrong||0)+1;st.ok=0;S.todayWrong[id]=(S.todayWrong[id]||0)+1;
+  else if(kind==="ok"){st.ok=(st.ok||0)+1;if(st.rl===1&&!_ft){st.rl=2;st.dueStep=S.step+10;st.dueAt=null;}else if(st.rl===2&&!_ft){st.rl=3;schedule(st,24);}else{delete st.rl;if(srsN!=null)schedule(st,srsN);}const I=BY[id];if(I.t==="s"||I.t==="d")creditWords(I);if(srsN!=null&&!st.rl)nextNote(srsN);}
+  else if(kind==="no"){delete st.kn;if(st.lad!=null)st.lad=0;else st.rl=1;st.wrong=(st.wrong||0)+1;st.ok=0;S.todayWrong[id]=(S.todayWrong[id]||0)+1;
     if(st.swS!==SESS){st.swS=SESS;st.sw=0;}st.sw++;st.ivl=Math.max(MIN_IVL,st.ivl*MULT.no);retryQ=retryQ.filter(x=>x.id!==id);
     if(st.sw>=4){st.dueAt=Date.now()+12*60*MIN;st.dueStep=null;toast("이 표현은 오늘은 쉬고, 다음에 맨 먼저 나와요");}
     else{const L=!!BY[id].dn;const gap=L?8:[0,2,3,4][st.sw];st.dueStep=S.step+gap;st.dueAt=null;retryQ=retryQ.filter(x=>x.id!==id);retryQ.push({id,at:S.step+gap,relearn:!L&&st.sw===2});}}
   else{markKnown(st,id);}
-  if(kind!=="no"&&BY[id].dn)DESC[id].forEach(d=>{const ds=S.st[d];if(!ds)return;retryQ=retryQ.filter(x=>x.id!==d);if(ds.lad!=null){delete ds.lad;ds.eo=1;}const iv=Math.max(60,st.ivl||0);if((ds.ivl||0)<iv)schedule(ds,iv);});
+  if(kind!=="no"&&BY[id].dn)DESC[id].forEach(d=>{const ds=S.st[d];if(!ds)return;srsInit(ds,Date.now());ds.lt=Date.now();ds.lday=k;retryQ=retryQ.filter(x=>x.id!==d);if(ds.lad!=null){delete ds.lad;ds.eo=1;}const iv=Math.max(60,st.ivl||0);if((ds.ivl||0)<iv)schedule(ds,iv);});
   S.best=Math.max(S.best||0,streak());
   addXp(XPV[kind]);save();hud();ding(kind);
   const MS={20:"🎉 20문제 돌파! 입이 풀리기 시작했어요",50:"🔥 50문제! 오늘 제대로 하고 있어요",100:"🏅 100문제! 이 정도면 오늘 상담 거뜬해요",200:"👑 200문제! 오늘의 전설이에요"};
@@ -756,7 +769,8 @@ function pickWords(it,ws){const bar=$("#actin");bar.innerHTML="";const sel=new S
   g.append(skip,okb);bar.append(g);}
 /* 전혀 몰라요: 아래 단계를 모두 틀린 것으로 돌리고(단어 먼저, 문장은 그 뒤) 이 항목은 그다음에 다시 낸다. 단어 하나면 처음 배울 때처럼 짧은 간격부터 다시 */
 /* 자주 볼래요: 틀린 것처럼 3문제 뒤 다시 내고, 복습 간격을 처음(24분)으로 되돌린다. 아래 단계는 그대로 */
-function moreOften(it){const st=S.st[it.id];if(st){st.ivl=FIRST;st.ok=0;delete st.kn;delete st.eo;}logEv("MORE",it.id);grade(it.id,"no");toast("더 자주 나와요");}
+function nextNote(m){if(m==null||m<SRS.MINI)return;const d=Math.round(m/1440);const s=d>=60?Math.round(d/30)+"개월 뒤":d>=14?Math.round(d/7)+"주 뒤":d<=1?"내일":d+"일 뒤";setTimeout(()=>toast("다음 복습: "+s,1500),120);}
+function moreOften(it){const st=S.st[it.id];if(st){st.ivl=FIRST;st.ok=0;delete st.kn;delete st.eo;}logEv("MORE",it.id);grade(it.id,"no");if(st)st.stb=Math.min(st.stb||SRS.MINI,SRS.MINI);toast("더 자주 나와요");}
 function forgetAll(it){const ds=(DESC[it.id]||[]).filter(id=>S.st[id]);const lv=id=>(BY[id]&&BY[id].dn&&BY[id].dn.length)?1:0;
   ds.sort((a,b)=>lv(a)-lv(b)).forEach((id,i)=>{const st=S.st[id];delete st.kn;delete st.eo;wrongWord(id);const at=S.step+2+i;retryQ=retryQ.filter(x=>x.id!==id);retryQ.push({id,at,pk:true});st.dueStep=at;st.dueAt=null;});
   const st=S.st[it.id];if(st){delete st.eo;st.lad=0;}logEv("NONE",it.id,ds.length);grade(it.id,"no");
