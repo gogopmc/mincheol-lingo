@@ -121,7 +121,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--amber);outline-
 .rk{display:flex;justify-content:space-between;align-items:center;padding:10px 12px;border-radius:12px;background:var(--bg);font-weight:600}
 .rk.me{background:var(--amber-soft);color:var(--amber)}
 .rk .no{font-weight:700;width:46px}
-.subrow{margin-top:8px}.actbar .btn.sub{min-height:46px;margin-top:0;padding:4px 10px;text-decoration:none;align-self:stretch;font-size:15px}.btn.sub{min-height:46px;font-size:15px;border:1px solid var(--line);background:var(--surface);color:var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;padding:4px 10px}.btn.sub small{font-size:11.5px;font-weight:500;color:var(--muted)}.btn.sub.none2{color:var(--no)}.btn.sub.known{color:var(--ok)}
+.subrow{margin-top:16px}.actbar .actions.subrow{margin-top:14px}.actbar .btn.sub{min-height:40px;margin-top:0;padding:4px 8px;text-decoration:none;align-self:stretch;font-size:14px;border-radius:12px;flex-direction:row;flex-wrap:wrap;gap:0 6px}.actbar .btn.sub small{font-size:11.5px}.btn.sub{min-height:46px;font-size:15px;border:1px solid var(--line);background:var(--surface);color:var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;padding:4px 10px}.btn.sub small{font-size:11.5px;font-weight:500;color:var(--muted)}.btn.sub.none2{color:var(--no)}.btn.sub.known{color:var(--ok)}
 .lsel .btn{display:flex;flex-direction:column;align-items:center;gap:2px}.lsel .btn small{font-size:12px;font-weight:500;opacity:.8}
 .choice{min-height:54px;border-radius:14px;border:1px solid var(--line);background:var(--surface);font-size:16px;font-weight:600;text-align:left;padding:10px 14px}
 .choice.right{background:var(--ok-soft);border-color:var(--ok);color:var(--ok)}
@@ -774,7 +774,7 @@ function docFor(n){return docBase?docBase.doc("ml-p-"+Array.from(n).map(c=>c.cod
 /* ---------- 숨김 학습 로그 (화면에 안 보임, 오류 점검용) ----------
    기기: localStorage "mlingo-log-이름" 최근 5000건 / 계정 DB: "ml-log-사용자키-날짜" 하루치 문서
    한 줄 = [시각, 문제번호(step), 세션ID, 종류, ...내용] */
-const APP_VER="m2";let LOGDAY=[],logT=null,logDayKey="";
+const APP_VER="m3";let LOGDAY=[],logT=null,logDayKey="";
 function ukey(n){return Array.from(n).map(c=>c.codePointAt(0).toString(36)).join("");}
 function logEv(type,...a){if(!me)return;try{const e=[Date.now(),S.step,SESS,type,...a];
   const k="mlingo-log-"+me;const all=lsGet(k,[]);all.push(e);if(all.length>5000)all.splice(0,all.length-5000);lsSet(k,all);
@@ -860,7 +860,11 @@ const mature=it=>{const st=S.st[it.id];return !!st&&(st.kn||st.eo||(st.ok||0)>=3
 function schedule(st,ivl){st.ivl=Math.min(MAX_IVL,Math.max(MIN_IVL,ivl));
   if(st.ivl<60){st.dueStep=S.step+Math.round(st.ivl);st.dueAt=null;}else{st.dueAt=Date.now()+st.ivl*MIN;st.dueStep=null;}}
 let cur=null,reviewOnly=false,retryQ=[];
-function rollover(){const k=dayKey();if(S.today!==k){S.today=k;S.todayN=0;S.todayWrong={};}}
+function rollover(){const k=dayKey();if(S.today!==k){S.today=k;S.todayN=0;S.todayWrong={};S.newToday=0;}}
+/* 새 항목 조절(12/28): 하루 NEW_CAP개까지. 최근 10번 채점에서 틀림이 3번 이상이면 복습으로 다지고 새 항목은 잠시 쉰다.
+   막히면 복습 → 익숙한 것까지 → 그래도 없을 때만 상한을 넘겨 새 항목 */
+const NEW_CAP=12;let gradeHist=[];
+const newOK=()=>(S.newToday||0)<NEW_CAP&&gradeHist.slice(-10).filter(x=>x).length<3;
 let SESS=Date.now(),hardHist=[];
 function startSession(){SESS=Date.now();logEv("SESSION",APP_VER,{gapDay:S.last?+((Date.now()-S.last)/DAY).toFixed(2):null,learned:Object.keys(S.st).length,xp:S.xp,ua:navigator.userAgent.slice(0,80)});hardHist=[];wordSeen={};sessN={};rollover();recent=[];const gap=S.last?(Date.now()-S.last)/DAY:0;reviewOnly=gap>=3;retryQ=[];if(reviewOnly)toast("오랜만이에요. 밀린 복습부터 할게요.");}
 const learned=()=>ITEMS.filter(it=>S.st[it.id]);
@@ -906,7 +910,7 @@ const ready=it=>{const st=S.st[it.id];if(!st)return false;if(S.step-(st.seen==nu
 function markShown(it){sessN[it.id]=(sessN[it.id]||0)+1;(WIN[it.id]||[]).forEach(w=>wordSeen[w]=S.step);}
 function creditWords(it){(WIN[it.id]||[]).forEach(w=>{if(w===it.id)return;const st=S.st[w];if(!st)return;
   if(st.dueStep!=null)st.dueStep=Math.max(st.dueStep,S.step+10);else if(st.dueAt!=null)st.dueAt=Math.max(st.dueAt,Date.now()+Math.min(st.ivl,1440)*MIN*.5);});}
-function introOrListen(it){if(it.dn&&it.dn.length){const s={ok:0,wrong:0,lad:1};S.step++;schedule(s,FIRST);s.dueStep=S.step+LADDER[1];s.seen=S.step-COOL;S.unitStart=S.unitStart||{};if(S.unitStart[UK(it.u)]==null)S.unitStart[UK(it.u)]=Date.now();S.sinceNew=0;S.newRun=(S.newRun||0)+1;S.st[it.id]=s;return show({type:"quiz",id:it.id,first:true});}if(it.t==="l"){const s={ok:0,wrong:0};S.step++;schedule(s,FIRST);s.seen=S.step-COOL;S.st[it.id]=s;return show({type:"quiz",id:it.id,first:true});}return show({type:"intro",id:it.id});}
+function introOrListen(it){S.newToday=(S.newToday||0)+1;if(it.dn&&it.dn.length){const s={ok:0,wrong:0,lad:1};S.step++;schedule(s,FIRST);s.dueStep=S.step+LADDER[1];s.seen=S.step-COOL;S.unitStart=S.unitStart||{};if(S.unitStart[UK(it.u)]==null)S.unitStart[UK(it.u)]=Date.now();S.sinceNew=0;S.newRun=(S.newRun||0)+1;S.st[it.id]=s;return show({type:"quiz",id:it.id,first:true});}if(it.t==="l"){const s={ok:0,wrong:0};S.step++;schedule(s,FIRST);s.seen=S.step-COOL;S.st[it.id]=s;return show({type:"quiz",id:it.id,first:true});}return show({type:"intro",id:it.id});}
 // 새로 생긴 사다리 아래 단계: 위 단계를 이미 맞힌 사람에게는 '이미 앎'으로 넣는다(진도 보존). 기록마다 한 번만
 let migS=null;
 function ladMig(){if(migS===S)return;migS=S;let n=0;
@@ -946,18 +950,20 @@ function next(){ladMig();
   const per=(level(S.xp).lv<=3||learned().length<20)?1:2; // 초반·저레벨은 새 1 : 복습 1, 이후 새 1 : 복습 2
   const byFresh=(a,b)=>((sessN[a.id]||0)-(sessN[b.id]||0))||((S.st[a.id].ivl||0)-(S.st[b.id].ivl||0))||(mastery(a)-mastery(b))||((S.st[a.id].seen||0)-(S.st[b.id].seen||0));
   if((S.newRun||0)>=3){const o=learned().filter(it=>!covered(it)&&!mature(it)&&S.step-(S.st[it.id].seen||0)>=2&&okT(it)&&(sessN[it.id]||0)<SESS_MAX).sort(byFresh);if(o.length)return show({why:"p6",type:"quiz",id:o[0].id});}
-  if(nw&&(pool.length<MIN_POOL||(S.sinceNew||0)>=per||!due.length))return introOrListen(nw);
+  const nOK=newOK();
+  if(nOK&&nw&&(pool.length<MIN_POOL||(S.sinceNew||0)>=per||!due.length))return introOrListen(nw);
   if(due.length)return show({why:"p7",type:"quiz",id:due[0].id});
-  if(nw)return introOrListen(nw);
-  if(nwFirst&&!pool.length)return introOrListen(nwFirst);
+  if(nOK&&nw)return introOrListen(nw);
+  if(nOK&&nwFirst&&!pool.length)return introOrListen(nwFirst);
   if(pool.length){pool.sort(byFresh);return show({why:"p8",type:"quiz",id:pool[0].id});}
   const any=learned().filter(it=>!covered(it)&&S.st[it.id].seen!==S.step&&okT(it)&&(sessN[it.id]||0)<SESS_MAX).sort(byFresh);
   if(any.length)return show({why:"p9",type:"quiz",id:any[0].id});
+  if(nw||nwFirst)return introOrListen(nw||nwFirst);
   show({type:"done"});
 }
 const monthKey=()=>{const d=new Date();return d.getFullYear()+"-"+(d.getMonth()+1);};
 function addXp(n){const before=level(S.xp).lv;S.xp+=n;S.mxp=S.mxp||{};const mk=monthKey();S.mxp[mk]=(S.mxp[mk]||0)+n;const after=level(S.xp).lv;if(after>before)setTimeout(()=>levelUp(after),650);}
-function grade(id,kind){const _b=snap(id);setTimeout(()=>logEv("GRADE",id,kind,{before:_b,after:snap(id),retryQ:retryQ.map(x=>x.id+"@"+x.at)}),0);
+function grade(id,kind){gradeHist.push(kind==="no");if(gradeHist.length>30)gradeHist.shift();const _b=snap(id);setTimeout(()=>logEv("GRADE",id,kind,{before:_b,after:snap(id),retryQ:retryQ.map(x=>x.id+"@"+x.at)}),0);
   const st=S.st[id];if(!st)return;S.step++;S.todayN++;S.last=Date.now();st.seen=S.step;S.sinceNew=(S.sinceNew||0)+1;S.newRun=0;
   const k=dayKey();if(!S.days.includes(k))S.days.push(k);
   // 맞았어요·이미 알아요를 누르면 다시 낼 목록에서 바로 뺀다
@@ -1020,6 +1026,8 @@ function pickWords(it,ws){const bar=$("#actin");bar.innerHTML="";const sel=new S
   const okb=el("button","btn no","선택 완료");okb.onclick=()=>{logEv("WORDPICK",it.id,[...sel]);sel.forEach(wrongWord);if(sel.size)toast(sel.size+"개 단어를 더 연습할게요");grade(it.id,"no");};
   g.append(skip,okb);bar.append(g);}
 /* 전혀 몰라요: 아래 단계를 모두 틀린 것으로 돌리고(단어 먼저, 문장은 그 뒤) 이 항목은 그다음에 다시 낸다. 단어 하나면 처음 배울 때처럼 짧은 간격부터 다시 */
+/* 자주 볼래요: 틀린 것처럼 3문제 뒤 다시 내고, 복습 간격을 처음(24분)으로 되돌린다. 아래 단계는 그대로 */
+function moreOften(it){const st=S.st[it.id];if(st){st.ivl=FIRST;st.ok=0;delete st.kn;delete st.eo;}logEv("MORE",it.id);grade(it.id,"no");toast("더 자주 나와요");}
 function forgetAll(it){const ds=(DESC[it.id]||[]).filter(id=>S.st[id]);const lv=id=>(BY[id]&&BY[id].dn&&BY[id].dn.length)?1:0;
   ds.sort((a,b)=>lv(a)-lv(b)).forEach((id,i)=>{const st=S.st[id];delete st.kn;delete st.eo;wrongWord(id);const at=S.step+2+i;retryQ=retryQ.filter(x=>x.id!==id);retryQ.push({id,at,pk:true});st.dueStep=at;st.dueAt=null;});
   const st=S.st[it.id];if(st){delete st.eo;st.lad=0;}logEv("NONE",it.id,ds.length);grade(it.id,"no");
@@ -1084,7 +1092,7 @@ function show(c,resume){try{const it0=BY[c.id];const ts=[];const addI=x=>{if(!x)
     bar.innerHTML="";bar.append(el("div","selfnote","인식 오류를 막기 위해 이 앱은 음성 인식을 쓰지 않아요. 직접 채점해 주세요."));
     const g=el("div","actions two");const no=el("button","btn no","틀렸어요");no.onclick=()=>{if(it.dn&&it.dn.length){if(it.dn.length===1){ladWrong(it.dn[0]);return grade(it.id,"no");}return pickParts(it);}const ws=(it.t==="s"||it.t==="d")?wordsOf(it).filter(w=>S.st[w]):[];if(!ws.length)return grade(it.id,"no");pickWords(it,ws);};
     const ok=el("button","btn ok","맞았어요");ok.onclick=()=>grade(it.id,"ok");g.append(no,ok);bar.append(g);
-    const g2=el("div","actions two subrow");const nb=el("button","btn sub none2","전혀 몰라요");nb.append(el("small",null,"처음부터 다시 배워요"));nb.onclick=()=>forgetAll(it);
+    const g2=el("div","actions two subrow");const nb=el("button","btn sub none2","자주 볼래요");nb.append(el("small",null,"더 자주 나와요"));nb.onclick=()=>moreOften(it);
     const kb=el("button","btn sub known","이미 알아요");kb.append(el("small",null,"거의 안 나와요"));kb.onclick=()=>grade(it.id,"known");g2.append(nb,kb);bar.append(g2);hush();say(it.ja);};
   ac.append(rv);bar.append(ac);
   (async()=>{const t=++tok;if(it.cue){await say(it.cue.ja);if(t!==tok)return;await wait(400);}if(t!==tok)return;await sayKo(it.m);})();
