@@ -472,7 +472,11 @@ UNITS.forEach((U,u)=>{const pre=PRE(U,u);const add=(x,t)=>{const dn=x.dn||(JL[u]
   const gm=Math.max(...U.W.map(w=>w.g),...U.S.map(s=>s.g));
   for(let g=1;g<=gm;g++){U.W.filter(w=>w.g===g).forEach(w=>add(w,"w"));U.S.filter(s=>s.g===g).forEach(s=>add(s,"s"));}
   U.D.forEach((d,i)=>{if(d.r==="c"&&d.ja.length>=6)add({...d,id:"c"+i},"l");if(d.r==="s"){const prev=U.D[i-1];add({...d,cue:prev&&prev.r==="c"?prev:null},"d");}});});
-const curU=()=>{const it=ITEMS.find(x=>!S.st[x.id]);return it?it.u:UNITS.length-1;};
+/* 진도(12/31, 사용자 지시): 한 대본씩. 앞 대본을 오래 기억 GATE_PCT% 이상 익혀야 다음 대본의 새 항목이 나온다.
+   focusU=오래 기억이 기준에 못 미친 첫 대본. 새 항목은 focusU까지만, 복습과 남는 시간 연습은 앞 대본부터 */
+const GATE_PCT=70;
+const focusU=()=>{for(let u=0;u<UNITS.length;u++)if(progress(UI_(u))<GATE_PCT)return u;return UNITS.length-1;};
+const curU=()=>{const it=ITEMS.find(x=>!S.st[x.id]);const a=it?it.u:UNITS.length-1;return Math.min(a,focusU());};
 const unitTitle=()=>UNITS[curU()].title;
 ITEMS.forEach(it=>BY[it.id]=it);
 /* 사다리(영어부터): dn=바로 아래 단계. 아래 단계를 한 번 이상 맞혀야 위 단계가 열리고, 위 단계를 아는 동안엔 아래 단계는 복습에서 빠진다 */
@@ -503,7 +507,7 @@ function docFor(n){return docBase?docBase.doc("ml-p-"+Array.from(n).map(c=>c.cod
 /* ---------- 숨김 학습 로그 (화면에 안 보임, 오류 점검용) ----------
    기기: localStorage "mlingo-log-이름" 최근 5000건 / 계정 DB: "ml-log-사용자키-날짜" 하루치 문서
    한 줄 = [시각, 문제번호(step), 세션ID, 종류, ...내용] */
-const APP_VER="m4";let LOGDAY=[],logT=null,logDayKey="";
+const APP_VER="m5";let LOGDAY=[],logT=null,logDayKey="";
 function ukey(n){return Array.from(n).map(c=>c.codePointAt(0).toString(36)).join("");}
 function logEv(type,...a){if(!me)return;try{const e=[Date.now(),S.step,SESS,type,...a];
   const k="mlingo-log-"+me;const all=lsGet(k,[]);all.push(e);if(all.length>5000)all.splice(0,all.length-5000);lsSet(k,all);
@@ -612,8 +616,9 @@ const learned=()=>ITEMS.filter(it=>S.st[it.id]);
 const isDue=st=>(st.dueStep!=null&&S.step>=st.dueStep)||(st.dueAt!=null&&Date.now()>=st.dueAt);
 const learning=()=>learned().filter(it=>S.st[it.id].ivl<60);
 function dueList(){return learned().filter(it=>isDue(S.st[it.id])).sort((a,b)=>{const A=S.st[a.id],B=S.st[b.id];
-  const wa=(A.wrong||0)>=2?0:1,wb=(B.wrong||0)>=2?0:1;if(wa!==wb)return wa-wb;
-  const sa=A.dueStep!=null?0:1,sb=B.dueStep!=null?0:1;if(sa!==sb)return sa-sb;return (A.dueAt||0)-(B.dueAt||0);});}
+  const sa=A.dueStep!=null?0:1,sb=B.dueStep!=null?0:1;if(sa!==sb)return sa-sb;
+  if(a.u!==b.u)return a.u-b.u; // 복습은 앞 대본부터(12/31)
+  const wa=(A.wrong||0)>=2?0:1,wb=(B.wrong||0)>=2?0:1;if(wa!==wb)return wa-wb;return (A.dueAt||0)-(B.dueAt||0);});}
 /* 같은 문제가 붙어서 나오지 않게: 최근 3개는 피하고, 섞을 거리가 부족하면 새 내용으로 진도를 나간다 */
 let recent=[];
 function remember(id){recent=[id,...recent.filter(x=>x!==id)].slice(0,3);}
@@ -683,13 +688,14 @@ function next(){ladMig();
   const due=dueList().filter(it=>!covered(it)&&ready(it)&&(hardOK||!hard(it))&&!retryQ.some(x=>x.id===it.id)&&(priorOK||it.u>=cu)&&okT(it));
   // 새 항목도 비슷한 말 간격을 지킨다. 막히면 그 단어를 다 배운 뒤에 나올 다음 항목을 먼저 소개한다
   const relFree=it=>(WIN[it.id]||[]).every(w=>w===it.id||S.step-(wordSeen[w]==null?-99:wordSeen[w])>=RELGAP);
-  const unl=ITEMS.filter(it=>!S.st[it.id]&&okT(it));
+  const unlAll=ITEMS.filter(it=>!S.st[it.id]&&okT(it));const fu0=focusU(),unl=unlAll.filter(it=>it.u<=fu0);
   const nwFirst=unl[0];
   const nw=unl.slice(0,8).find(it=>dnOK(it)&&relFree(it)&&(WIN[it.id]||[]).every(w=>w===it.id||S.st[w]));
   if(reviewOnly){if(due.length)return show({why:"p5",type:"quiz",id:due[0].id});reviewOnly=false;toast("밀린 복습 끝! 이제 새 내용이에요.");}
   const pool=learned().filter(it=>!covered(it)&&!mature(it)&&ready(it)&&okT(it)&&(hardOK||!hard(it)));
   const per=(level(S.xp).lv<=3||learned().length<20)?1:2; // 초반·저레벨은 새 1 : 복습 1, 이후 새 1 : 복습 2
-  const byFresh=(a,b)=>((sessN[a.id]||0)-(sessN[b.id]||0))||((S.st[a.id].ivl||0)-(S.st[b.id].ivl||0))||(mastery(a)-mastery(b))||((S.st[a.id].seen||0)-(S.st[b.id].seen||0));
+  const fu=focusU(),far=it=>it.u>fu?1:0;
+  const byFresh=(a,b)=>(far(a)-far(b))||((sessN[a.id]||0)-(sessN[b.id]||0))||((S.st[a.id].ivl||0)-(S.st[b.id].ivl||0))||(mastery(a)-mastery(b))||((S.st[a.id].seen||0)-(S.st[b.id].seen||0));
   if((S.newRun||0)>=3){const o=learned().filter(it=>!covered(it)&&!mature(it)&&S.step-(S.st[it.id].seen||0)>=2&&okT(it)&&(sessN[it.id]||0)<SESS_MAX).sort(byFresh);if(o.length)return show({why:"p6",type:"quiz",id:o[0].id});}
   const nOK=newOK();
   if(nOK&&nw&&(pool.length<MIN_POOL||(S.sinceNew||0)>=per||!due.length))return introOrListen(nw);
@@ -700,7 +706,10 @@ function next(){ladMig();
   const any=learned().filter(it=>!covered(it)&&S.st[it.id].seen!==S.step&&okT(it)&&(sessN[it.id]||0)<SESS_MAX).sort(byFresh);
   if(any.length)return show({why:"p9",type:"quiz",id:any[0].id});
   if(nw||nwFirst)return introOrListen(nw||nwFirst);
-  show({type:"done"});
+  // 새 항목을 막아 둔 동안 낼 것이 없어 멈추지 않게: 복습 시점이 됐거나 다시 낼 차례를 기다리는 항목은 간격 규칙을 넘겨서라도 낸다
+  const stuck=learned().filter(it=>{const st=S.st[it.id];return !covered(it)&&!st.kn&&(isDue(st)||st.dueStep!=null)&&(sessN[it.id]||0)<SESS_MAX+2;}).sort((a,b)=>(S.st[a.id].dueStep??1e9)-(S.st[b.id].dueStep??1e9)||a.u-b.u);
+  if(stuck.length)return show({why:"p10",type:"quiz",id:stuck[0].id});
+  show({type:"done",gate:unlAll.length&&!unl.length?fu0:null});
 }
 const monthKey=()=>{const d=new Date();return d.getFullYear()+"-"+(d.getMonth()+1);};
 function addXp(n){const before=level(S.xp).lv;S.xp+=n;S.mxp=S.mxp||{};const mk=monthKey();S.mxp[mk]=(S.mxp[mk]||0)+n;const after=level(S.xp).lv;if(after>before)setTimeout(()=>levelUp(after),650);}
@@ -736,7 +745,9 @@ const MW=[0,.25,.6,1];
 const isLearned=it=>{const st=S.st[it.id];return !!st&&((st.ok||0)>=1||st.kn||st.ivl>=60);};
 function learnPct(list){return list.length?Math.round(list.filter(isLearned).length/list.length*100):0;}
 const UI_=u=>ITEMS.filter(it=>it.u===u);
-function progress(list=ITEMS){return Math.round(list.reduce((a,it)=>a+MW[mastery(it)],0)/list.length*100);}
+/* 오래 기억(12/31): 위 단계를 알아서 복습에서 빠진 아래 단계는 위 단계의 기억 정도로 센다(복습을 안 내니 밀려서 깎이지 않게) */
+function effM(it){let m=mastery(it);if(m<3&&covered(it))ANC[it.id].forEach(a=>{const s=S.st[a];if(s&&(s.eo||s.kn))m=Math.max(m,mastery(BY[a]));});return m;}
+function progress(list=ITEMS){return list.length?Math.round(list.reduce((a,it)=>a+MW[effM(it)],0)/list.length*100):0;}
 function streak(){let n=0;const set=new Set(S.days);const d=new Date();if(!set.has(dayKey(d.getTime())))d.setDate(d.getDate()-1);while(set.has(dayKey(d.getTime()))&&n<999){n++;d.setDate(d.getDate()-1);}return n;}
 
 /* ---------- render ---------- */
@@ -745,7 +756,7 @@ const PLAY='<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"
 const MIC='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3z"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>';
 function el(t,c,x){const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e;}
 function hud(){rollover();const L=level(S.xp);$("#hLv").textContent=L.lv;$("#hXp").textContent=L.cur+" / "+L.need+" XP";$("#hBar").style.width=Math.round(L.cur/L.need*100)+"%";
-  $("#hName").textContent=me+" · "+unitTitle();$("#hStreak").textContent=streak();$("#hBest").textContent="(최장 "+Math.max(S.best||0,streak())+")";$("#hToday").textContent=S.todayN;$("#hDone").textContent=learnPct(UI_(curU()));$("#hDue").textContent=dueList().length;}
+  $("#hName").textContent=me+" · "+unitTitle();$("#hStreak").textContent=streak();$("#hBest").textContent="(최장 "+Math.max(S.best||0,streak())+")";$("#hToday").textContent=S.todayN;$("#hDone").textContent=learnPct(UI_(curU()));$("#hDue").textContent=dueList().filter(it=>!covered(it)).length;}
 function stage(t){["W","S","D"].forEach(x=>$("#sg"+x).classList.toggle("on",{w:"W",s:"S",d:"D",l:"D"}[t]===x));}
 function cueBlock(c){const b=el("div","cue");b.append(el("span","who2","상대"));const t=el("div","t");t.append(el("div","ja",c.ja));t.append(el("small",null,c.m));b.append(t);
   const p=el("button","play");p.innerHTML=PLAY;p.setAttribute("aria-label","상대 말 듣기");p.onclick=()=>{hush();say(c.ja);};b.append(p);return b;}
@@ -799,7 +810,8 @@ function show(c,resume){try{const it0=BY[c.id];const ts=[];const addI=x=>{if(!x)
     logEv("SHOW",c.id,c.type,c.why||"",c.again?"again":"",c.chain||"",{retryQ:retryQ.map(x=>x.id+"@"+x.at),st:snap(c.id),sessN:sessN[c.id]||0});markShown(BY[c.id]);hardHist.push(hard(BY[c.id]));unitHist.push(BY[c.id].u);typeHist.push(BY[c.id].t);}
   cur=c;if(c.id)remember(c.id);const card=$("#card");card.innerHTML="";const bar=$("#actin");bar.innerHTML="";hud();
   if(c.type==="done"){stage("");bar.innerHTML="";const d=el("div","done");d.append(el("h2",null,"지금 할 분량을 다 했어요"));
-    d.append(el("p",null,"다음 복습 시간이 되면 다시 나와요. 시간을 두고 다시 열어 주세요."));card.append(d);return;}
+    d.append(el("p",null,"다음 복습 시간이 되면 다시 나와요. 시간을 두고 다시 열어 주세요."));
+    if(c.gate!=null)d.append(el("p",null,"'"+UNITS[c.gate].title+"' 대본을 오래 기억 "+GATE_PCT+"%까지 익히면 다음 대본이 시작돼요. 지금 "+progress(UI_(c.gate))+"%예요."));card.append(d);return;}
   const it=BY[c.id];stage(it.t);const st=S.st[it.id];const help=!st||(st.ok||0)<3;
   const kd=el("div","kind");const l=el("span");
   if(c.type==="intro")l.append(el("b",null,"새 "+TL(it)));else if(c.type==="relearn")l.append(el("b",null,TL(it)+" · 쪼개서 다시 배우기"));else l.textContent=c.chain?"복습 대화 "+c.chain:TL(it)+(c.again?" · 다시 한 번":" 복습");
@@ -896,7 +908,7 @@ function renderStatus(){
   const p2=el("div","panel");p2.append(el("h3",null,"학습 습관"));const g=el("div","grid2");
   const wk=new Set();for(let i=0;i<7;i++){const t=Date.now()-i*DAY;if(S.days.includes(dayKey(t)))wk.add(i);}
   const last=S.last?new Date(S.last):null;
-  [["연속 학습",streak()+"일 (최장 "+Math.max(S.best||0,streak())+"일)"],["이번 주 공부한 날",wk.size+"일"],["오늘 푼 문제",S.todayN],["지금 복습할 항목",dueList().length],["레벨","Lv."+level(S.xp).lv+" ("+S.xp+" XP)"],["마지막 학습",last?(last.getMonth()+1)+"/"+last.getDate()+" "+String(last.getHours()).padStart(2,"0")+":"+String(last.getMinutes()).padStart(2,"0"):"-"]].forEach(([a,b])=>{const s=el("div","stat");s.append(el("small",null,a));s.append(el("b",null,String(b)));g.append(s);});
+  [["연속 학습",streak()+"일 (최장 "+Math.max(S.best||0,streak())+"일)"],["이번 주 공부한 날",wk.size+"일"],["오늘 푼 문제",S.todayN],["지금 복습할 항목",dueList().filter(it=>!covered(it)).length],["레벨","Lv."+level(S.xp).lv+" ("+S.xp+" XP)"],["마지막 학습",last?(last.getMonth()+1)+"/"+last.getDate()+" "+String(last.getHours()).padStart(2,"0")+":"+String(last.getMinutes()).padStart(2,"0"):"-"]].forEach(([a,b])=>{const s=el("div","stat");s.append(el("small",null,a));s.append(el("b",null,String(b)));g.append(s);});
   p2.append(g);v.append(p2);
   const p3=el("div","panel");p3.append(el("h3",null,"약점 표현 TOP 5"));
   const w=learned().filter(it=>(S.st[it.id].wrong||0)>0).sort((a,b)=>S.st[b.id].wrong-S.st[a.id].wrong).slice(0,5);
@@ -939,15 +951,15 @@ function renderReq(){const v=$("#req");v.innerHTML="";const LNM={ja:"일본어",
   if((S.reqs||[]).length){const rl=el("div","reqlist");S.reqs.slice().reverse().forEach(r=>{const d=el("div");d.append(el("span",null,r.title+" · "+(LNM[r.lang]||r.lang)+" · "+(r.share?"공유":"나만 보기")));d.append(el("span",null,reqDone(r.id)?"완료":"준비 중"));rl.append(d);});p2.append(rl);}
   else p2.append(el("div","sub","아직 신청한 대본이 없어요."));v.append(p2);
   const p3=el("div","panel");p3.append(el("h3",null,"이용 안내"));const g=el("ol","guide");
-  ["단어부터 문장, 대화 순서로 쌓아 올리며 배워요. 아래 단계를 맞혀야 위 단계가 열려요.","맞히면 복습 간격이 늘어나고, 틀리면 금방 다시 나와요. 어려웠던 부분만 골라 다시 연습해요.","대본 탭에서 익힘 100%가 된 대본은 대화문을 볼 수 있고, 더 익히면 실전 연습이 열려요.","발음이나 뜻이 이상하면 문제 화면의 깃발을 눌러 알려 주세요.","가입은 앱 마스터가 승인해야 이용할 수 있어요. 함께 쓸 사람이 있으면 가입 신청 후 앱 마스터에게 승인을 요청해 주세요."].forEach(x=>g.append(el("li",null,x)));
+  ["단어부터 문장, 대화 순서로 쌓아 올리며 배워요. 아래 단계를 맞혀야 위 단계가 열려요.","대본은 하나씩 배워요. 앞 대본을 오래 기억 "+GATE_PCT+"%까지 익히면 다음 대본의 새 내용이 나와요. 복습은 앞 대본부터 나와요.","맞히면 복습 간격이 늘어나고, 틀리면 금방 다시 나와요. 어려웠던 부분만 골라 다시 연습해요.","대본 탭에서 익힘 100%가 된 대본은 대화문을 볼 수 있고, 더 익히면 실전 연습이 열려요.","발음이나 뜻이 이상하면 문제 화면의 깃발을 눌러 알려 주세요.","가입은 앱 마스터가 승인해야 이용할 수 있어요. 함께 쓸 사람이 있으면 가입 신청 후 앱 마스터에게 승인을 요청해 주세요."].forEach(x=>g.append(el("li",null,x)));
   p3.append(g);v.append(p3);}
 function renderScript(){const gal=$("#uchips");const det=$("#scDetail");
   if(scU==null||!unitOpen(scU)){scU=null;det.hidden=true;gal.hidden=false;gal.innerHTML="";
     gal.append(el("p","note","대본을 골라 들어가요. 100% 익히면 실전 연습이 열려요."));
     const g=el("div","cgrid");UNITS.forEach((U,u)=>{const st=unitStarted(u),op=unitOpen(u);const c=el("button","ccard"+(op?"":" lk"));
       if(st){const w=el("div","cimg");const im=el("img");im.src=custImg(u);im.alt="";w.append(im);if(!op)w.append(el("span","lock","🔒"));c.append(w);}else{const w=el("div","cimg");const im=el("img");im.src=custImg(u);im.alt="";im.className="blur";w.append(im,el("span","qmk","?"));c.append(w);}
-      c.append(el("div","ct",st?U.title:"???"));c.append(el("div","cs",!st?"아직 시작 안 한 대본":op?(convOpen(u)?"🎬 실전 연습 가능":"대화문 열람 가능"):"익힘 "+learnPct(UI_(u))+"%"));
-      c.onclick=()=>{if(!st){toast("이 대본을 시작하면 열려요");return;}if(!op){toast("익힘 100%가 되면 대화문이 열려요 (지금 "+learnPct(UI_(u))+"%)");return;}scU=u;renderScript();};g.append(c);});
+      c.append(el("div","ct",st?U.title:"???"));c.append(el("div","cs",!st?"아직 시작 안 한 대본":op?(convOpen(u)?"🎬 실전 연습 가능":"대화문 열람 가능"):"익힘 "+learnPct(UI_(u))+"% · 오래 기억 "+progress(UI_(u))+"%"));
+      c.onclick=()=>{if(!st){toast(u>0?"앞 대본을 오래 기억 "+GATE_PCT+"%까지 익히면 시작해요 (지금 "+progress(UI_(u-1))+"%)":"이 대본을 시작하면 열려요");return;}if(!op){toast("익힘 100%가 되면 대화문이 열려요 (지금 "+learnPct(UI_(u))+"%)");return;}scU=u;renderScript();};g.append(c);});
     gal.append(g);const hb=el("button","btn ghost","원하는 대본이 없나요? 대본 신청하기");hb.style.cssText="width:100%;margin-top:14px";hb.onclick=()=>tab("req");
     const SH=((window.__ML||{})[LANG]||[]).filter(U=>U.by&&U.by!==me&&!U.owner);
     if(SH.length){const sp=el("div","panel");sp.style.marginTop="14px";sp.append(el("h3",null,"다른 사람이 공유한 대본"));sp.append(el("div","sub","켜면 내 대본 목록에 들어와 함께 공부해요. 처음에는 모두 꺼져 있어요."));
